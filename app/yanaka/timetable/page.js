@@ -2,9 +2,10 @@ import Link from "next/link";
 import yanaka from "../../../data/yanaka.json";
 
 export const metadata = {
-  title: "時刻表 | 谷中日本鉄道 | RAIL SIGN NEWS",
+  title: "架空鉄道 時刻表 | 谷中日本鉄道",
   description:
-    "架空鉄道「谷中日本鉄道株式会社(YNR)」の時刻表(イメージ)。実在の鉄道会社とは関係ありません。",
+    "架空鉄道「谷中日本鉄道株式会社(YNR)」の各路線・特急・急行・普通列車の時刻表ページ。",
+  alternates: { canonical: "/yanaka/timetable" },
 };
 
 function TimetableCard({ timetable, index }) {

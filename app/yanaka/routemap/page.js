@@ -3,9 +3,10 @@ import yanaka from "../../../data/yanaka.json";
 import Downloads from "./Downloads";
 
 export const metadata = {
-  title: "路線図 | 谷中日本鉄道 | RAIL SIGN NEWS",
+  title: "架空鉄道 路線図一覧 | 谷中日本鉄道",
   description:
-    "架空鉄道「谷中日本鉄道株式会社(YNR)」のイメージ路線図。実在の鉄道会社とは関係ありません。",
+    "架空鉄道「谷中日本鉄道株式会社(YNR)」の全国路線図・首都圏路線図・3D路線図・路線別停車駅案内の一覧ページ。",
+  alternates: { canonical: "/yanaka/routemap" },
 };
 
 // レイアウト定数

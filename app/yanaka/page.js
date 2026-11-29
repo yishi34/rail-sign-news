@@ -3,27 +3,43 @@ import yanaka from "../../data/yanaka.json";
 import ImageZoom from "./ImageZoom";
 
 export const metadata = {
-  title: "谷中日本鉄道公式サイト（谷鉄・YNR）",
+  title: "架空鉄道「谷中日本鉄道」公式サイト（谷鉄・YNR）",
   description:
-    "架空鉄道「谷中日本鉄道株式会社（谷鉄・YNR）」の公式ページ。全国41路線・1,685駅の全国路線図、首都圏路線図、3D路線図、車両紹介、時刻表、社史を公開中（実在の鉄道会社とは関係ありません）。",
+    "架空鉄道（空想鉄道）「谷中日本鉄道株式会社（谷鉄・YNR）」の公式サイト。全国41路線・1,685駅の全国路線図、首都圏路線図、3D路線図、無料路線図メーカー、車両紹介、時刻表、社史を公開中。",
   keywords: [
+    "架空鉄道",
+    "空想鉄道",
+    "架空鉄道 路線図",
+    "架空鉄道 サイト",
+    "路線図メーカー",
     "谷中日本鉄道",
     "谷鉄",
     "YNR",
-    "架空鉄道",
     "全国路線図",
     "首都圏路線図",
-    "路線図メーカー",
   ],
   alternates: {
     canonical: "/yanaka",
   },
   openGraph: {
-    title: "谷中日本鉄道公式サイト（谷鉄・YNR） | RAIL SIGN NEWS",
+    title: "架空鉄道「谷中日本鉄道」公式サイト（谷鉄・YNR）",
     description:
-      "架空鉄道「谷中日本鉄道株式会社（谷鉄・YNR）」の公式ページ。全国路線図・首都圏路線図・車両紹介・時刻表を公開中。",
+      "架空鉄道（空想鉄道）「谷中日本鉄道株式会社（谷鉄・YNR）」の公式サイト。全国路線図・首都圏路線図・路線図メーカー・車両紹介・時刻表を公開中。",
     url: "https://rail-sign-news.vercel.app/yanaka",
   },
+};
+
+const yanakaJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "架空鉄道 谷中日本鉄道公式サイト（谷鉄・YNR）",
+  alternateName: ["谷中日本鉄道", "谷鉄", "YNR", "架空鉄道 谷中日本鉄道"],
+  url: "https://rail-sign-news.vercel.app/yanaka",
+  inLanguage: "ja",
+  genre: ["架空鉄道", "空想鉄道", "路線図"],
+  keywords: "架空鉄道, 空想鉄道, 路線図, 路線図メーカー, 時刻表, 谷中日本鉄道, 谷鉄",
+  description:
+    "全国41路線・1,685駅の路線図や路線図メーカー・3D路線図・時刻表・車両紹介を公開している架空鉄道プロジェクト。",
 };
 
 // 日付 "2026-08-23" → 駅サイン風表記 "2026.08.23"
@@ -46,6 +62,10 @@ export default function YanakaPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(yanakaJsonLd) }}
+      />
       <header className="yk-header">
         <div className="station-sign yk-sign">
           <img src={page.logo} alt="谷中日本鉄道ロゴマーク" className="yk-logo" />

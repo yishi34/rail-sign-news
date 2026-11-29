@@ -3,9 +3,10 @@ import yanaka from "../../../data/yanaka.json";
 import RouteMapMaker from "./RouteMapMaker";
 
 export const metadata = {
-  title: "路線図メーカー | 谷中日本鉄道 | RAIL SIGN NEWS",
+  title: "架空鉄道 路線図メーカー（無料作成ツール） | 谷中日本鉄道",
   description:
-    "架空鉄道「谷中日本鉄道株式会社(YNR)」の路線図をブラウザ上で作れるサンプルツール。",
+    "ブラウザ上で架空鉄道・空想鉄道の駅名標風オリジナル路線図を自由に作成し、PNG・SVG・PDFで保存できる無料路線図メーカー。",
+  alternates: { canonical: "/yanaka/routemap-maker" },
 };
 
 export default function RouteMapMakerPage() {

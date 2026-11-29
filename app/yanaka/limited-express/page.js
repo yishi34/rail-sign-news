@@ -3,9 +3,10 @@ import yanaka from "../../../data/yanaka.json";
 import limitedExpress from "../../../data/yanaka-limited-express.json";
 
 export const metadata = {
-  title: "特急ネットワーク図 | 谷中日本鉄道 | RAIL SIGN NEWS",
+  title: "架空鉄道 特急ネットワーク図 | 谷中日本鉄道",
   description:
-    "架空鉄道「谷中日本鉄道株式会社(YNR)」の特急ネットワーク図。特急いずみ・特急アルプスなどの特急系統をまとめたイメージ路線図です。",
+    "架空鉄道「谷中日本鉄道株式会社(YNR)」の特急いずみ・特急アルプスなど優等列車系統をまとめた特急ネットワーク路線図。",
+  alternates: { canonical: "/yanaka/limited-express" },
 };
 
 const nodeMap = Object.fromEntries(limitedExpress.nodes.map((node) => [node.id, node]));

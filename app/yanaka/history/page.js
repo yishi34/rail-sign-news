@@ -3,9 +3,10 @@ import Link from "next/link";
 import yanaka from "../../../data/yanaka.json";
 
 export const metadata = {
-  title: "社史 | 谷中日本鉄道 | RAIL SIGN NEWS",
+  title: "架空鉄道 社史・年表 | 谷中日本鉄道",
   description:
-    "架空鉄道「谷中日本鉄道株式会社(YNR)」の社史。実在の鉄道会社とは関係ありません。",
+    "架空鉄道「谷中日本鉄道株式会社(YNR)」の創業からの歴史・沿革をまとめた社史年表ページ。",
+  alternates: { canonical: "/yanaka/history" },
 };
 
 // 1つの枠(時代)の中の、西暦+できごとの並び
