@@ -279,7 +279,12 @@ export default function NationalSchematicMap({ diagram }) {
             aria-label={`谷中日本鉄道 全国${routes.length}路線 延べ${totalStops}駅の全国路線図`}
           >
             <title>谷中日本鉄道 全国路線図</title>
-            <g ref={groupRef} data-map-content="" fontFamily='Arial, "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif'>
+            <g
+              ref={groupRef}
+              data-map-content=""
+              textRendering="geometricPrecision"
+              fontFamily='Arial, "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif'
+            >
               <rect width={sheet.width} height={sheet.height} fill="#ffffff" />
 
               {/* シート上部ヘッダー */}
@@ -308,7 +313,9 @@ export default function NationalSchematicMap({ diagram }) {
               {externalThroughLines.map((t) => {
                 const end = t.path[t.path.length - 1];
                 const prev = t.path[t.path.length - 2];
-                const angle = (Math.atan2(end[1] - prev[1], end[0] - prev[0]) * 180) / Math.PI;
+                const angle = ((Math.atan2(end[1] - prev[1], end[0] - prev[0]) * 180) / Math.PI).toFixed(2);
+                const endX = end[0].toFixed(1);
+                const endY = end[1].toFixed(1);
                 return (
                   <g key={t.id} opacity={active && active !== t.routeId ? 0.1 : 1}>
                     <polyline
@@ -330,7 +337,7 @@ export default function NationalSchematicMap({ diagram }) {
                     />
                     <polygon
                       points="-8,-22 36,0 -8,22 4,0"
-                      transform={`translate(${end[0]}, ${end[1]}) rotate(${angle})`}
+                      transform={`translate(${endX}, ${endY}) rotate(${angle})`}
                       fill={t.color}
                       stroke="#ffffff"
                       strokeWidth="6"
@@ -465,16 +472,19 @@ export default function NationalSchematicMap({ diagram }) {
               ))}
 
               {/* 下部凡例（41路線・7列×6行） */}
-              <line x1="140" x2={sheet.width - 140} y1="24740" y2="24740" stroke="#dce2e3" strokeWidth="10" />
+              <line x1="140" x2={sheet.width - 140} y1={sheet.height - 1260} y2={sheet.height - 1260} stroke="#dce2e3" strokeWidth="10" />
               {routes.map((r, i) => (
-                <g key={r.id} transform={`translate(${180 + (i % 7) * 5050}, ${24880 + Math.floor(i / 7) * 155})`}>
+                <g
+                  key={r.id}
+                  transform={`translate(${180 + (i % 7) * Math.floor((sheet.width - 360) / 7)}, ${sheet.height - 1120 + Math.floor(i / 7) * 155})`}
+                >
                   <line x1="0" y1="0" x2="180" y2="0" stroke={r.color} strokeWidth="42" strokeLinecap="round" />
                   <text x="220" y="28" fontSize="92" fill="#243239">
                     {r.name}
                   </text>
                 </g>
               ))}
-              <text x="180" y="25880" fontSize="72" fill="#626c70">
+              <text x="180" y={sheet.height - 120} fontSize="72" fill="#626c70">
                 ○ 駅　◎ 乗換駅　◎(青枠) 他社線乗換（駅をクリックして詳細表示）　╌▶ 他社線直通　｜　空想鉄道No.522953 KML準拠・全国41路線（延べ1,685駅）
               </text>
             </g>

@@ -39,8 +39,8 @@ export const EXTERNAL_TRANSFERS = {
     lines: ['JR各線', '京急線'],
   },
   'gotanda:0': {
-    short: '東急五反田線直通・JR・都営',
-    lines: ['東急五反田線（直通運転）', 'JR山手線', '都営浅草線'],
+    short: '東急池上線直通・JR・都営',
+    lines: ['東急池上線（直通運転）', 'JR山手線', '都営浅草線'],
   },
   '大井町': {
     short: '東急大井町線直通・JR・りんかい',

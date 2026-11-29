@@ -134,6 +134,7 @@ def main():
             "kmlName": kml_name,
             "color": color,
             "lengthKm": km,
+            "shape": [[round(c[0], 6), round(c[1], 6)] for c in coords],
             "stations": stations,
         }
         if is_loop:

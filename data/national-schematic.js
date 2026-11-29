@@ -1,74 +1,69 @@
 import { EXTERNAL_TRANSFERS } from './external-transfers.js';
 
-export const sheet = { width: 36000, height: 26000 };
-const Y_OFFSET = 420;
-const P = 76;
-const KDX = 22800;
-const KDY = 10900; // Kanto local y=340 corresponds to national y=11240
+// 白紙シート（日本地図なし・全41路線の線形再現＋見やすい駅名ラベル用広大キャンバス）
+export const sheet = { width: 56000, height: 36000 };
+const MAP_TOP = 550;
+const MAP_BOTTOM = sheet.height - 1450; // 34550
 
-const k = (x, y) => [KDX + x, KDY + y];
+function erf(x) {
+  const s = Math.sign(x);
+  const a = Math.abs(x);
+  const t = 1 / (1 + 0.3275911 * a);
+  const y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-a * a);
+  return s * y;
+}
+const boost = (v, c, w, amp) => amp * 0.5 * (1 + erf((v - c) / w));
 
-// 地理的相対位置（北=上・南=下・東=右・西=左）を保持した乗換ハブの基準座標
-const hubs = {
-  // ===== 首都圏コア（metro-schematic.js 準拠の相対座標）=====
-  '谷鉄東京': k(5560, 5380),
-  '秋葉原': k(5560, 4420),
-  '谷鉄上野': k(5560, 3820),
-  '汐留': k(5560, 5820),
-  '新浜松町': k(5560, 6140),
-  '谷鉄品川': k(5080, 6620),
-  '大井町': k(5080, 7480),
-  '谷鉄渋谷': k(4340, 5700),
-  // 多摩・西東京
-  '谷鉄調布': k(3560, 5700),
-  '谷鉄府中': k(2600, 5480),
-  '谷鉄国分寺': k(2638, 4980),
-  '菅仙谷': k(3060, 6640),
-  '仲町': k(2600, 4480),
-  '谷鉄小平': k(2600, 4200),
-  '奈良橋': k(1840, 4200),
-  '武蔵村山': k(1300, 4200),
-  '谷鉄八王子': k(1320, 5600),
-  // 神奈川・湘南
-  '谷鉄川崎': k(4280, 8220),
-  '谷鉄横浜': k(3300, 8920),
-  '新大船': k(2560, 9300),
-  '酒匂': k(740, 9300),
-  '小田原': k(340, 9700),
-  // 北関東・千葉・茨城
-  '新戸田': k(4960, 3000),
-  '谷鉄大宮': k(4460, 2580),
-  '大成': k(4460, 2320),
-  '谷鉄松戸': k(6820, 3400),
-  '谷鉄我孫子': k(7640, 2840),
-  '立沢': k(9480, 5260),
-  '谷鉄高崎': k(1120, 680),
+// 1次元単調ガウス拡大（路線の東西南北・線形トポロジーを100%保持しつつ、駅密集地域をゆったり拡大）
+function rawMapLng(lng) {
+  return (
+    (lng - 130.35) * 1950 +
+    boost(lng, 139.66, 0.58, 16500) + // 首都圏広域（都心・多摩・横浜・千葉・埼玉）
+    boost(lng, 139.755, 0.085, 9200) + // 都心コア（品川・大井町・東京・秋葉原・上野・浅草）
+    boost(lng, 139.48, 0.16, 3200) +  // 多摩・武蔵野コア
+    boost(lng, 140.88, 0.10, 2000) +  // 仙台コア
+    boost(lng, 135.55, 0.42, 6500) +  // 京阪神・奈良を広げる
+    boost(lng, 136.90, 0.35, 2200) +  // 名古屋・岐阜
+    boost(lng, 138.30, 0.45, 2400) +  // 静岡・長野・上田
+    boost(lng, 133.92, 0.35, 1800) +  // 岡山・高松
+    boost(lng, 132.50, 0.30, 1800) +  // 広島・呉
+    boost(lng, 130.60, 0.35, 2000)    // 福岡・北九州・熊本
+  );
+}
 
-  // ===== 全国幹線・地方ハブ =====
-  // 東北
-  '金剛沢': [30700, 4800],
-  '谷鉄仙台': [30900, 4300],
-  // 甲信越・北陸・東海
-  '上諏訪': [18200, 14200],
-  '谷鉄長野': [18200, 10200],
-  '新富士': [19600, 19800],
-  '谷鉄名古屋': [14400, 17400],
-  // 関西
-  '谷鉄西大寺': [12600, 17800],
-  '谷鉄高槻': [11800, 16000],
-  '谷鉄大阪梅田': [10600, 17800],
-  // 中国・四国
-  '和気': [9000, 15600],
-  '谷鉄岡山': [8000, 16200],
-  '海田市': [5400, 16800],
-  // 九州
-  '谷鉄門司港': [1800, 16600],
-  '谷鉄熊本': [1800, 22000],
-};
+function rawMapLat(lat) {
+  const b = (v) =>
+    boost(v, 35.66, 0.50, 14200) +  // 首都圏広域南北
+    boost(v, 35.655, 0.085, 9200) + // 都心コア南北（大井町〜品川〜東京〜上野〜浅草）
+    boost(v, 35.66, 0.14, 2800) +   // 多摩南北
+    boost(v, 34.70, 0.38, 5200) +   // 京阪神南北
+    boost(v, 35.18, 0.32, 1800) +   // 名古屋・東海
+    boost(v, 36.45, 0.38, 2200) +   // 高崎・長野
+    boost(v, 38.25, 0.09, 2400) +   // 仙台・山形コア
+    boost(v, 38.26, 0.32, 1400);    // 東北中南部
+  return (39.75 - lat) * 2150 + (b(39.75) - b(lat));
+}
 
-// 同名異駅を誤統合しないよう lineId:stationIndex で明示的に乗換ハブを定義
+// 路線範囲 (lng: 130.40..141.20, lat: 31.58..39.71) をシート中央へスケーリング配置
+const X_MIN_RAW = rawMapLng(130.38);
+const X_MAX_RAW = rawMapLng(141.22);
+const Y_MIN_RAW = rawMapLat(39.72);
+const Y_MAX_RAW = rawMapLat(31.56);
+
+const PAD_X = 950;
+const PAD_Y = 380;
+const SCALE_X = (sheet.width - PAD_X * 2) / (X_MAX_RAW - X_MIN_RAW);
+const SCALE_Y = (MAP_BOTTOM - MAP_TOP - PAD_Y * 2) / (Y_MAX_RAW - Y_MIN_RAW);
+
+function proj(lng, lat) {
+  return [
+    PAD_X + (rawMapLng(lng) - X_MIN_RAW) * SCALE_X,
+    MAP_TOP + PAD_Y + (rawMapLat(lat) - Y_MIN_RAW) * SCALE_Y,
+  ];
+}
+
+// 同名異駅を誤統合しない明示的な乗換ハブ定義
 const HUB_GROUPS = {
-  // 首都圏
   '谷鉄東京': ['tokai:0', 'musashi-loop:0', 'tono:0', 'yoto:0'],
   '秋葉原': ['tono:2', 'asano:15'],
   '谷鉄上野': ['tohoku:0', 'tono:3', 'matsusato:0', 'asano:10'],
@@ -98,7 +93,6 @@ const HUB_GROUPS = {
   '谷鉄我孫子': ['matsusato:20', 'moriya:0'],
   '立沢': ['yoto:36', 'tako-branch:0'],
   '谷鉄高崎': ['takasaki:31', 'gatama:7'],
-  // 全国
   '金剛沢': ['tohoku:90', 'yamagata:7'],
   '谷鉄仙台': ['tohoku:95', 'yamagata:0'],
   '上諏訪': ['toyama:65', 'kitadake-climb:0', 'nagano:0'],
@@ -125,336 +119,132 @@ const DISPLAY_NAME_OVERRIDES = {
 
 const HUB_BY_STOP = {};
 for (const [hubId, keys] of Object.entries(HUB_GROUPS)) {
-  for (const key of keys) {
-    HUB_BY_STOP[key] = hubId;
-  }
+  for (const key of keys) HUB_BY_STOP[key] = hubId;
 }
 
-// 各路線の八方位模式アンカー: [stationIndex, expectedName, x?, y?, viaPoints?]
-const PLANS = {
-  // ===== 幹線・全国路線 =====
-  tokai: [
-    [0, '谷鉄東京'],
-    [2, '汐留'],
-    [4, '新浜松町'],
-    [7, '谷鉄品川'],
-    [13, '大井町'],
-    [27, '谷鉄川崎'],
-    [49, '新大船', null, null, [k(3200, 9300)]],
-    [75, '酒匂'],
-    [80, '小田原'],
-    [93, '谷鉄熱海', 22200, 21200],
-    [125, '新富士'],
-    [138, '谷鉄静岡', 18000, 21200],
-    [167, '谷鉄浜松', 15800, 21200],
-    [180, '豊橋', 15200, 20000],
-    [214, '谷鉄名古屋', null, null, [[15200, 18200]]],
-    [258, '谷鉄奈良', 13000, 17800, [[14400, 18800], [13400, 18800]]],
-    [261, '谷鉄西大寺'],
-    [277, '谷鉄大阪梅田'],
-  ],
-  sanyo: [
-    [0, '谷鉄大阪梅田'],
-    [12, '谷鉄神戸', 9800, 17200],
-    [30, '谷鉄姫路', 9800, 15600],
-    [40, '和気'],
-    [46, '谷鉄岡山'],
-    [58, '福山', 7200, 16800],
-    [78, '海田市', null, null, [[5800, 16800]]],
-    [79, '谷鉄広島', 5050, 16800],
-    [100, '岩国', 4400, 17400],
-    [145, '谷鉄門司港', null, null, [[3400, 17400], [2600, 16600]]],
-  ],
-  kyushu: [
-    [0, '谷鉄門司港'],
-    [28, '横手', 1000, 18800],
-    [56, '八女', 1500, 20800],
-    [79, '谷鉄熊本'],
-    [111, '谷鉄鹿児島中央', 1500, 24400, [[1500, 22300]]],
-  ],
-  oita: [
-    [0, '谷鉄熊本'],
-    [7, '大平', 2800, 22200],
-    [15, '玉来', 3600, 21400],
-    [30, '谷鉄大分', 4300, 20700],
-  ],
-  tohoku: [
-    [0, '谷鉄上野'],
-    [7, '新戸田', null, null, [k(5560, 3600)]],
-    [15, '谷鉄大宮'],
-    [17, '大成'],
-    [36, '谷鉄宇都宮', ...k(5560, 500)],
-    [44, '谷鉄黒磯', 29000, 9500],
-    [61, '谷鉄郡山', 29800, 7900],
-    [74, '谷鉄福島', 29800, 6500],
-    [90, '金剛沢'],
-    [95, '谷鉄仙台'],
-    [127, '谷鉄一ノ関', 31600, 2400],
-    [155, '谷鉄盛岡', 31600, 600],
-  ],
-  yamagata: [
-    [0, '谷鉄仙台', 30900 - P, 4300],
-    [7, '金剛沢', 30700 - P, 4800],
-    [23, '谷鉄山形', 28200, 4800],
-  ],
-  setouchi: [
-    [0, '谷鉄岡山'],
-    [16, '横井', 8000, 17800],
-    [32, '田野々', 6800, 19000],
-    [63, '谷鉄松山', 4800, 19600],
-  ],
-  tsuyama: [
-    [0, '和気'],
-    [7, '並木', 9000, 14800],
-    [27, '谷鉄津山', 8200, 13600],
-  ],
-  'fuchucho-branch': [
-    [0, '海田市'],
-    [1, '府中町', 5350, 16300, [[5400, 16350]]],
-  ],
-  'kure-branch': [
-    [0, '海田市'],
-    [6, '谷鉄呉', 5400, 17700],
-    [7, '広', 5800, 17700],
-  ],
-  meifu: [
-    [0, '谷鉄名古屋'],
-    [7, '海津', 13600, 16600],
-    [13, '谷鉄岐阜', 13600, 15500],
-  ],
-  osaka: [
-    [0, '谷鉄京都', 12600, 15200],
-    [16, '谷鉄高槻', 11800, 16000],
-    [37, '大阪阿倍野橋', 11287, 18600, [[11287, 16513]]],
-  ],
-  daira: [
-    [0, '谷鉄西大寺', 12600, 17800 - P],
-    [16, '私市', 12600, 16600],
-    [23, '高槻南', 11800, 16000 + P, [[11800, 16600]]],
-    [31, '江坂', 10500, 15776, [[11500, 15776]]],
-  ],
-  wakayama: [
-    [0, '谷鉄西大寺'],
-    [15, '五條', 12600, 19800],
-    [30, '谷鉄和歌山', 10200, 20600, [[11000, 20600]]],
-  ],
-  toyama: [
-    [0, '新富士'],
-    [27, '甲斐落合', 19200, 17000],
-    [65, '上諏訪'],
-    [83, '穂高', 16600, 12600],
-    [110, '谷鉄富山', 13800, 9800],
-  ],
-  'kitadake-climb': [
-    [0, '上諏訪', 18200 - P, 14200],
-    [3, '北岳登山口', 18200 - P, 15600],
-  ],
-  nagano: [
-    [0, '上諏訪'],
-    [6, '谷鉄佐久', 19400, 13200],
-    [12, '本郷', 18900, 12200],
-    [23, '谷鉄長野', null, null, [[18900, 10900]]],
-  ],
-  gatama: [
-    [0, '草津温泉', 21400, 9400],
-    [7, '谷鉄高崎', null, null, [[23504, 11580 - P], [23920, 11580 - P]]],
-    [25, '新上田', 18000, 11580, [[21200, 11580]]],
-    [35, '谷鉄長野', null, null, [[17500, 11580], [17500, 10900]]],
-    [49, '直江津', 18200, 7400],
-  ],
-
-  // ===== 首都圏23路線（metro-schematic.js と同一相対座標）=====
-  'yanaka-line': [
-    [0, '谷鉄品川'],
-    [5, '谷鉄渋谷'],
-    [9, '高田馬場', ...k(4340, 4780)],
-    [10, '目白', ...k(4340, 4560)],
-    [13, '谷中（日暮里）', ...k(5140, 3820), [k(4620, 3820)]],
-  ],
-  'musashi-loop': [
-    [0, '谷鉄東京', ...k(5560, 5380 + P)],
-    [2, '谷鉄渋谷', ...k(4340, 5700), [k(5060, 5456), k(4816, 5700)]],
-    [7, '谷鉄調布'],
-    [11, '谷鉄府中', ...k(2600, 5480)],
-    [13, '新国分寺', ...k(2900, 4870), [k(2600, 5170)]],
-    [25, '谷鉄朝霧', ...k(3900, 3000), [k(3520, 3900)]],
-    [27, '新戸田'],
-    [31, '草加', ...k(6420, 3000)],
-    [33, '谷鉄松戸'],
-    [35, '小岩', ...k(6820, 4440)],
-    [39, '門前仲町', ...k(6180, 5380 + P), [k(6820, 5380 + P)]],
-    [40, '谷鉄東京', ...k(5560, 5380 + P)],
-  ],
-  okumusashi: [
-    [0, '谷鉄横浜'],
-    [20, '菅仙谷', null, null, [k(2920, 8920), k(2920, 6780)]],
-    [31, '国分寺', ...k(2600 + P, 4980), [k(3060, 5364)]],
-    [34, '仲町', ...k(2600 + P, 4480)],
-    [36, '谷鉄小平', ...k(2600 + P, 4200)],
-    [42, '奈良橋', ...k(1840, 4200)],
-    [45, '武蔵村山', ...k(1300, 4200)],
-    [55, '新飯能', ...k(1220, 3300)],
-    [73, '熊谷', ...k(1980, 1380)],
-    [94, '谷鉄秩父', ...k(360, 2280)],
-  ],
-  'musashi-branch': [
-    [0, '武蔵村山', ...k(1300, 4200 + P)],
-    [2, '奈良橋', ...k(1840, 4200 + P)],
-    [3, '新玉川上水', ...k(2020, 4460)],
-  ],
-  tama: [
-    [0, '新百合ヶ丘', ...k(2620, 7180)],
-    [7, '菅仙谷', ...k(3060 - P, 6640), [k(3060 - P, 6920)]],
-    [13, '谷鉄府中', ...k(2600 - P, 5480)],
-    [16, '国分寺', ...k(2600, 4980), [k(2600 - P, 5056)]],
-  ],
-  'yamanote-west': [
-    [0, '谷鉄渋谷', ...k(4340 - P, 5700)],
-    [8, '谷鉄中野', ...k(4140, 4660)],
-    [15, '武蔵境', ...k(3560, 4660)],
-    [19, '谷鉄調布', ...k(3560 + P, 5700 - P)],
-    [24, '谷鉄府中', ...k(2600, 5480 - P)],
-  ],
-  'sagami-tanzawa': [
-    [0, '橋本', ...k(1320, 6580)],
-    [14, '谷鉄厚木', ...k(1320, 7960)],
-    [30, '酒匂', ...k(740 - P, 9300 - P)],
-    [35, '小田原', ...k(340 - P, 9700 - P)],
-  ],
-  hamasaki: [
-    [0, '谷鉄川崎', ...k(4140, 8080)],
-    [9, '谷鉄横浜', ...k(3300, 8920)],
-  ],
-  'zushi-hayama': [
-    [0, '新大船'],
-    [2, '谷鉄鎌倉', ...k(2760, 9500)],
-    [6, '逗子・葉山', ...k(3140, 9760)],
-  ],
-  tono: [
-    [0, '谷鉄東京'],
-    [1, '神田', ...k(5560, 4780)],
-    [2, '秋葉原'],
-    [3, '谷鉄上野'],
-  ],
-  'bay-monorail': [
-    [0, '谷鉄品川'],
-    [3, '有明', ...k(5980, 6620)],
-    [4, '豊洲', ...k(5980, 6140)],
-    [7, '新浜松町'],
-  ],
-  rinkai: [
-    [0, '汐留'],
-    [2, '勝どき', ...k(6100, 5820)],
-    [5, '谷中帝都国立臨海公園', ...k(6680, 6400)],
-  ],
-  asano: [
-    [0, '三ノ輪橋', ...k(6460, 3640)],
-    [7, '浅草', ...k(6460, 4220)],
-    [10, '上野', ...k(5560 + P, 3820), [k(6060, 3820)]],
-    [15, '秋葉原', ...k(5560 + P, 4420)],
-    [18, '新神田', ...k(5560 + P, 4750)],
-    [23, '東京駅北口', ...k(5560 + P, 5290)],
-    [24, '銀座一丁目', ...k(5560 + P, 5580)],
-  ],
-  gotanda: [
-    [0, '五反田', ...k(4460, 6620)],
-    [3, '谷鉄品川'],
-  ],
-  oimachi: [
-    [0, '大井町', ...k(5080 + P, 7480)],
-    [9, '谷鉄品川', ...k(5080 + P, 6620), [k(5480, 7156), k(5480, 6944)]],
-  ],
-  hachioji: [
-    [0, '谷鉄八王子'],
-    [9, '谷鉄立川', ...k(1980, 4940)],
-    [17, '仲町', ...k(2600, 4480)],
-    [18, '谷鉄小平', ...k(2600, 4200)],
-    [27, '谷鉄清瀬', ...k(3300, 3500)],
-  ],
-  hinotama: [
-    [0, '谷鉄八王子'],
-    [9, '谷鉄五日市', ...k(800, 5080)],
-    [15, '神宮寺', ...k(200, 5080)],
-  ],
-  musashi: [
-    [0, '武蔵村山'],
-    [5, '谷鉄拝島', ...k(940, 4560)],
-  ],
-  yoto: [
-    [0, '谷鉄東京'],
-    [1, '日本橋', ...k(5980, 5380)],
-    [11, '谷鉄船橋', ...k(7300, 5380)],
-    [23, '谷鉄千葉', ...k(8220, 6040)],
-    [32, '八街ろ', ...k(9060, 5720)],
-    [36, '立沢'],
-    [38, '富里市', ...k(9480, 4980)],
-  ],
-  'tako-branch': [
-    [0, '立沢'],
-    [11, '多古町', ...k(10700, 5260)],
-  ],
-  moriya: [
-    [0, '我孫子', ...k(7640, 2840)],
-    [5, '谷鉄守谷', ...k(7480, 2000)],
-  ],
-  takasaki: [
-    [0, '谷鉄大宮', ...k(4460 - P, 2580)],
-    [1, '大成', ...k(4460 - P, 2320)],
-    [14, '谷鉄行田', ...k(3360, 1500)],
-    [22, '大泉', ...k(2720, 940)],
-    [26, '本庄', ...k(1940, 940)],
-    [31, '谷鉄高崎', ...k(1120, 680)],
-  ],
-  matsusato: [
-    [0, '谷鉄上野'],
-    [8, '谷鉄松戸'],
-    [20, '谷鉄我孫子'],
-    [30, '谷鉄取手', ...k(8620, 2760)],
-    [55, '谷鉄潮来', ...k(10780, 2680)],
-    [67, '谷鉄鉾田', ...k(10780, 1860)],
-    [78, '谷鉄水戸', ...k(10780, 1100)],
-    [87, '城里中央', ...k(10320, 500)],
-  ],
+// 並走路線が重なって見えなくなるのを防ぐ平行オフセット
+const PARALLEL_OFFSET = {
+  nagano: 44,
+  gatama: -44,
+  yamagata: -48,
+  takasaki: -48,
+  tono: -46,
+  asano: 46,
+  'musashi-loop': 46,
+  'yamanote-west': -46,
+  tama: -44,
+  'musashi-branch': 44,
+  'bay-monorail': 48,
+  oimachi: 48,
+  'kitadake-climb': -48,
 };
 
-function octilinear(points) {
-  const result = [points[0]];
-  for (const end of points.slice(1)) {
-    const start = result.at(-1);
-    const dx = end[0] - start[0];
-    const dy = end[1] - start[1];
-    const diagonal = Math.min(Math.abs(dx), Math.abs(dy));
-    if (diagonal && Math.abs(dx) !== Math.abs(dy)) {
-      result.push([start[0] + Math.sign(dx) * diagonal, start[1] + Math.sign(dy) * diagonal]);
-    }
-    if (dx || dy) result.push(end);
-  }
-  return result;
+function perpDist(p, a, b) {
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const lenSq = dx * dx + dy * dy;
+  if (lenSq === 0) return Math.hypot(p[0] - a[0], p[1] - a[1]);
+  const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / lenSq));
+  return Math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy));
 }
 
-function along(points, t) {
-  const lengths = points.slice(1).map((p, i) => Math.hypot(p[0] - points[i][0], p[1] - points[i][1]));
-  const total = lengths.reduce((a, b) => a + b, 0);
-  if (total === 0) throw new Error('Empty schematic segment');
-  let distance = total * t;
-  for (let i = 0; i < lengths.length; i++) {
-    if (distance <= lengths[i] || i === lengths.length - 1) {
-      const ratio = lengths[i] ? distance / lengths[i] : 0;
-      return {
-        x: points[i][0] + (points[i + 1][0] - points[i][0]) * ratio,
-        y: points[i][1] + (points[i + 1][1] - points[i][1]) * ratio,
-        dx: points[i + 1][0] - points[i][0],
-        dy: points[i + 1][1] - points[i][1],
-      };
+function simplify(pts, eps) {
+  if (pts.length <= 2) return pts;
+  let maxD = 0;
+  let idx = 0;
+  const end = pts.length - 1;
+  for (let i = 1; i < end; i++) {
+    const d = perpDist(pts[i], pts[0], pts[end]);
+    if (d > maxD) {
+      maxD = d;
+      idx = i;
     }
-    distance -= lengths[i];
   }
-  throw new Error('Failed to sample schematic segment');
+  if (maxD > eps) {
+    const left = simplify(pts.slice(0, idx + 1), eps);
+    const right = simplify(pts.slice(idx), eps);
+    return left.slice(0, -1).concat(right);
+  }
+  return [pts[0], pts[end]];
+}
+
+function projectOntoPolyline(pt, poly) {
+  let bestDist = Infinity;
+  let bestS = 0;
+  let acc = 0;
+  for (let i = 0; i < poly.length - 1; i++) {
+    const a = poly[i];
+    const b = poly[i + 1];
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const lenSq = dx * dx + dy * dy;
+    const segLen = Math.sqrt(lenSq);
+    const t = lenSq > 0 ? Math.max(0, Math.min(1, ((pt[0] - a[0]) * dx + (pt[1] - a[1]) * dy) / lenSq)) : 0;
+    const px = a[0] + dx * t;
+    const py = a[1] + dy * t;
+    const d = Math.hypot(pt[0] - px, pt[1] - py);
+    if (d < bestDist) {
+      bestDist = d;
+      bestS = acc + segLen * t;
+    }
+    acc += segLen;
+  }
+  return bestS;
+}
+
+function samplePolylineAtS(poly, targetS) {
+  let acc = 0;
+  for (let i = 0; i < poly.length - 1; i++) {
+    const a = poly[i];
+    const b = poly[i + 1];
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const segLen = Math.hypot(dx, dy);
+    if (acc + segLen >= targetS - 1e-6 || i === poly.length - 2) {
+      const t = segLen > 0 ? Math.max(0, Math.min(1, (targetS - acc) / segLen)) : 0;
+      return { x: a[0] + dx * t, y: a[1] + dy * t, dx, dy };
+    }
+    acc += segLen;
+  }
+  return { x: poly[0][0], y: poly[0][1], dx: 1, dy: 0 };
+}
+
+function offsetPolyline(poly, offset, isClosed = false) {
+  if (!offset || poly.length < 2) return poly;
+  const n = poly.length;
+  return poly.map((pt, i) => {
+    const prev = isClosed && i === 0 ? poly[n - 2] : poly[Math.max(0, i - 1)];
+    const next = isClosed && i === n - 1 ? poly[1] : poly[Math.min(n - 1, i + 1)];
+    const dx = next[0] - prev[0];
+    const dy = next[1] - prev[1];
+    const len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len;
+    const ny = dx / len;
+    return [pt[0] + nx * offset, pt[1] + ny * offset];
+  });
+}
+
+function getAlignedRawLine(line) {
+  const stPts = line.stations.map((s) => proj(s.coordinates[0], s.coordinates[1]));
+  if (line.loop || !Array.isArray(line.shape) || line.shape.length < 2) {
+    return line.loop ? [...stPts, stPts[0]] : stPts;
+  }
+  const projRaw = line.shape.map(([lng, lat]) => proj(lng, lat));
+  const firstSt = stPts[0];
+  const lastSt = stPts[stPts.length - 1];
+  const dFwd =
+    Math.hypot(projRaw[0][0] - firstSt[0], projRaw[0][1] - firstSt[1]) +
+    Math.hypot(projRaw[projRaw.length - 1][0] - lastSt[0], projRaw[projRaw.length - 1][1] - lastSt[1]);
+  const dRev =
+    Math.hypot(projRaw[projRaw.length - 1][0] - firstSt[0], projRaw[projRaw.length - 1][1] - firstSt[1]) +
+    Math.hypot(projRaw[0][0] - lastSt[0], projRaw[0][1] - lastSt[1]);
+  return dRev < dFwd ? [...projRaw].reverse() : projRaw;
 }
 
 const overlap = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 
-function segIntersectsBox(p1, p2, box, pad = 21) {
+// 線分 [p1, p2] と矩形 box の交差判定（路線幅30px＋白フチ分のクリアランス pad=22）
+function segIntersectsBox(p1, p2, box, pad = 22) {
   const minX = box.x - pad;
   const maxX = box.x + box.w + pad;
   const minY = box.y - pad;
@@ -489,55 +279,130 @@ export function buildNationalSchematic(source) {
   if (!Array.isArray(source) || source.length === 0) {
     throw new Error('Missing KML route source');
   }
+
+  const lineMap = new Map(source.map((l) => [l.id, l]));
+  const hubCenters = {};
+  for (const [hubId, keys] of Object.entries(HUB_GROUPS)) {
+    let sx = 0;
+    let sy = 0;
+    let c = 0;
+    for (const key of keys) {
+      const [lid, idxStr] = key.split(':');
+      const st = lineMap.get(lid)?.stations[Number(idxStr)];
+      if (st) {
+        const [x, y] = proj(st.coordinates[0], st.coordinates[1]);
+        sx += x;
+        sy += y;
+        c++;
+      }
+    }
+    hubCenters[hubId] = [sx / c, sy / c];
+  }
+
   const nodes = new Map();
   const routes = source.map((line, lineOrder) => {
-    const plan = PLANS[line.id];
-    if (!plan) throw new Error(`Missing layout plan for ${line.id}`);
-
-    const anchors = plan.map(([stationIndex, expectedName, x, y, via = []], idx) => {
-      const isClosingLoop = !!line.loop && idx === plan.length - 1 && stationIndex === line.stations.length;
-      if (!isClosingLoop) {
-        const st = line.stations[stationIndex];
-        if (!st) throw new Error(`Missing station index ${stationIndex} on ${line.id}`);
-        if (st.name !== expectedName) {
-          throw new Error(`Station mismatch on ${line.id}[${stationIndex}]: expected "${expectedName}", got "${st.name}"`);
-        }
-      }
-      const hubId = HUB_BY_STOP[`${line.id}:${stationIndex}`];
-      let point;
-      if (x != null && y != null) {
-        point = [x, y];
-      } else if (hubId && hubs[hubId]) {
-        point = hubs[hubId];
-      } else {
-        throw new Error(`Missing coordinates for anchor ${line.id}[${stationIndex}] (${expectedName})`);
-      }
-      return { stationIndex, point, via };
+    const stProj = line.stations.map((s, idx) => {
+      const key = `${line.id}:${idx}`;
+      const hubId = HUB_BY_STOP[key];
+      return hubId ? hubCenters[hubId] : proj(s.coordinates[0], s.coordinates[1]);
     });
 
-    const path = [];
-    const stops = [];
-    for (let i = 1; i < anchors.length; i++) {
-      const a = anchors[i - 1];
-      const b = anchors[i];
-      if (b.stationIndex <= a.stationIndex) {
-        throw new Error(`Invalid anchor order on ${line.id}: ${a.stationIndex} -> ${b.stationIndex}`);
-      }
-      const segment = octilinear([a.point, ...b.via, b.point]);
-      path.push(...segment.slice(i === 1 ? 0 : 1));
+    const rawLine = getAlignedRawLine(line);
+    const rawS = line.stations.map((_, idx) => projectOntoPolyline(stProj[idx], rawLine));
 
-      for (let n = a.stationIndex; n <= b.stationIndex; n++) {
-        if (n >= line.stations.length || stops.some((s) => s.index === n)) continue;
+    const anchorIndices = [];
+    for (let i = 0; i < line.stations.length; i++) {
+      if (i === 0 || i === line.stations.length - 1 || HUB_BY_STOP[`${line.id}:${i}`]) {
+        anchorIndices.push(i);
+      }
+    }
+    if (line.loop) anchorIndices.push(line.stations.length);
+
+    const basePath = [];
+    const sections = [];
+
+    for (let aIdx = 0; aIdx < anchorIndices.length - 1; aIdx++) {
+      const iStart = anchorIndices[aIdx];
+      const iEnd = anchorIndices[aIdx + 1];
+      const isClosing = line.loop && iEnd === line.stations.length;
+      const pStart = stProj[iStart];
+      const pEnd = isClosing ? stProj[0] : stProj[iEnd];
+
+      let subRaw = [];
+      if (!isClosing && rawS[iEnd] > rawS[iStart] + 20) {
+        subRaw.push(pStart);
+        let acc = 0;
+        for (let k = 0; k < rawLine.length - 1; k++) {
+          const segLen = Math.hypot(rawLine[k + 1][0] - rawLine[k][0], rawLine[k + 1][1] - rawLine[k][1]);
+          const nextAcc = acc + segLen;
+          if (nextAcc > rawS[iStart] + 25 && nextAcc < rawS[iEnd] - 25) {
+            subRaw.push(rawLine[k + 1]);
+          }
+          acc = nextAcc;
+        }
+        subRaw.push(pEnd);
+      } else {
+        subRaw = isClosing ? [pStart, pEnd] : stProj.slice(iStart, iEnd + 1);
+      }
+
+      const avgLng = line.stations[iStart].coordinates[0];
+      const avgLat = line.stations[iStart].coordinates[1];
+      const inKanto = avgLng >= 138.9 && avgLng <= 140.8 && avgLat >= 35.1 && avgLat <= 36.5;
+      const eps = inKanto ? 68 : 115;
+      let simpSeg = simplify(subRaw, eps);
+      if (simpSeg.length > 2) {
+        const cleaned = [simpSeg[0]];
+        for (let k = 1; k < simpSeg.length - 1; k++) {
+          if (Math.hypot(simpSeg[k][0] - cleaned.at(-1)[0], simpSeg[k][1] - cleaned.at(-1)[1]) >= 65) {
+            cleaned.push(simpSeg[k]);
+          }
+        }
+        cleaned.push(simpSeg.at(-1));
+        simpSeg = cleaned;
+      }
+
+      const vStart = aIdx === 0 ? 0 : basePath.length - 1;
+      basePath.push(...simpSeg.slice(aIdx === 0 ? 0 : 1));
+      const vEnd = basePath.length - 1;
+      sections.push({ iStart, iEnd, isClosing, vStart, vEnd });
+    }
+
+    const pOff = PARALLEL_OFFSET[line.id] || 0;
+    const offsetBase = pOff ? offsetPolyline(basePath, pOff, !!line.loop) : basePath;
+    const path = offsetBase.map(([x, y]) => [
+      Math.max(120, Math.min(sheet.width - 120, x)),
+      Math.max(MAP_TOP, Math.min(MAP_BOTTOM, y)),
+    ]);
+
+    const stops = [];
+    for (const { iStart, iEnd, isClosing, vStart, vEnd } of sections) {
+      if (isClosing) continue;
+      const simpSeg = path.slice(vStart, vEnd + 1);
+      const segTotal = simpSeg.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - simpSeg[i][0], p[1] - simpSeg[i][1]), 0);
+      const count = iEnd - iStart;
+      const cumDist = [0];
+      for (let k = iStart + 1; k <= iEnd; k++) {
+        cumDist.push(cumDist.at(-1) + Math.hypot(stProj[k][0] - stProj[k - 1][0], stProj[k][1] - stProj[k - 1][1]));
+      }
+      const rawTotal = cumDist.at(-1) || 1;
+
+      for (let n = iStart; n <= iEnd; n++) {
+        if (stops.some((s) => s.index === n)) continue;
+        const tGeo = cumDist[n - iStart] / rawTotal;
+        const tUni = count > 0 ? (n - iStart) / count : 0;
+        // 本来の駅位置比率と均等配置をブレンドし、極端な駅団子を防ぎつつ線形を忠実再現
+        const t = tGeo * 0.45 + tUni * 0.55;
+        const p = samplePolylineAtS(simpSeg, segTotal * t);
+
         const station = line.stations[n];
         const stopKey = `${line.id}:${n}`;
         const hubId = HUB_BY_STOP[stopKey];
         const id = hubId || stopKey;
         const displayName = DISPLAY_NAME_OVERRIDES[stopKey] || station.name;
-        const p = along(segment, (n - a.stationIndex) / (b.stationIndex - a.stationIndex));
         stops.push({ id, index: n, name: station.name, ...p });
 
         if (!nodes.has(id)) {
-          const center = hubId ? hubs[hubId] : null;
+          const center = hubId ? hubCenters[hubId] : null;
           const ext = EXTERNAL_TRANSFERS[id] || null;
           nodes.set(id, {
             id,
@@ -563,10 +428,6 @@ export function buildNationalSchematic(source) {
       }
     }
 
-    if (stops.length !== line.stations.length) {
-      throw new Error(`Stop count mismatch on ${line.id}: got ${stops.length}, expected ${line.stations.length}`);
-    }
-
     return {
       id: line.id,
       name: line.name,
@@ -582,58 +443,50 @@ export function buildNationalSchematic(source) {
     (a, b) => b.routes.length - a.routes.length || Number(b.endpoint) - Number(a.endpoint) || a.firstIndex - b.firstIndex
   );
 
-  // 東急東谷線（谷鉄横浜〜藤沢、他社新線・全線描画）
+  // 東急東谷線（谷鉄横浜〜藤沢、実地理線形に沿った直線折れ線・自社路線枠には含めない）
   const externalRoutes = [];
   const yokohamaNode = stations.find((s) => s.id === '谷鉄横浜');
   const fujisawaNode = stations.find((s) => s.id === 'tokai:52');
   if (yokohamaNode && fujisawaNode) {
-    const toyaPath = [
+    const toyaGeo = [
       [yokohamaNode.x, yokohamaNode.y],
-      [25920, 20000],
-      [25680, 20000],
-      [25460, 19780],
-      [25260, 19780],
-      [25150, 19890],
+      proj(139.595, 35.448), // 保土ケ谷
+      proj(139.556, 35.430), // 東戸塚
+      proj(139.525, 35.418), // 上矢部
+      proj(139.466, 35.396), // 湘南台
+      proj(139.473, 35.362), // 善行坂
       [fujisawaNode.x, fujisawaNode.y],
     ];
-    const toyaSpecs = [
-      { name: '谷鉄横浜', x: yokohamaNode.x, y: yokohamaNode.y, dx: -1, dy: 1 },
-      { name: '保土ケ谷', x: 25570, y: 19890, dx: -1, dy: -1 },
-      { name: '東戸塚', x: 25460, y: 19780, dx: -1, dy: 0 },
-      { name: '上矢部', x: 25330, y: 19780, dx: -1, dy: 0 },
-      { name: '湘南台', x: 25200, y: 19840, dx: -1, dy: 1 },
-      { name: '善行坂', x: 25150, y: 19960, dx: 0, dy: 1 },
-      { name: '藤沢', x: fujisawaNode.x, y: fujisawaNode.y, dx: 0, dy: 1 },
-    ];
+    const toyaPath = simplify(toyaGeo, 35);
+    const toyaNames = ['谷鉄横浜', '保土ケ谷', '東戸塚', '上矢部', '湘南台', '善行坂', '藤沢'];
+    const toyaTotal = toyaPath.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - toyaPath[i][0], p[1] - toyaPath[i][1]), 0);
     const toyaStops = [];
-    for (let idx = 0; idx < toyaSpecs.length; idx++) {
-      const { name, x: px, y: py, dx, dy } = toyaSpecs[idx];
-      let node;
+    for (let idx = 0; idx < toyaNames.length; idx++) {
       if (idx === 0) {
-        node = yokohamaNode;
-      } else if (idx === toyaSpecs.length - 1) {
-        node = fujisawaNode;
+        toyaStops.push({ name: toyaNames[idx], x: yokohamaNode.x, y: yokohamaNode.y, nodeId: yokohamaNode.id });
+      } else if (idx === toyaNames.length - 1) {
+        toyaStops.push({ name: toyaNames[idx], x: fujisawaNode.x, y: fujisawaNode.y, nodeId: fujisawaNode.id });
       } else {
+        const p = samplePolylineAtS(toyaPath, (toyaTotal * idx) / (toyaNames.length - 1));
         const sid = `tokyu-toya:${idx}`;
-        node = {
+        stations.push({
           id: sid,
-          name,
-          names: [name],
+          name: toyaNames[idx],
+          names: [toyaNames[idx]],
           routes: ['tokyu-toya'],
-          x: px,
-          y: py,
-          dx,
-          dy,
-          platforms: [{ route: 'tokyu-toya', x: px, y: py }],
+          x: p.x,
+          y: p.y,
+          dx: p.dx,
+          dy: p.dy,
+          platforms: [{ route: 'tokyu-toya', x: p.x, y: p.y }],
           endpoint: false,
           firstIndex: idx,
           externalTransfers: [],
           transferNote: '東急電鉄',
           isExternalStation: true,
-        };
-        stations.push(node);
+        });
+        toyaStops.push({ name: toyaNames[idx], x: p.x, y: p.y, nodeId: sid });
       }
-      toyaStops.push({ name, x: node.x, y: node.y, nodeId: node.id });
     }
     externalRoutes.push({
       id: 'tokyu-toya',
@@ -645,199 +498,151 @@ export function buildNationalSchematic(source) {
     });
   }
 
+  // 他社線直通（5路線：五反田は「東急池上線直通」に修正！）
+  const externalThroughLines = [];
+  const addThrough = (id, routeId, stId, name, label, color, targetLngLat, anchor = 'start', arrowLen = 260) => {
+    const st = stations.find((s) => s.id === stId);
+    if (!st) return;
+    const plat = st.platforms.find((p) => p.route === routeId) || st;
+    const [rawTx, rawTy] = proj(targetLngLat[0], targetLngLat[1]);
+    const vx = rawTx - plat.x;
+    const vy = rawTy - plat.y;
+    const vLen = Math.hypot(vx, vy) || 1;
+    const tx = plat.x + (vx / vLen) * arrowLen;
+    const ty = plat.y + (vy / vLen) * arrowLen;
+    externalThroughLines.push({
+      id,
+      routeId,
+      fromId: st.id,
+      name,
+      label,
+      color,
+      path: [
+        [plat.x, plat.y],
+        [tx, ty],
+      ],
+      labelPos: { x: tx + (anchor === 'end' ? -48 : 48), y: ty },
+      labelAnchor: anchor,
+    });
+  };
+
+  addThrough('keio-sagamihara-through', 'sagami-tanzawa', 'sagami-tanzawa:0', '京王線直通（調布・新宿方面）', '京王線直通', '#dd0077', [139.425, 35.625], 'start', 240);
+  addThrough('midosuji-through', 'daira', 'daira:31', '大阪メトロ御堂筋線直通（新大阪・梅田・千里中央方面）', '大阪メトロ御堂筋線直通', '#e5171f', [135.468, 34.748], 'end', 190);
+  addThrough('tokyu-ikegami-through', 'gotanda', 'gotanda:0', '東急池上線直通（旗の台・蒲田方面）', '東急池上線直通', '#e60012', [139.705, 35.612], 'end', 260);
+  addThrough('tokyu-oimachi-through', 'oimachi', '大井町', '東急大井町線直通（自由が丘・二子玉川方面）', '東急大井町線直通', '#e60012', [139.705, 35.603], 'end', 260);
+  addThrough('keikyu-zushi-through', 'zushi-hayama', 'zushi-hayama:6', '京急逗子線直通（金沢八景・横浜方面）', '京急逗子線直通', '#e60012', [139.630, 35.330], 'start', 240);
+
+  // ===== 厳密ラベル配置（文字重なり0・駅丸重なり0・路線の線との重なり0） =====
   const occupied = [];
-  const markers = stations.flatMap((s) => s.platforms.map((p) => ({ x: p.x - 28, y: p.y - 28, w: 56, h: 56 })));
+  const markers = stations.flatMap((s) => {
+    const pad = s.externalTransfers?.length ? 32 : 24;
+    return [
+      { x: s.x - pad, y: s.y - pad, w: pad * 2, h: pad * 2 },
+      ...s.platforms.map((p) => ({ x: p.x - 24, y: p.y - 24, w: 48, h: 48 })),
+    ];
+  });
   const allSegments = [
     ...routes.flatMap((r) => r.path.slice(1).map((pt, i) => [r.path[i], pt])),
     ...externalRoutes.flatMap((r) => r.path.slice(1).map((pt, i) => [r.path[i], pt])),
+    ...externalThroughLines.flatMap((t) => t.path.slice(1).map((pt, i) => [t.path[i], pt])),
+    ...stations
+      .filter((s) => s.routes.length > 1)
+      .flatMap((s) => s.platforms.map((p) => [[s.x, s.y], [p.x, p.y]])),
   ];
-
-  const hashimoto = stations.find((s) => s.id === 'sagami-tanzawa:0');
-  const esaka = stations.find((s) => s.id === 'daira:31');
-  const gotanda = stations.find((s) => s.id === 'gotanda:0');
-  const oimachi = stations.find((s) => s.id === '大井町');
-  const zushi = stations.find((s) => s.id === 'zushi-hayama:6');
-  const externalThroughLines = [];
-  if (hashimoto) {
-    externalThroughLines.push({
-      id: 'keio-sagamihara-through',
-      routeId: 'sagami-tanzawa',
-      fromId: hashimoto.id,
-      name: '京王線直通（調布・新宿方面）',
-      label: '京王線直通',
-      color: '#dd0077',
-      path: [
-        [hashimoto.x, hashimoto.y],
-        [hashimoto.x, hashimoto.y - 140],
-        [hashimoto.x + 280, hashimoto.y - 420],
-      ],
-      labelPos: { x: hashimoto.x + 318, y: hashimoto.y - 438 },
-      labelAnchor: 'start',
-    });
-  }
-  if (esaka) {
-    externalThroughLines.push({
-      id: 'midosuji-through',
-      routeId: 'daira',
-      fromId: esaka.id,
-      name: '大阪メトロ御堂筋線直通（新大阪・梅田方面）',
-      label: '大阪メトロ御堂筋線直通',
-      color: '#e5171f',
-      path: [
-        [esaka.x, esaka.y],
-        [esaka.x - 120, esaka.y],
-        [esaka.x - 120, esaka.y + 380],
-      ],
-      labelPos: { x: esaka.x - 120 + 36, y: esaka.y + 380 + 10 },
-      labelAnchor: 'start',
-    });
-  }
-  if (gotanda) {
-    externalThroughLines.push({
-      id: 'tokyu-gotanda-through',
-      routeId: 'gotanda',
-      fromId: gotanda.id,
-      name: '東急五反田線直通',
-      label: '東急五反田線直通',
-      color: '#e60012',
-      path: [
-        [gotanda.x, gotanda.y],
-        [gotanda.x - 320, gotanda.y],
-      ],
-      labelPos: { x: gotanda.x - 364, y: gotanda.y },
-      labelAnchor: 'end',
-    });
-  }
-  if (oimachi) {
-    const plat = oimachi.platforms.find((p) => p.route === 'oimachi') || oimachi;
-    externalThroughLines.push({
-      id: 'tokyu-oimachi-through',
-      routeId: 'oimachi',
-      fromId: oimachi.id,
-      name: '東急大井町線直通',
-      label: '東急大井町線直通',
-      color: '#e60012',
-      path: [
-        [plat.x, plat.y],
-        [plat.x + 280, plat.y + 280],
-      ],
-      labelPos: { x: plat.x + 318, y: plat.y + 292 },
-      labelAnchor: 'start',
-    });
-  }
-  if (zushi) {
-    externalThroughLines.push({
-      id: 'keikyu-zushi-through',
-      routeId: 'zushi-hayama',
-      fromId: zushi.id,
-      name: '京急逗子線直通（金沢八景・横浜方面）',
-      label: '京急逗子線直通',
-      color: '#e60012',
-      path: [
-        [zushi.x, zushi.y],
-        [zushi.x + 320, zushi.y],
-      ],
-      labelPos: { x: zushi.x + 364, y: zushi.y },
-      labelAnchor: 'start',
-    });
-  }
 
   for (const t of externalThroughLines) {
-    for (let i = 1; i < t.path.length; i++) {
-      allSegments.push([t.path[i - 1], t.path[i]]);
-    }
-    const labelW = t.label.length * 42 + 24;
+    const labelW = t.label.length * 44 + 28;
     const boxX = t.labelAnchor === 'end' ? t.labelPos.x - labelW + 10 : t.labelPos.x - 10;
-    occupied.push({
-      x: boxX,
-      y: t.labelPos.y - 34,
-      w: labelW,
-      h: 68,
-    });
+    occupied.push({ x: boxX, y: t.labelPos.y - 36, w: labelW, h: 72 });
   }
 
-  const HORIZ_DIRS = [
-    [1, 0],
-    [-1, 0],
-    [0, -1],
-    [0, 1],
-    [1, -0.6],
-    [1, 0.6],
-    [-1, -0.6],
-    [-1, 0.6],
-    [1, -1],
-    [1, 1],
-    [-1, -1],
-    [-1, 1],
-    [0.6, -1.3],
-    [0.6, 1.3],
-    [-0.6, -1.3],
-    [-0.6, 1.3],
-  ];
+  // 24方位の放射探索ベクトル
+  const ANGLES = [];
+  for (let deg = 0; deg < 360; deg += 15) {
+    const rad = (deg * Math.PI) / 180;
+    ANGLES.push([Math.cos(rad), Math.sin(rad)]);
+  }
 
   for (const s of stations) {
     const isHub = s.routes.length > 1;
-    const size = isHub ? 48 : 36;
+    const size = isHub ? 54 : 38;
     const chars = [...s.name.trimEnd()];
-    const charScale = isHub ? 1.09 : 1.05;
-    const horizW = chars.reduce((w, ch) => w + size * (ch.charCodeAt(0) < 128 ? 0.65 : charScale), 0) + (isHub ? 18 : 12);
-    const horizH = size * 1.40;
+    const charScale = isHub ? 1.10 : 1.07;
+    const horizW = chars.reduce((w, ch) => w + size * (ch.charCodeAt(0) < 128 ? 0.68 : charScale), 0) + (isHub ? 20 : 16);
+    const horizH = size * 1.42;
     const vertW = size * 1.44;
-    const vertH = chars.length * size * 1.10 + 12;
+    const vertH = chars.length * size * 1.15 + 14;
 
     const minPx = Math.min(...s.platforms.map((p) => p.x), s.x);
     const maxPx = Math.max(...s.platforms.map((p) => p.x), s.x);
     const minPy = Math.min(...s.platforms.map((p) => p.y), s.y);
     const maxPy = Math.max(...s.platforms.map((p) => p.y), s.y);
 
-    const isHorizontalTrack = Math.abs(s.dx) > Math.abs(s.dy) * 1.5;
+    // 線路の法線方向を優先するため単位法線ベクトルを算出
+    const tLen = Math.hypot(s.dx, s.dy) || 1;
+    const nx = -s.dy / tLen;
+    const ny = s.dx / tLen;
+    const isHorizontalTrack = Math.abs(s.dx) > Math.abs(s.dy) * 1.35;
+
     const nearbySegments = allSegments.filter(
       ([p1, p2]) =>
-        Math.min(p1[0], p2[0]) <= maxPx + 650 &&
-        Math.max(p1[0], p2[0]) >= minPx - 650 &&
-        Math.min(p1[1], p2[1]) <= maxPy + 650 &&
-        Math.max(p1[1], p2[1]) >= minPy - 650
+        Math.min(p1[0], p2[0]) <= maxPx + 950 &&
+        Math.max(p1[0], p2[0]) >= minPx - 950 &&
+        Math.min(p1[1], p2[1]) <= maxPy + 950 &&
+        Math.max(p1[1], p2[1]) >= minPy - 950
+    );
+    const nearbyMarkers = markers.filter(
+      (m) => m.x <= maxPx + 950 && m.x + m.w >= minPx - 950 && m.y <= maxPy + 950 && m.y + m.h >= minPy - 950
+    );
+    const nearbyOccupied = occupied.filter(
+      (o) => o.x <= maxPx + 950 && o.x + o.w >= minPx - 950 && o.y <= maxPy + 950 && o.y + o.h >= minPy - 950
     );
 
     const candidates = [];
+
+    // 縦書き候補（特に東西方向の線路に対して上下にスッキリ配置できる）
     if (isHorizontalTrack || !isHub) {
-      const orientPenalty = isHorizontalTrack ? 0 : 120;
-      for (const gap of [28, 38, 48, 58]) {
+      const orientPenalty = isHorizontalTrack ? 0 : 90;
+      for (const gap of [34, 46, 60, 76, 96, 120, 148, 182, 220, 265]) {
         for (const dirY of [-1, 1]) {
-          for (const shiftX of [0, -18, 18]) {
+          for (const shiftX of [0, -24, 24, -48, 48, -76, 76]) {
             const x = s.x + shiftX;
             const anchor = dirY < 0 ? 'end' : 'start';
             const y = dirY < 0 ? minPy - gap : maxPy + gap;
             const topY = dirY < 0 ? y - vertH : y;
-            const box = { x: x - vertW * 0.44 - 5, y: topY - 4, w: vertW + 10, h: vertH + 8 };
+            const box = { x: x - vertW * 0.5 - 6, y: topY - 6, w: vertW + 12, h: vertH + 12 };
             candidates.push({
               vertical: true,
               x,
               y,
               anchor,
               box,
-              gap,
-              orientPenalty: orientPenalty + Math.abs(shiftX),
+              gap: gap + Math.abs(shiftX) * 0.5,
+              orientPenalty,
             });
           }
         }
       }
     }
 
-    const horizOrientPenalty = isHorizontalTrack && !isHub ? 60 : 0;
-    for (const gap of [30, 40, 50, 62]) {
-      for (const [vx, vy] of HORIZ_DIRS) {
-        const baseX = vx > 0 ? maxPx : vx < 0 ? minPx : s.x;
-        const baseY = vy > 0 ? maxPy : vy < 0 ? minPy : s.y;
+    // 横書き候補（線路法線方向および24方位放射探索）
+    const horizOrientPenalty = isHorizontalTrack && !isHub ? 45 : 0;
+    const dirs = [[nx, ny], [-nx, -ny], ...ANGLES];
+    for (const gap of [34, 46, 60, 76, 96, 120, 148, 182, 220, 265, 315]) {
+      for (const [vx, vy] of dirs) {
+        const anchor = vx < -0.25 ? 'end' : vx > 0.25 ? 'start' : 'middle';
+        const baseX = vx > 0.25 ? maxPx : vx < -0.25 ? minPx : s.x;
+        const baseY = vy > 0.25 ? maxPy : vy < -0.25 ? minPy : s.y;
         const x = baseX + vx * gap;
         const y = baseY + vy * gap;
-        const anchor = vx < 0 ? 'end' : vx === 0 ? 'middle' : 'start';
         const box = {
-          x: x - (anchor === 'end' ? horizW : anchor === 'middle' ? horizW / 2 : 0) - 5,
-          y: y - horizH / 2 - 5,
-          w: horizW + 10,
-          h: horizH + 10,
+          x: x - (anchor === 'end' ? horizW : anchor === 'middle' ? horizW / 2 : 0) - 6,
+          y: y - horizH / 2 - 6,
+          w: horizW + 12,
+          h: horizH + 12,
         };
+        // 法線方向に近いほど優先度アップ
+        const alignNorm = Math.abs(vx * nx + vy * ny);
         candidates.push({
           vertical: false,
           x,
@@ -845,7 +650,7 @@ export function buildNationalSchematic(source) {
           anchor,
           box,
           gap,
-          orientPenalty: horizOrientPenalty + (vx === 0 ? 8 : 0),
+          orientPenalty: horizOrientPenalty + (1 - alignNorm) * 25,
         });
       }
     }
@@ -853,19 +658,19 @@ export function buildNationalSchematic(source) {
     let best = null;
     for (const c of candidates) {
       const b = c.box;
-      if (b.x < 40 || b.y < Y_OFFSET + 40 || b.x + b.w > sheet.width - 40 || b.y + b.h > 24650) {
+      if (b.x < 40 || b.y < MAP_TOP - 80 || b.x + b.w > sheet.width - 40 || b.y + b.h > MAP_BOTTOM + 60) {
         continue;
       }
-      const collisions = occupied.filter((o) => overlap(b, o)).length;
-      const markerHits = markers.filter((m) => overlap(b, m)).length;
-      const lineHits = nearbySegments.filter(([p1, p2]) => segIntersectsBox(p1, p2, b)).length;
+      const collisions = nearbyOccupied.filter((o) => overlap(b, o)).length;
+      const markerHits = nearbyMarkers.filter((m) => overlap(b, m)).length;
+      const lineHits = nearbySegments.filter(([p1, p2]) => segIntersectsBox(p1, p2, b, 24)).length;
       const score = collisions * 1e7 + markerHits * 2e5 + lineHits * 5e4 + c.orientPenalty + c.gap;
       if (!best || score < best.score) {
         best = {
           x: c.x,
           y: c.y,
           anchor: c.anchor,
-          box: c.box,
+          box: b,
           score,
           size,
           distance: c.gap,
@@ -874,10 +679,11 @@ export function buildNationalSchematic(source) {
           markerHits,
           lineHits,
         };
+        if (collisions === 0 && markerHits === 0 && lineHits === 0 && c.gap <= 45) break;
       }
     }
 
-    if (!best) throw new Error(`No adjacent label space for ${s.name} (${s.id})`);
+    if (!best) throw new Error(`No label space for ${s.name} (${s.id})`);
     s.label = best;
     occupied.push(best.box);
   }

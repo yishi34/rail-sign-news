@@ -24,16 +24,10 @@ for (let i = 0; i < mapData.lines.length; i++) {
 }
 
 for (const r of routes) {
+  assert(r.path.length >= 2, `Route ${r.id} must have at least 2 path points`);
   for (const [x, y] of r.path) {
     assert(Number.isFinite(x) && Number.isFinite(y), `Non-finite path coord on ${r.id}`);
-    assert(x >= 0 && x <= sheet.width && y >= 420 && y <= 24700, `Out-of-bounds path coord on ${r.id}: ${x},${y}`);
-  }
-  for (let i = 1; i < r.path.length; i++) {
-    const [x1, y1] = r.path[i - 1];
-    const [x2, y2] = r.path[i];
-    const dx = Math.abs(x2 - x1);
-    const dy = Math.abs(y2 - y1);
-    assert(dx < 1e-6 || dy < 1e-6 || Math.abs(dx - dy) < 1e-6, `Non-octilinear segment on ${r.id} step ${i}: (${x1},${y1})->(${x2},${y2})`);
+    assert(x >= 0 && x <= sheet.width && y >= 420 && y <= sheet.height - 1300, `Out-of-bounds path coord on ${r.id}: ${x},${y}`);
   }
 }
 
@@ -92,7 +86,7 @@ for (const id of ['谷鉄東京', '谷鉄品川', 'yanaka-line:7', 'sagami-tanza
 }
 const iwateFujisawa = stations.find((s) => s.id === 'tohoku:139');
 assert.equal(iwateFujisawa?.externalTransfers?.length || 0, 0, 'Iwate Fujisawa must not get Kanagawa Fujisawa transfers');
-for (const tid of ['keio-sagamihara-through', 'midosuji-through', 'tokyu-gotanda-through', 'tokyu-oimachi-through', 'keikyu-zushi-through']) {
+for (const tid of ['keio-sagamihara-through', 'midosuji-through', 'tokyu-ikegami-through', 'tokyu-oimachi-through', 'keikyu-zushi-through']) {
   assert(diagram.externalThroughLines?.some((t) => t.id === tid), `Expected through-line ${tid}`);
 }
 const toya = diagram.externalRoutes?.find((r) => r.id === 'tokyu-toya');
