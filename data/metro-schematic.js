@@ -372,10 +372,15 @@ export function buildSchematic(source, { variant = 'standard' } = {}) {
     throw new Error('Missing KML route source');
   }
   const nodes = new Map();
-  const dense = variant === 'dense';
+  const condensed = variant === 'condensed';
+  const dense = variant === 'dense' || condensed;
   const compact = dense || variant === 'compact';
-  const pageSize = dense ? denseSheet : compact ? compactSheet : sheet;
-  const overrides = dense ? denseAnchors : compactAnchors;
+  const pageSize = condensed ? { width: 8290, height: 5310 } : dense ? denseSheet : compact ? compactSheet : sheet;
+  const mapPoint = condensed ? ([x, y]) => [x * 0.86, y * 0.86] : densePoint;
+  const overrides = condensed ? {
+    ...denseAnchors,
+    asano: { ...denseAnchors.asano, 23: [5800, 2550], 24: [6020, 2550] },
+  } : dense ? denseAnchors : compactAnchors;
   const centers = compact ? compactHubs : hubs;
   const mapBottom = compact ? pageSize.height - 270 : 9850;
   const routes = source.map((line, lineOrder) => {
@@ -401,7 +406,7 @@ export function buildSchematic(source, { variant = 'standard' } = {}) {
       } else {
         throw new Error(`Missing coordinates for anchor ${line.id}[${stationIndex}] (${expectedName})`);
       }
-      return dense ? { stationIndex, point: densePoint(point), via: via.map(densePoint) } : { stationIndex, point, via };
+      return dense ? { stationIndex, point: mapPoint(point), via: via.map(mapPoint) } : { stationIndex, point, via };
     });
 
     const path = [];
@@ -426,7 +431,7 @@ export function buildSchematic(source, { variant = 'standard' } = {}) {
         stops.push({ id, index: n, name: station.name, ...p });
 
         if (!nodes.has(id)) {
-          const center = hubId ? (dense ? densePoint(centers[hubId]) : centers[hubId]) : null;
+          const center = hubId ? (dense ? mapPoint(centers[hubId]) : centers[hubId]) : null;
           nodes.set(id, {
             id,
             name: hubId || displayName,
@@ -490,7 +495,8 @@ export function buildSchematic(source, { variant = 'standard' } = {}) {
     [-0.6, -1.3],
     [-0.6, 1.3],
   ];
-  const posterGaps = dense ? [32, 40, 48, 62, 78, 96, 120, 150, 180, 220, 260] : [32, 48, 62, 86, 120, 165, 220];
+  const posterGaps = condensed ? [32, 40, 48, 56, 62, 72, 86, 100, 120, 145, 170, 200, 230, 260, 300, 340]
+    : dense ? [32, 40, 48, 62, 78, 96, 120, 150, 180, 220, 260] : [32, 48, 62, 86, 120, 165, 220];
 
   for (const s of stations) {
     const isHub = s.routes.length > 1;

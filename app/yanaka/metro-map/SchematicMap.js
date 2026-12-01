@@ -23,7 +23,7 @@ const MAX_PNG_PIXELS = 16_000_000;
 export default function SchematicMap({ diagram }) {
   const { routes, stations, sheet, totalStops, variant } = diagram;
   const compact = variant !== 'standard';
-  const mapTitle = variant === 'dense' ? '首都圏路線図 高密度版' : compact ? '首都圏路線図 コンパクト版' : '首都圏路線図';
+  const mapTitle = variant === 'condensed' ? '首都圏路線図 凝縮版' : variant === 'dense' ? '首都圏路線図 高密度版' : compact ? '首都圏路線図 コンパクト版' : '首都圏路線図';
   const fileName = `yanaka-metropolitan-${compact ? variant : 'network'}`;
   const svgRef = useRef(null);
   const groupRef = useRef(null);
@@ -193,6 +193,7 @@ export default function SchematicMap({ diagram }) {
           <Link href="/yanaka/metro-map" aria-current={!compact ? 'page' : undefined}>通常版</Link>
           <Link href="/yanaka/metro-map/compact" aria-current={variant === 'compact' ? 'page' : undefined}>コンパクト版</Link>
           <Link href="/yanaka/metro-map/dense" aria-current={variant === 'dense' ? 'page' : undefined}>高密度版</Link>
+          <Link href="/yanaka/metro-map/condensed" aria-current={variant === 'condensed' ? 'page' : undefined}>凝縮版</Link>
         </nav>
         <div className={styles.search}>
           <Search size={17} />
