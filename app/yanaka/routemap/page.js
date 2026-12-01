@@ -512,6 +512,12 @@ export default function YanakaRouteMapPage() {
                   <Link className="rm-dl-btn" style={{ textDecoration: "none" }} href="/yanaka/metro-map">
                     首都圏路線図を開く
                   </Link>
+                  <Link className="rm-dl-btn" style={{ textDecoration: "none" }} href="/yanaka/metro-map/compact">
+                    コンパクト版を開く
+                  </Link>
+                  <Link className="rm-dl-btn" style={{ textDecoration: "none" }} href="/yanaka/metro-map/dense">
+                    高密度版を開く
+                  </Link>
                   <Link className="rm-dl-btn" style={{ textDecoration: "none" }} href="/yanaka/map-3d">
                     首都圏3D路線図を見る
                   </Link>

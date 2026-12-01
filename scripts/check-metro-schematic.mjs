@@ -8,6 +8,30 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const mapData = JSON.parse(fs.readFileSync(path.join(root, 'data', 'map-3d-kml.json'), 'utf8'));
 
 const diagram = buildSchematic(mapData.lines);
+const compact = buildSchematic(mapData.lines, { variant: 'compact' });
+const dense = buildSchematic(mapData.lines, { variant: 'dense' });
+for (const poster of [compact, dense]) {
+  assert.equal(poster.totalStops, diagram.totalStops);
+  assert.deepEqual(poster.routes.map(r => r.stops.map(s => s.id)), diagram.routes.map(r => r.stops.map(s => s.id)));
+  assert.equal(poster.stations.length, diagram.stations.length);
+  assert(poster.stations.every(s => s.label.size === compact.stations[0].label.size));
+  assert.equal(poster.labelOverlaps, 0);
+  assert.equal(poster.labelMarkerHits, 0);
+  assert.equal(poster.labelLineHits, 0);
+  assert(poster.sheet.width / poster.sheet.height > 1.5);
+  for (const { name, label: { box } } of poster.stations) {
+    assert(box.x >= 35 && box.x + box.w <= poster.sheet.width - 35
+      && box.y >= 360 && box.y + box.h <= poster.sheet.height - 270, `Clipped poster label: ${name}`);
+  }
+}
+assert(dense.sheet.width * dense.sheet.height < compact.sheet.width * compact.sheet.height * 0.82);
+const obstacles = dense.stations.map(s => s.label.box);
+for (const { id, tag } of dense.routes) {
+  assert(tag, `Missing inline tag for ${id}`);
+  assert(obstacles.every(b => tag.x + tag.w <= b.x || b.x + b.w <= tag.x ||
+    tag.y + tag.h <= b.y || b.y + b.h <= tag.y), `Overlapping inline tag: ${id}`);
+  obstacles.push(tag);
+}
 const { routes, stations, sheet, totalStops, labelOverlaps, labelMarkerHits, labelLineHits } = diagram;
 
 assert.equal(routes.length, 25, `Expected 25 routes, got ${routes.length}`);
