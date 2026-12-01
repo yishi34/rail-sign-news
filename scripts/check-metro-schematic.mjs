@@ -10,7 +10,9 @@ const mapData = JSON.parse(fs.readFileSync(path.join(root, 'data', 'map-3d-kml.j
 const diagram = buildSchematic(mapData.lines);
 const compact = buildSchematic(mapData.lines, { variant: 'compact' });
 const dense = buildSchematic(mapData.lines, { variant: 'dense' });
-for (const poster of [compact, dense]) {
+const condensed = buildSchematic(mapData.lines, { variant: 'condensed' });
+assert(condensed.sheet.width * condensed.sheet.height < dense.sheet.width * dense.sheet.height * 0.95);
+for (const poster of [compact, dense, condensed]) {
   assert.equal(poster.totalStops, diagram.totalStops);
   assert.deepEqual(poster.routes.map(r => r.stops.map(s => s.id)), diagram.routes.map(r => r.stops.map(s => s.id)));
   assert.equal(poster.stations.length, diagram.stations.length);
