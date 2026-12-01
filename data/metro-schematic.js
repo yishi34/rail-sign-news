@@ -1,3 +1,6 @@
+import { compactAnchors, compactHubs, compactSheet } from './metro-compact.js';
+import { denseAnchors, densePoint, denseSheet } from './metro-dense.js';
+
 export const sheet = { width: 11200, height: 10450 };
 const Y_OFFSET = 340;
 const P = 76;
@@ -335,11 +338,46 @@ function segIntersectsBox(p1, p2, box, pad = 21) {
   return t0 <= t1;
 }
 
-export function buildSchematic(source) {
+// Place line names only after stations, to give station labels first choice of space.
+function placeRouteTags(routes, stations, occupied, markers, segments, width, bottom) {
+  const boxes = [...occupied, ...markers];
+  const leaders = stations.filter(s => s.label.distance > 62).map(s => [[s.x, s.y], [s.label.x, s.label.y]]);
+  const strokes = [...segments, ...leaders];
+  for (const route of [...routes].sort((a, b) => a.stops.length - b.stops.length)) {
+    const name = route.name.split('（')[0];
+    const w = 58 + [...name].length * 46;
+    const h = 80;
+    const stops = route.stops;
+    const middle = (stops.length - 1) / 2;
+    const ordered = [...stops].sort((a, b) => Math.abs(a.index - middle) - Math.abs(b.index - middle));
+    search: for (const gap of [64, 96, 136, 188, 244, 312, 388]) {
+      for (const stop of ordered) {
+        for (const [dx, dy] of [[0,-1],[0,1],[1,0],[-1,0],[1,-1],[-1,1],[1,1],[-1,-1]]) {
+          const x = stop.x + dx * (gap + w / 2) - w / 2;
+          const y = stop.y + dy * (gap + h / 2) - h / 2;
+          const padded = { x: x - 14, y: y - 14, w: w + 28, h: h + 28 };
+          if (padded.x < 35 || padded.x + padded.w > width - 35 || padded.y < 360 || padded.y + padded.h > bottom) continue;
+          if (boxes.some(b => overlap(b, padded)) || strokes.some(([a, b]) => segIntersectsBox(a, b, padded))) continue;
+          route.tag = { x, y, w, h, name };
+          boxes.push(padded);
+          break search;
+        }
+      }
+    }
+  }
+}
+
+export function buildSchematic(source, { variant = 'standard' } = {}) {
   if (!Array.isArray(source) || source.length === 0) {
     throw new Error('Missing KML route source');
   }
   const nodes = new Map();
+  const dense = variant === 'dense';
+  const compact = dense || variant === 'compact';
+  const pageSize = dense ? denseSheet : compact ? compactSheet : sheet;
+  const overrides = dense ? denseAnchors : compactAnchors;
+  const centers = compact ? compactHubs : hubs;
+  const mapBottom = compact ? pageSize.height - 270 : 9850;
   const routes = source.map((line, lineOrder) => {
     const plan = PLANS[line.id];
     if (!plan) throw new Error(`Missing layout plan for ${line.id}`);
@@ -354,15 +392,16 @@ export function buildSchematic(source) {
         }
       }
       const hubId = HUB_BY_STOP[`${line.id}:${stationIndex}`];
+      if (compact) [x, y, via = []] = overrides[line.id]?.[stationIndex] || [];
       let point;
       if (x != null && y != null) {
         point = [x, y];
-      } else if (hubId && hubs[hubId]) {
-        point = hubs[hubId];
+      } else if (hubId && centers[hubId]) {
+        point = centers[hubId];
       } else {
         throw new Error(`Missing coordinates for anchor ${line.id}[${stationIndex}] (${expectedName})`);
       }
-      return { stationIndex, point, via };
+      return dense ? { stationIndex, point: densePoint(point), via: via.map(densePoint) } : { stationIndex, point, via };
     });
 
     const path = [];
@@ -387,7 +426,7 @@ export function buildSchematic(source) {
         stops.push({ id, index: n, name: station.name, ...p });
 
         if (!nodes.has(id)) {
-          const center = hubId ? hubs[hubId] : null;
+          const center = hubId ? (dense ? densePoint(centers[hubId]) : centers[hubId]) : null;
           nodes.set(id, {
             id,
             name: hubId || displayName,
@@ -451,10 +490,11 @@ export function buildSchematic(source) {
     [-0.6, -1.3],
     [-0.6, 1.3],
   ];
+  const posterGaps = dense ? [32, 40, 48, 62, 78, 96, 120, 150, 180, 220, 260] : [32, 48, 62, 86, 120, 165, 220];
 
   for (const s of stations) {
     const isHub = s.routes.length > 1;
-    const size = isHub ? 48 : 36;
+    const size = compact ? 40 : isHub ? 48 : 36;
     const chars = [...s.name.trimEnd()];
     const charScale = isHub ? 1.09 : 1.05;
     const horizW = chars.reduce((w, ch) => w + size * (ch.charCodeAt(0) < 128 ? 0.65 : charScale), 0) + (isHub ? 18 : 12);
@@ -478,11 +518,11 @@ export function buildSchematic(source) {
 
     const candidates = [];
     // 縦書き候補（水平区間で最優先、他区間の非ハブでも衝突回避に利用）
-    if (isHorizontalTrack || !isHub) {
+    if (compact || isHorizontalTrack || !isHub) {
       const orientPenalty = isHorizontalTrack ? 0 : 120;
-      for (const gap of [28, 38, 48, 58]) {
+      for (const gap of compact ? posterGaps : [28, 38, 48, 58]) {
         for (const dirY of [-1, 1]) {
-          for (const shiftX of [0, -18, 18]) {
+          for (const shiftX of dense ? [0, -18, 18, -38, 38] : [0, -18, 18]) {
             const x = s.x + shiftX;
             const anchor = dirY < 0 ? 'end' : 'start';
             const y = dirY < 0 ? minPy - gap : maxPy + gap;
@@ -504,7 +544,7 @@ export function buildSchematic(source) {
 
     // 横書き候補（縦・斜め区間とハブ駅で優先）
     const horizOrientPenalty = isHorizontalTrack && !isHub ? 60 : 0;
-    for (const gap of [30, 40, 50, 62]) {
+    for (const gap of compact ? posterGaps : [30, 40, 50, 62]) {
       for (const [vx, vy] of HORIZ_DIRS) {
         const baseX = vx > 0 ? maxPx : vx < 0 ? minPx : s.x;
         const baseY = vy > 0 ? maxPy : vy < 0 ? minPy : s.y;
@@ -532,13 +572,13 @@ export function buildSchematic(source) {
     let best = null;
     for (const c of candidates) {
       const b = c.box;
-      if (b.x < 35 || b.y < 360 || b.x + b.w > sheet.width - 35 || b.y + b.h > 9850) {
+      if (b.x < 35 || b.y < 360 || b.x + b.w > pageSize.width - 35 || b.y + b.h > mapBottom) {
         continue;
       }
       const collisions = occupied.filter((o) => overlap(b, o)).length;
       const markerHits = markers.filter((m) => overlap(b, m)).length;
       const lineHits = nearbySegments.filter(([p1, p2]) => segIntersectsBox(p1, p2, b)).length;
-      const score = collisions * 1e7 + markerHits * 2e5 + lineHits * 5e4 + c.orientPenalty + c.gap;
+      const score = collisions * 1e7 + markerHits * 2e5 + lineHits * 5e4 + c.orientPenalty + c.gap + (compact && c.gap > 62 ? 250 : 0);
       if (!best || score < best.score) {
         best = {
           x: c.x,
@@ -561,10 +601,12 @@ export function buildSchematic(source) {
     occupied.push(best.box);
   }
 
+  if (dense) placeRouteTags(routes, stations, occupied, markers, allSegments, pageSize.width, mapBottom);
   return {
     routes,
     stations,
-    sheet,
+    sheet: pageSize,
+    variant,
     totalStops: routes.reduce((sum, r) => sum + r.stops.length, 0),
     labelOverlaps: stations.reduce((n, s) => n + s.label.collisions, 0),
     labelMarkerHits: stations.reduce((n, s) => n + s.label.markerHits, 0),
