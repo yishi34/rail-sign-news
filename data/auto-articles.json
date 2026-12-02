@@ -252,6 +252,132 @@
     }
   },
   {
+    "title": "一畑電車の新型車両「天叢雲」運行開始日が決定　当初予定より若干遅れ",
+    "category": "cars",
+    "date": "2026-12-02",
+    "source": {
+      "name": "鉄道プレスネット",
+      "url": "https://news.railway-pressnet.com/archives/95018"
+    }
+  },
+  {
+    "title": "ZF、商用車向け「デジタルツールボックス」 展開…車両診断やOTA更新など5サービスを統合",
+    "category": "cars",
+    "date": "2026-12-02",
+    "source": {
+      "name": "レスポンス",
+      "url": "https://response.jp/article/2026/12/02/419715.html"
+    }
+  },
+  {
+    "title": "京成電鉄、大晦日に終夜運転の臨時ダイヤ。スカイライナー車両の初詣特急「成田山開運号」や柴又行き三が日増発も",
+    "category": "cars",
+    "date": "2026-12-02",
+    "source": {
+      "name": "トラベル Watch",
+      "url": "https://travel.watch.impress.co.jp/docs/news/2161256.html"
+    }
+  },
+  {
+    "title": "横浜の地下トンネル構築へ「シールドマシン」いよいよ発進 3年半かけて2kmを掘りぬく 相鉄線地下化",
+    "category": "news",
+    "date": "2026-12-02",
+    "source": {
+      "name": "乗りものニュース",
+      "url": "https://trafficnews.jp/post/732957"
+    }
+  },
+  {
+    "title": "「えっ！駅でドアが開かない？」明治・大正・昭和のトンネルが並ぶ田浦駅 横須賀線と海軍の深い関係とは",
+    "category": "news",
+    "date": "2026-12-02",
+    "source": {
+      "name": "乗りものニュース",
+      "url": "https://trafficnews.jp/post/732514"
+    }
+  },
+  {
+    "title": "【阪急】6000系6003Fが正雀工場へ入場",
+    "category": "news",
+    "date": "2026-12-02",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80356/"
+    }
+  },
+  {
+    "title": "【JR九】103系1500番台E12編成を使用した団体臨時列車が運転",
+    "category": "cars",
+    "date": "2026-12-02",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80354/"
+    }
+  },
+  {
+    "title": "【小田急】4000形4059F(4059×10)新重検明けATO調整試運転",
+    "category": "cars",
+    "date": "2026-12-02",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80353/"
+    }
+  },
+  {
+    "title": "【JR海】383系A204編成が名古屋工場出場試運転",
+    "category": "cars",
+    "date": "2026-12-02",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80351/"
+    }
+  },
+  {
+    "title": "【JR九】415系Fo1511編成小倉総合車両センター出場",
+    "category": "cars",
+    "date": "2026-12-02",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80350/"
+    }
+  },
+  {
+    "title": "【東武】80050型81557Fが津覇車輌を出場し南栗橋工場へ入場回送",
+    "category": "news",
+    "date": "2026-12-02",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80349/"
+    }
+  },
+  {
+    "title": "【名鉄】6500系6511Fが廃車のため大江から東名古屋港へ回送",
+    "category": "cars",
+    "date": "2026-12-02",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80348/"
+    }
+  },
+  {
+    "title": "【JR九】キハ40-8054小倉総合車両センター入場",
+    "category": "cars",
+    "date": "2026-12-02",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80346/"
+    }
+  },
+  {
+    "title": "【京成】3000形3052編成が宗吾車両基地を出場し試運転",
+    "category": "cars",
+    "date": "2026-12-02",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80345/"
+    }
+  },
+  {
     "title": "西鉄バス「現金払い値上げ」福岡都市圏で運賃改定　数年後に完全キャッシュレス化",
     "category": "news",
     "date": "2026-12-01",
@@ -1671,132 +1797,6 @@
     "source": {
       "name": "2nd-train",
       "url": "https://2nd-train.net/topics/article/80242/"
-    }
-  },
-  {
-    "title": "【JR東】209系マリC444編成が大宮総合車両ベースを出場し回送",
-    "category": "cars",
-    "date": "2026-11-27",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80241/"
-    }
-  },
-  {
-    "title": "【JR西】223系2500番台RS55編成が草津線などで軸ダンパ走行試験",
-    "category": "cars",
-    "date": "2026-11-27",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80240/"
-    }
-  },
-  {
-    "title": "【伊予鉄】モハ50形51号「みかん電車」の期間限定ラッピングがお披露目",
-    "category": "cars",
-    "date": "2026-11-27",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80239/"
-    }
-  },
-  {
-    "title": "【京王】9000系9733Fの9133号車、9533号車、9583号車、9683号車が構内入換",
-    "category": "news",
-    "date": "2026-11-27",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80238/"
-    }
-  },
-  {
-    "title": "【阪急】5300系5321F(5321×7R)が故障明け試運転",
-    "category": "cars",
-    "date": "2026-11-27",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80237/"
-    }
-  },
-  {
-    "title": "【京王】7000系7803F+7703Fにホームドアが積み込まれ構内入換",
-    "category": "news",
-    "date": "2026-11-27",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80236/"
-    }
-  },
-  {
-    "title": "【JR東】719系5000番台Y8編成が新庄へ回送",
-    "category": "cars",
-    "date": "2026-11-27",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80235/"
-    }
-  },
-  {
-    "title": "【京王】1000系1760Fの1010号車、1754Fの1704号車、1776Fの1076号車、1126号車、1776号車が縦列",
-    "category": "news",
-    "date": "2026-11-27",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80232/"
-    }
-  },
-  {
-    "title": "【JR西】DE10-1076牽引のチキ2両編成による東萩工臨の実施",
-    "category": "cars",
-    "date": "2026-11-27",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80231/"
-    }
-  },
-  {
-    "title": "JR東海「新幹線セット」条件の普通列車フリーパス、再び発売",
-    "category": "travel",
-    "date": "2026-11-26",
-    "source": {
-      "name": "鉄道プレスネット",
-      "url": "https://news.railway-pressnet.com/archives/94589"
-    }
-  },
-  {
-    "title": "都市部で法人車両の「整備難民」が顕在化…ナルネットコミュニケーションズの“差配”戦略",
-    "category": "cars",
-    "date": "2026-11-26",
-    "source": {
-      "name": "レスポンス",
-      "url": "https://response.jp/article/2026/11/26/419450.html"
-    }
-  },
-  {
-    "title": "NearMeと東急不動産、シェア乗りサービス「RAKU MOVI by COMFORIA」開始…都内8物件が対象",
-    "category": "news",
-    "date": "2026-11-26",
-    "source": {
-      "name": "レスポンス",
-      "url": "https://response.jp/article/2026/11/26/419446.html"
-    }
-  },
-  {
-    "title": "常磐線の「各駅停車しか停まらない駅」が大変貌へ 地上40階建て高さ約150mの超高層ビルが着工",
-    "category": "news",
-    "date": "2026-11-26",
-    "source": {
-      "name": "乗りものニュース",
-      "url": "https://trafficnews.jp/post/730988"
-    }
-  },
-  {
-    "title": "鉄道やめて「タイヤで走る電車みたいな乗り物」実現へ本腰！ 将来は富士山－リニア直結「富士トラム」県が具体案公表 運賃は「1万円かからない」",
-    "category": "news",
-    "date": "2026-11-26",
-    "source": {
-      "name": "乗りものニュース",
-      "url": "https://trafficnews.jp/post/730544"
     }
   }
 ]
