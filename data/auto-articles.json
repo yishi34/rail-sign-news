@@ -45,6 +45,42 @@
     }
   },
   {
+    "title": "支線発→支線行きの名鉄「最長時間」特急に直通利用客はいるか？ 平日1往復だけ、早朝2時間弱の旅",
+    "category": "news",
+    "date": "2026-12-05",
+    "source": {
+      "name": "乗りものニュース",
+      "url": "https://trafficnews.jp/post/732340"
+    }
+  },
+  {
+    "title": "【近鉄】2430系 G36　五位堂検修車庫出場試運転",
+    "category": "cars",
+    "date": "2026-12-05",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80402/"
+    }
+  },
+  {
+    "title": "【京王】仙川駅2番線にホームドアが設置",
+    "category": "news",
+    "date": "2026-12-05",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80401/"
+    }
+  },
+  {
+    "title": "【JR東】JR船橋駅中央総武1・2番線のホームドアが稼働開始",
+    "category": "news",
+    "date": "2026-12-05",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80400/"
+    }
+  },
+  {
     "title": "秋田内陸縦貫鉄道「ヤマハピアノ支える」ネーミングライツで副駅名",
     "category": "news",
     "date": "2026-12-04",
@@ -1761,42 +1797,6 @@
     "source": {
       "name": "2nd-train",
       "url": "https://2nd-train.net/topics/article/80299/"
-    }
-  },
-  {
-    "title": "【JR東】E235系元トウ35編成がミツB35編成に東京総合車両ベースで転用改造中",
-    "category": "cars",
-    "date": "2026-11-29",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80298/"
-    }
-  },
-  {
-    "title": "【JR西】吹田総合車両所車両撮影ツアーでクモヤ145系の4両並びが実現",
-    "category": "cars",
-    "date": "2026-11-29",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80297/"
-    }
-  },
-  {
-    "title": "【東急】5000系5113Fが組み換え作業を実施 先頭車2両と中間車8両で10両編成に",
-    "category": "cars",
-    "date": "2026-11-29",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80296/"
-    }
-  },
-  {
-    "title": "【JR東】E531系K412編成が東大宮操車場へ回送",
-    "category": "cars",
-    "date": "2026-11-29",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80295/"
     }
   }
 ]
