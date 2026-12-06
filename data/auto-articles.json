@@ -90,6 +90,33 @@
     }
   },
   {
+    "title": "路面電車で「二つの城」をハシゴ!? お堀のデルタ線に“登り石垣”も…坊っちゃん列車が走る街に名城あり",
+    "category": "news",
+    "date": "2026-12-06",
+    "source": {
+      "name": "乗りものニュース",
+      "url": "https://trafficnews.jp/post/729511"
+    }
+  },
+  {
+    "title": "【JR東】DE10-1759+12系ばんえつ物語客車+DE10-1700で臨時快速「DL クリスマストレイン」を運転",
+    "category": "news",
+    "date": "2026-12-06",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80425/"
+    }
+  },
+  {
+    "title": "【京王】北野駅のホームドアが稼働開始(1・3番線)",
+    "category": "news",
+    "date": "2026-12-06",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80424/"
+    }
+  },
+  {
     "title": "支線発→支線行きの名鉄「最長時間」特急に直通利用客はいるか？ 平日1往復だけ、早朝2時間弱の旅",
     "category": "news",
     "date": "2026-12-05",
@@ -1770,33 +1797,6 @@
     "source": {
       "name": "乗りものニュース",
       "url": "https://trafficnews.jp/post/732302"
-    }
-  },
-  {
-    "title": "【西武】新桜台駅2番ホームにて ホームドア設置",
-    "category": "news",
-    "date": "2026-11-30",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80320/"
-    }
-  },
-  {
-    "title": "【阪急】6000系6011Fが正雀出場回送",
-    "category": "news",
-    "date": "2026-11-30",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80319/"
-    }
-  },
-  {
-    "title": "【東武】10030型11654Fが性能確認試運転",
-    "category": "cars",
-    "date": "2026-11-30",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80318/"
     }
   }
 ]
