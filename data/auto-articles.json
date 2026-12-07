@@ -81,6 +81,60 @@
     }
   },
   {
+    "title": "京成電鉄と北総鉄道「チーバくん」駅名に　千葉県のマスコットキャラ、20周年記念",
+    "category": "news",
+    "date": "2026-12-07",
+    "source": {
+      "name": "鉄道プレスネット",
+      "url": "https://news.railway-pressnet.com/archives/95188"
+    }
+  },
+  {
+    "title": "エフティテクノとテュフ ラインランド ジャパン、車両・部品の認可試験で基本合意書を締結",
+    "category": "cars",
+    "date": "2026-12-07",
+    "source": {
+      "name": "レスポンス",
+      "url": "https://response.jp/article/2026/12/07/419874.html"
+    }
+  },
+  {
+    "title": "オークネット「共有在庫市場」、ブロードリーフ「.cシリーズ」と連携開始…約8万台の車両データを閲覧可能に",
+    "category": "cars",
+    "date": "2026-12-07",
+    "source": {
+      "name": "レスポンス",
+      "url": "https://response.jp/article/2026/12/07/419872.html"
+    }
+  },
+  {
+    "title": "全長384kmのJR本線に「新駅」検討へ 実現すれば「日本最大級の商業リゾート」へのアクセスが改善",
+    "category": "news",
+    "date": "2026-12-07",
+    "source": {
+      "name": "乗りものニュース",
+      "url": "https://trafficnews.jp/post/734179"
+    }
+  },
+  {
+    "title": "【JR東】E257系OM-93編成が臨時特急「湘南国際マラソン2号」に充当",
+    "category": "cars",
+    "date": "2026-12-07",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80460/"
+    }
+  },
+  {
+    "title": "【秩鉄】C58-363がGV-E197系TS08編成に牽引され寄居から高崎へ送り込み",
+    "category": "cars",
+    "date": "2026-12-07",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80459/"
+    }
+  },
+  {
     "title": "水島臨海鉄道で「書道列車」運転",
     "category": "news",
     "date": "2026-12-06",
@@ -1743,60 +1797,6 @@
     "source": {
       "name": "2nd-train",
       "url": "https://2nd-train.net/topics/article/80324/"
-    }
-  },
-  {
-    "title": "【京王】2000系2704Fが営業運転開始",
-    "category": "news",
-    "date": "2026-12-01",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80323/"
-    }
-  },
-  {
-    "title": "【嵯峨野】嵯峨野トロッコ列車に「ありがとう そして新たな旅へ」記念ヘッドマーク取り付け",
-    "category": "news",
-    "date": "2026-12-01",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80322/"
-    }
-  },
-  {
-    "title": "【JR東】E131系コツG-12編成 大宮総合車両ベース出場",
-    "category": "cars",
-    "date": "2026-12-01",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80321/"
-    }
-  },
-  {
-    "title": "お城の“お堀”を電車が走った!? 今も痕跡クッキリな「廃線跡」 2都市に残る貴重な鉄道遺産",
-    "category": "news",
-    "date": "2026-12-01",
-    "source": {
-      "name": "乗りものニュース",
-      "url": "https://trafficnews.jp/post/725500"
-    }
-  },
-  {
-    "title": "【JR東】E531系カツK412編成が東大宮操車場から勝田へ回送",
-    "category": "cars",
-    "date": "2026-12-01",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80338/"
-    }
-  },
-  {
-    "title": "【メトロ】銀座線1000系1128編成が中野工場を出場し試運転",
-    "category": "cars",
-    "date": "2026-12-01",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80337/"
     }
   }
 ]
