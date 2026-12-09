@@ -45,6 +45,69 @@
     }
   },
   {
+    "title": "台湾高速鉄道の新型車両「追加購入」利用増でN700STは2倍に、S0系も導入か",
+    "category": "cars",
+    "date": "2026-12-10",
+    "source": {
+      "name": "鉄道プレスネット",
+      "url": "https://news.railway-pressnet.com/archives/95496"
+    }
+  },
+  {
+    "title": "名鉄常滑線名和駅に直結、物流施設「Marq 東海名和」着工…日本GLP",
+    "category": "news",
+    "date": "2026-12-10",
+    "source": {
+      "name": "レスポンス",
+      "url": "https://response.jp/article/2026/12/10/420024.html"
+    }
+  },
+  {
+    "title": "三菱ふそう、AIと車両データで運転行動分析の実証開始…運行コスト低減につながる将来サービスの可能性を検証",
+    "category": "cars",
+    "date": "2026-12-10",
+    "source": {
+      "name": "レスポンス",
+      "url": "https://response.jp/article/2026/12/10/420023.html"
+    }
+  },
+  {
+    "title": "東京モノレール、12月30日から年末年始ダイヤ。「初日の出フライト」に間に合う3時～4時台の早朝列車を臨時運行",
+    "category": "service",
+    "date": "2026-12-10",
+    "source": {
+      "name": "トラベル Watch",
+      "url": "https://travel.watch.impress.co.jp/docs/news/2163365.html"
+    }
+  },
+  {
+    "title": "新幹線に乗って東北・新潟へ行くとJRE POINTが60名に5万・300名に1万ポイント当たる冬キャンペーン",
+    "category": "news",
+    "date": "2026-12-10",
+    "source": {
+      "name": "トラベル Watch",
+      "url": "https://travel.watch.impress.co.jp/docs/news/2163318.html"
+    }
+  },
+  {
+    "title": "なぜ東海道新幹線「最長の駅間」に駅がない？  “着工後に中止”となった「幻の新駅」とは",
+    "category": "news",
+    "date": "2026-12-10",
+    "source": {
+      "name": "乗りものニュース",
+      "url": "https://trafficnews.jp/post/735317"
+    }
+  },
+  {
+    "title": "【小田急】8000形8066×4が海老名から相模大野へ臨時回送",
+    "category": "news",
+    "date": "2026-12-10",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80521/"
+    }
+  },
+  {
     "title": "赤色になったE5系U13編成が新潟へ",
     "category": "cars",
     "date": "2026-12-09",
@@ -177,6 +240,204 @@
     "source": {
       "name": "2nd-train",
       "url": "https://2nd-train.net/topics/article/80497/"
+    }
+  },
+  {
+    "title": "バッテリー機関車の自動走行システム、トンネル工事の資機材搬送を省人化…アクティオが熊谷組らと開発",
+    "category": "cars",
+    "date": "2026-12-09",
+    "source": {
+      "name": "レスポンス",
+      "url": "https://response.jp/article/2026/12/09/419998.html"
+    }
+  },
+  {
+    "title": "災害時の車両移動協定、エートス協同組合が広島県呉市と締結…レッカー移動や保管を支援",
+    "category": "cars",
+    "date": "2026-12-09",
+    "source": {
+      "name": "レスポンス",
+      "url": "https://response.jp/article/2026/12/09/419991.html"
+    }
+  },
+  {
+    "title": "東海道新幹線 品川駅でホームドア更新へ。初の“扉の短い”タイプ",
+    "category": "news",
+    "date": "2026-12-09",
+    "source": {
+      "name": "トラベル Watch",
+      "url": "https://travel.watch.impress.co.jp/docs/news/2163253.html"
+    }
+  },
+  {
+    "title": "2027年1月16日催行IGRいわて銀河鉄道，「IGR7000系録音ツアー」の参加者募集",
+    "category": "travel",
+    "date": "2026-12-09",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/event/2026/12/09/144500.html"
+    }
+  },
+  {
+    "title": "元は田園地帯だった!? 空港の近くに広がる「巨大貨物駅」 2社が左右に並ぶ光景に迫る",
+    "category": "news",
+    "date": "2026-12-09",
+    "source": {
+      "name": "乗りものニュース",
+      "url": "https://trafficnews.jp/post/734759"
+    }
+  },
+  {
+    "title": "【養老】7700系TQ05編成が塩浜出場試運転、行先表示器のフルカラーLED化や機器更新を実施",
+    "category": "cars",
+    "date": "2026-12-09",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80520/"
+    }
+  },
+  {
+    "title": "【近江】200形202F(元西武新2000系2453F)が彦根工場で長期留置",
+    "category": "news",
+    "date": "2026-12-09",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80519/"
+    }
+  },
+  {
+    "title": "【東臨】71-000形Z16編成J-TREC新津事業所出場甲種輸送",
+    "category": "cars",
+    "date": "2026-12-09",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80518/"
+    }
+  },
+  {
+    "title": "【西武】新101系1253F(赤電)先頭車2両が横瀬から廃車陸送",
+    "category": "cars",
+    "date": "2026-12-09",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80517/"
+    }
+  },
+  {
+    "title": "【JR東】209系500番台ケヨM71編成が大宮総合車両ベースへ入場回送",
+    "category": "cars",
+    "date": "2026-12-09",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80516/"
+    }
+  },
+  {
+    "title": "【JR四】チキ6000形4両が1000形気動車牽引で解体のため多度津工場入場",
+    "category": "cars",
+    "date": "2026-12-09",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80515/"
+    }
+  },
+  {
+    "title": "【阪急】8000系8040Fが試運転",
+    "category": "cars",
+    "date": "2026-12-09",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80514/"
+    }
+  },
+  {
+    "title": "【JR東】E233系マト16編成 ATO調整試運転",
+    "category": "cars",
+    "date": "2026-12-09",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80513/"
+    }
+  },
+  {
+    "title": "【都営】5500形5510編成が馬込車両検修場出場試運転",
+    "category": "cars",
+    "date": "2026-12-09",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80512/"
+    }
+  },
+  {
+    "title": "【JR四】2700系2704号車「きいろいアンパンマン列車」が多度津工場出場",
+    "category": "news",
+    "date": "2026-12-09",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80511/"
+    }
+  },
+  {
+    "title": "【東急】5050系4113F が新木場へ",
+    "category": "news",
+    "date": "2026-12-09",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80510/"
+    }
+  },
+  {
+    "title": "【小田急】3000形3654×8 ワンマン化工事を終えて試運転を実施",
+    "category": "cars",
+    "date": "2026-12-09",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80509/"
+    }
+  },
+  {
+    "title": "【JR西】205系NE404編成が京都鉄道博物館展示のため回送",
+    "category": "cars",
+    "date": "2026-12-09",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80508/"
+    }
+  },
+  {
+    "title": "【JR西】221系F03編成 吹田総合車両所本所出場試運転",
+    "category": "cars",
+    "date": "2026-12-09",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80507/"
+    }
+  },
+  {
+    "title": "【JR四】8000系S3編成「アンパンマン列車」がリニューアルを終えて多度津工場出場",
+    "category": "cars",
+    "date": "2026-12-09",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80506/"
+    }
+  },
+  {
+    "title": "【名鉄】新型通勤車両500系511Fが本線試運転を実施",
+    "category": "cars",
+    "date": "2026-12-09",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80505/"
+    }
+  },
+  {
+    "title": "【JR東】中央・総武線各駅停車 吉祥寺駅1番線にホームドアが設置",
+    "category": "news",
+    "date": "2026-12-09",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80504/"
     }
   },
   {
@@ -1536,267 +1797,6 @@
     "source": {
       "name": "2nd-train",
       "url": "https://2nd-train.net/topics/article/80392/"
-    }
-  },
-  {
-    "title": "【京王】5000系5733Fの運転台に「乗入れ運用禁止」のテープが貼り付け(202612)",
-    "category": "news",
-    "date": "2026-12-04",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80391/"
-    }
-  },
-  {
-    "title": "【阪急】5300系 5321F 故障明け夜間試運転",
-    "category": "cars",
-    "date": "2026-12-04",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80390/"
-    }
-  },
-  {
-    "title": "【東急】5050系5154F 長津田車両工場出場試運転",
-    "category": "cars",
-    "date": "2026-12-04",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80389/"
-    }
-  },
-  {
-    "title": "【JR東】E233系マリC5編成 方向転換回送",
-    "category": "cars",
-    "date": "2026-12-04",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80388/"
-    }
-  },
-  {
-    "title": "【JR東】E235系ミツB35編成(元トウ35編成)が東京総合車両ベースを出場",
-    "category": "cars",
-    "date": "2026-12-04",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80387/"
-    }
-  },
-  {
-    "title": "【阪神】1000系1206F(HS56)が新塗装となり尼崎工場出場試運転",
-    "category": "cars",
-    "date": "2026-12-04",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80386/"
-    }
-  },
-  {
-    "title": "【JR西】N700系P2編成「山陽ブルー」が営業運転を開始",
-    "category": "cars",
-    "date": "2026-12-04",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80385/"
-    }
-  },
-  {
-    "title": "【JR東】E131系コツG-05編成 大宮総合車両ベースへ入場回送",
-    "category": "cars",
-    "date": "2026-12-04",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80384/"
-    }
-  },
-  {
-    "title": "【西武】6050系6158Fの行先表示器を更新",
-    "category": "news",
-    "date": "2026-12-04",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80383/"
-    }
-  },
-  {
-    "title": "【西武】30000系30104F 武蔵丘車両検修場出場試運転",
-    "category": "cars",
-    "date": "2026-12-04",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80382/"
-    }
-  },
-  {
-    "title": "【西武】30000系38115F「飯能信用金庫 創立75周年記念つながりす号」が新宿線系統で運行開始",
-    "category": "news",
-    "date": "2026-12-04",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80381/"
-    }
-  },
-  {
-    "title": "【西武】「秩父夜祭」開催に伴い臨時特急・快速急行などを運転",
-    "category": "news",
-    "date": "2026-12-04",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80380/"
-    }
-  },
-  {
-    "title": "【JR東】E723系5000番台B-11編成が郡山総合車両ベースで陸送準備か",
-    "category": "cars",
-    "date": "2026-12-04",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80398/"
-    }
-  },
-  {
-    "title": "東急東横線5050系リニューアル車「運行開始日」決定　路線カラーのグラデーション",
-    "category": "news",
-    "date": "2026-12-03",
-    "source": {
-      "name": "鉄道プレスネット",
-      "url": "https://news.railway-pressnet.com/archives/95047"
-    }
-  },
-  {
-    "title": "コスモ石油ら6社、廃食用油由来の国産HVOで環境価値付き軽油を国内初供給へ…JR東日本グループがバスなどに利活用",
-    "category": "news",
-    "date": "2026-12-03",
-    "source": {
-      "name": "レスポンス",
-      "url": "https://response.jp/article/2026/12/03/419759.html"
-    }
-  },
-  {
-    "title": "年末年始に食べたい駅弁はどれ？　グランスタ東京の売上No.1弁当が集結「TOKYO BENTO EXPO（駅すぽ）」12月21日～1月末開催",
-    "category": "travel",
-    "date": "2026-12-03",
-    "source": {
-      "name": "トラベル Watch",
-      "url": "https://travel.watch.impress.co.jp/docs/news/2161397.html"
-    }
-  },
-  {
-    "title": "西武鉄道、今年も忘年会シーズンに増発。金曜夜は臨時列車を運行",
-    "category": "service",
-    "date": "2026-12-03",
-    "source": {
-      "name": "トラベル Watch",
-      "url": "https://travel.watch.impress.co.jp/docs/news/2161266.html"
-    }
-  },
-  {
-    "title": "2027年1月1日〜12月31日JR東日本，「新幹線YEAR2027」キャンペーンを実施",
-    "category": "news",
-    "date": "2026-12-03",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/03/124000.html"
-    }
-  },
-  {
-    "title": "伊予鉄道「合格祈願きっぷ」発売",
-    "category": "travel",
-    "date": "2026-12-03",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/03/123000.html"
-    }
-  },
-  {
-    "title": "12月19日〜2027年5月24日鉄道博物館で企画展「首都圏ラッシュ大作戦 ～指令！ 通勤輸送を改善せよ～」を開催",
-    "category": "news",
-    "date": "2026-12-03",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/event/2026/12/03/115500.html"
-    }
-  },
-  {
-    "title": "12月5日・6日福井鉄道，ドイツ製イベント用車両「レトラム」を運転",
-    "category": "cars",
-    "date": "2026-12-03",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/event/2026/12/03/115000.html"
-    }
-  },
-  {
-    "title": "しなの鉄道「開業30周年記念 思い出エッセイ・作文」を募集",
-    "category": "news",
-    "date": "2026-12-03",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/event/2026/12/03/114500.html"
-    }
-  },
-  {
-    "title": "「あってはならない」馬喰町駅での「突き落とし殺人事件」台湾の留学生も衝撃を明かす「居ても立っても居られなくなった」",
-    "category": "news",
-    "date": "2026-12-03",
-    "source": {
-      "name": "乗りものニュース",
-      "url": "https://trafficnews.jp/post/733436"
-    }
-  },
-  {
-    "title": "吉村知事「ホームドア」の有無ではなく「犯罪を許してはいけない」一部で起きる批判にコメント",
-    "category": "news",
-    "date": "2026-12-03",
-    "source": {
-      "name": "乗りものニュース",
-      "url": "https://trafficnews.jp/post/733603"
-    }
-  },
-  {
-    "title": "デザイン一新 東急の主力車両「リニューアル編成」がついに12月デビュー 5050系が「笑った顔」に",
-    "category": "cars",
-    "date": "2026-12-03",
-    "source": {
-      "name": "乗りものニュース",
-      "url": "https://trafficnews.jp/post/733649"
-    }
-  },
-  {
-    "title": "江ノ電のターミナル・藤沢駅の「時計」撤去へ 空きスペースはどうなる？",
-    "category": "news",
-    "date": "2026-12-03",
-    "source": {
-      "name": "乗りものニュース",
-      "url": "https://trafficnews.jp/post/733363"
-    }
-  },
-  {
-    "title": "「こだま」に乗るならコレ一択!?  “乗り得”N700系が大変身 「ゆったり旅」の新デザイン車両がお披露目",
-    "category": "cars",
-    "date": "2026-12-03",
-    "source": {
-      "name": "乗りものニュース",
-      "url": "https://trafficnews.jp/post/733573"
-    }
-  },
-  {
-    "title": "【秩鉄】C58 363+12系4両+デキ505で臨時列車「SL秩父曳き山夜祭り号」を運転",
-    "category": "service",
-    "date": "2026-12-03",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80368/"
-    }
-  },
-  {
-    "title": "【東急】5050系5162Fの新塗装ラッピングが完了",
-    "category": "cars",
-    "date": "2026-12-03",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80367/"
     }
   }
 ]
