@@ -45,6 +45,42 @@
     }
   },
   {
+    "title": "信越本線の新駅「豊岡だるま駅」2027年3月のダイヤ改正にあわせ開業",
+    "category": "service",
+    "date": "2026-12-12",
+    "source": {
+      "name": "鉄道プレスネット",
+      "url": "https://news.railway-pressnet.com/archives/95660"
+    }
+  },
+  {
+    "title": "“SLばんえつ物語”客車3両が秋田総合車両ベースへ",
+    "category": "cars",
+    "date": "2026-12-12",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2026/12/12/000000.html"
+    }
+  },
+  {
+    "title": "「黄色い山手線電車」デビュー決定！ 中央・総武線各駅停車で3月運転開始",
+    "category": "cars",
+    "date": "2026-12-12",
+    "source": {
+      "name": "乗りものニュース",
+      "url": "https://trafficnews.jp/post/736598"
+    }
+  },
+  {
+    "title": "前倒し開業なるか JR北海道「期待の新駅」見てきた タワマン・ホテル・商業施設… 野球を核に「新たな街」Fビレッジ",
+    "category": "news",
+    "date": "2026-12-12",
+    "source": {
+      "name": "乗りものニュース",
+      "url": "https://trafficnews.jp/post/735938"
+    }
+  },
+  {
     "title": "東海道新幹線「狭いホームドア」品川駅に初めて導入へ　精度向上でコスト削減可能に",
     "category": "news",
     "date": "2026-12-11",
@@ -537,6 +573,213 @@
     "source": {
       "name": "2nd-train",
       "url": "https://2nd-train.net/topics/article/80556/"
+    }
+  },
+  {
+    "title": "JR東日本，Suica利用可能エリアをひとつに統合へ〜2027年3月13日から32駅で新規利用開始〜",
+    "category": "news",
+    "date": "2026-12-11",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2026/12/11/233000.html"
+    }
+  },
+  {
+    "title": "土佐くろしお鉄道，3月13日にダイヤ改正を実施",
+    "category": "service",
+    "date": "2026-12-11",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2026/12/11/224500.html"
+    }
+  },
+  {
+    "title": "智頭急行，3月13日にダイヤ改正を実施",
+    "category": "service",
+    "date": "2026-12-11",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2026/12/11/224000.html"
+    }
+  },
+  {
+    "title": "ハピラインふくい，3月13日にダイヤ改正を実施〜多客期に敦賀駅—福井駅間を結ぶ臨時「新快速」を新設〜",
+    "category": "service",
+    "date": "2026-12-11",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2026/12/11/223500.html"
+    }
+  },
+  {
+    "title": "IRいしかわ鉄道，3月13日にダイヤ改正を実施",
+    "category": "service",
+    "date": "2026-12-11",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2026/12/11/223000.html"
+    }
+  },
+  {
+    "title": "あいの風とやま鉄道，3月13日にダイヤ改正を実施〜521系3両編成の運転を開始〜",
+    "category": "cars",
+    "date": "2026-12-11",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2026/12/11/222500.html"
+    }
+  },
+  {
+    "title": "えちごトキめき鉄道，3月13日にダイヤ改正を実施",
+    "category": "service",
+    "date": "2026-12-11",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2026/12/11/222000.html"
+    }
+  },
+  {
+    "title": "しなの鉄道，3月13日にダイヤ改正を実施",
+    "category": "service",
+    "date": "2026-12-11",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2026/12/11/221500.html"
+    }
+  },
+  {
+    "title": "北越急行，3月13日にダイヤ改正を実施",
+    "category": "service",
+    "date": "2026-12-11",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2026/12/11/221000.html"
+    }
+  },
+  {
+    "title": "愛知環状鉄道，3月13日にダイヤ改正を実施",
+    "category": "service",
+    "date": "2026-12-11",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2026/12/11/220500.html"
+    }
+  },
+  {
+    "title": "IGRいわて銀河鉄道，3月13日にダイヤ改正を実施",
+    "category": "service",
+    "date": "2026-12-11",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2026/12/11/220000.html"
+    }
+  },
+  {
+    "title": "相模鉄道，3月13日にダイヤ改正を実施",
+    "category": "service",
+    "date": "2026-12-11",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2026/12/11/195000.html"
+    }
+  },
+  {
+    "title": "小田急，3月13日にダイヤ改正を実施",
+    "category": "service",
+    "date": "2026-12-11",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2026/12/11/194000.html"
+    }
+  },
+  {
+    "title": "東葉高速鉄道，3月14日にダイヤ改正を実施",
+    "category": "service",
+    "date": "2026-12-11",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2026/12/11/193000.html"
+    }
+  },
+  {
+    "title": "【東急】3000系3112F長津田車両工場入場回送",
+    "category": "cars",
+    "date": "2026-12-11",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80581/"
+    }
+  },
+  {
+    "title": "【京王】8000系8708Fに「京王線湯スタンプラリー」ヘッドマーク掲出",
+    "category": "news",
+    "date": "2026-12-11",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80580/"
+    }
+  },
+  {
+    "title": "【広電】200形238号(ハノーバー電車)を使用したクリスマス電車運行開始(202612)",
+    "category": "news",
+    "date": "2026-12-11",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80579/"
+    }
+  },
+  {
+    "title": "【東急】5050系4105Fが新木場始発の各駅停車小手指行きとして運転",
+    "category": "service",
+    "date": "2026-12-11",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80570/"
+    }
+  },
+  {
+    "title": "【JR東】E233系8000番台ナハN4編成 国府津車輪転削返却回送",
+    "category": "cars",
+    "date": "2026-12-11",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80568/"
+    }
+  },
+  {
+    "title": "【阪急】8300系 8315F 故障明け試運転",
+    "category": "cars",
+    "date": "2026-12-11",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80567/"
+    }
+  },
+  {
+    "title": "【名鉄】2000系2003F 舞木検査場出場試運転",
+    "category": "cars",
+    "date": "2026-12-11",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80566/"
+    }
+  },
+  {
+    "title": "【京王】1000系1779Fに「年末年始輸送安全総点検」ヘッドマーク掲出",
+    "category": "news",
+    "date": "2026-12-11",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80565/"
+    }
+  },
+  {
+    "title": "【阪急】6両編成化された8000系8008Fが運用復帰",
+    "category": "cars",
+    "date": "2026-12-11",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80564/"
     }
   },
   {
@@ -1554,249 +1797,6 @@
     "source": {
       "name": "2nd-train",
       "url": "https://2nd-train.net/topics/article/80487/"
-    }
-  },
-  {
-    "title": "【西武】新101系1253F(赤電)先頭車が廃車陸送に伴う準備",
-    "category": "cars",
-    "date": "2026-12-08",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80485/"
-    }
-  },
-  {
-    "title": "【JR東】E233系マト16編成東京総合車両ベース出場回送",
-    "category": "cars",
-    "date": "2026-12-08",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80484/"
-    }
-  },
-  {
-    "title": "【JR四】8000系L3編成「アンパンマン列車」がリニューアルを終えて多度津工場出場試運転",
-    "category": "cars",
-    "date": "2026-12-08",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80483/"
-    }
-  },
-  {
-    "title": "東武80000系のローレル賞受賞記念車両撮影会ツアー開催",
-    "category": "cars",
-    "date": "2026-12-07",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/07/010000.html"
-    }
-  },
-  {
-    "title": "西武40000系48102編成が甲種輸送される",
-    "category": "cars",
-    "date": "2026-12-07",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/07/005000.html"
-    }
-  },
-  {
-    "title": "伊豆急行で8000系インドネシア仕様の撮影会",
-    "category": "news",
-    "date": "2026-12-07",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/07/003000.html"
-    }
-  },
-  {
-    "title": "一畑電車，新造車両10000系「天叢雲」のお披露目式を12月15日に開催",
-    "category": "cars",
-    "date": "2026-12-07",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/07/000000.html"
-    }
-  },
-  {
-    "title": "京成電鉄と北総鉄道「チーバくん」駅名に　千葉県のマスコットキャラ、20周年記念",
-    "category": "news",
-    "date": "2026-12-07",
-    "source": {
-      "name": "鉄道プレスネット",
-      "url": "https://news.railway-pressnet.com/archives/95188"
-    }
-  },
-  {
-    "title": "エフティテクノとテュフ ラインランド ジャパン、車両・部品の認可試験で基本合意書を締結",
-    "category": "cars",
-    "date": "2026-12-07",
-    "source": {
-      "name": "レスポンス",
-      "url": "https://response.jp/article/2026/12/07/419874.html"
-    }
-  },
-  {
-    "title": "オークネット「共有在庫市場」、ブロードリーフ「.cシリーズ」と連携開始…約8万台の車両データを閲覧可能に",
-    "category": "cars",
-    "date": "2026-12-07",
-    "source": {
-      "name": "レスポンス",
-      "url": "https://response.jp/article/2026/12/07/419872.html"
-    }
-  },
-  {
-    "title": "全長384kmのJR本線に「新駅」検討へ 実現すれば「日本最大級の商業リゾート」へのアクセスが改善",
-    "category": "news",
-    "date": "2026-12-07",
-    "source": {
-      "name": "乗りものニュース",
-      "url": "https://trafficnews.jp/post/734179"
-    }
-  },
-  {
-    "title": "【JR東】E257系OM-93編成が臨時特急「湘南国際マラソン2号」に充当",
-    "category": "cars",
-    "date": "2026-12-07",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80460/"
-    }
-  },
-  {
-    "title": "【秩鉄】C58-363がGV-E197系TS08編成に牽引され寄居から高崎へ送り込み",
-    "category": "cars",
-    "date": "2026-12-07",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80459/"
-    }
-  },
-  {
-    "title": "富山地鉄の鉄道線「全線みなし上下分離」で存続へ　新型車両の導入や新駅の設置も",
-    "category": "cars",
-    "date": "2026-12-07",
-    "source": {
-      "name": "鉄道プレスネット",
-      "url": "https://news.railway-pressnet.com/archives/95246"
-    }
-  },
-  {
-    "title": "北海道新幹線の延伸区間「13本目」トンネルが貫通　残る4本の進捗は",
-    "category": "news",
-    "date": "2026-12-07",
-    "source": {
-      "name": "鉄道プレスネット",
-      "url": "https://news.railway-pressnet.com/archives/95307"
-    }
-  },
-  {
-    "title": "電脳交通のクラウド配車「DS」、広島近鉄タクシーが導入…「GO」と連携",
-    "category": "news",
-    "date": "2026-12-07",
-    "source": {
-      "name": "レスポンス",
-      "url": "https://response.jp/article/2026/12/07/419898.html"
-    }
-  },
-  {
-    "title": "リーベルホテル大阪、素泊まりプランが3～4名利用限定50％オフに。ユニ春も注目USJまで1駅、天然温泉＆サウナ付き",
-    "category": "news",
-    "date": "2026-12-07",
-    "source": {
-      "name": "トラベル Watch",
-      "url": "https://travel.watch.impress.co.jp/docs/news/2162558.html"
-    }
-  },
-  {
-    "title": "12月8日〜2027年3月22日旧新橋停車場鉄道歴史展示室で第70回企画展「鉄道博物館収蔵資料展」開催",
-    "category": "news",
-    "date": "2026-12-07",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/event/2026/12/07/151000.html"
-    }
-  },
-  {
-    "title": "12月16日〜2027年2月15日ロマンスカーミュージアムで，企画展「海老名のまちと鉄道〜いま・むかし・これから〜」を開催",
-    "category": "news",
-    "date": "2026-12-07",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/event/2026/12/07/150500.html"
-    }
-  },
-  {
-    "title": "JR北海道，「2026年度 第3回中古部品販売オークション」を開催",
-    "category": "news",
-    "date": "2026-12-07",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/07/140500.html"
-    }
-  },
-  {
-    "title": "「昭和100年記念 岳南鉄道線 乗車券・入場券100枚セット」を発売",
-    "category": "news",
-    "date": "2026-12-07",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/07/140000.html"
-    }
-  },
-  {
-    "title": "鉄道博物館，冬のイベントを開催",
-    "category": "travel",
-    "date": "2026-12-07",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/event/2026/12/07/134500.html"
-    }
-  },
-  {
-    "title": "東武博物館で「冬休みイベント」開催",
-    "category": "travel",
-    "date": "2026-12-07",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/event/2026/12/07/134000.html"
-    }
-  },
-  {
-    "title": "12月19日催行福井鉄道，『激アツツアー クリスマス企画！「ふたつの880撮影会」』の参加者募集",
-    "category": "travel",
-    "date": "2026-12-07",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/event/2026/12/07/133500.html"
-    }
-  },
-  {
-    "title": "2027年1月1日富士山麓電気鉄道，「富士登山電車」による特別列車「新春おせち列車」を運行",
-    "category": "news",
-    "date": "2026-12-07",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/event/2026/12/07/133000.html"
-    }
-  },
-  {
-    "title": "【JR東】中野駅の西改札・西側南北通路が供用開始",
-    "category": "news",
-    "date": "2026-12-07",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80475/"
-    }
-  },
-  {
-    "title": "【南海】8300系8711F+8712Fが千代田工場出場試運転",
-    "category": "cars",
-    "date": "2026-12-07",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80473/"
     }
   }
 ]
