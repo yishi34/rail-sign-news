@@ -138,7 +138,7 @@ export default function YanakaTimetablePage() {
             <h2>路線別時刻表</h2>
             <span className="en-sub en">LINE TIMETABLES</span>
           </div>
-          <div style={{ marginBottom: 14 }}>
+          <div style={{ marginBottom: 14, display: "flex", flexWrap: "wrap", gap: 10 }}>
             <Link
               href="/yanaka/diagram"
               style={{
@@ -156,6 +156,24 @@ export default function YanakaTimetablePage() {
               }}
             >
               <span>YH 東海ライン本線 ダイヤグラム（列車運行図表）を見る →</span>
+            </Link>
+            <Link
+              href="/yanaka/diagram/okumusashi"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                padding: "9px 14px",
+                borderRadius: 6,
+                background: "#effaf3",
+                border: "1px solid #1b7a40",
+                color: "#14532d",
+                fontWeight: 700,
+                fontSize: 13.5,
+                textDecoration: "none",
+              }}
+            >
+              <span>OM 谷鉄 奥武蔵線 ダイヤグラム（列車運行図表）を見る →</span>
             </Link>
           </div>
           {pdfs.length > 0 && (
