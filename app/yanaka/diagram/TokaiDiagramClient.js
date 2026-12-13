@@ -1,25 +1,22 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, X } from 'lucide-react';
+import { ArrowLeft, SlidersHorizontal, X } from 'lucide-react';
 import styles from './diagram.module.css';
 
-const STATION_W = 230;
-const HEADER_H = 38;
-
 const REGION_TABS = [
-  { label: '関東区間（東京〜熱海）', range: [0, 93] },
-  { label: '東海区間（熱海〜名古屋）', range: [93, 214] },
-  { label: '関西区間（名古屋〜大阪梅田）', range: [214, 277] },
-  { label: '全線585km（278駅）', range: [0, 277] },
+  { label: '関東（東京〜熱海）', range: [0, 93] },
+  { label: '東海（熱海〜名古屋）', range: [93, 214] },
+  { label: '関西（名古屋〜大阪梅田）', range: [214, 277] },
+  { label: '全線585km', range: [0, 277] },
 ];
 
 const TIME_TABS = [
   { label: '全日 5:00〜24:30', range: [300, 1470], pxMin: 3.5 },
-  { label: '朝ラッシュ 6:30〜9:30', range: [390, 570], pxMin: 10.5 },
-  { label: '日中 10:00〜15:00', range: [600, 900], pxMin: 6.5 },
-  { label: '夕ラッシュ 17:00〜21:00', range: [1020, 1260], pxMin: 10.5 },
+  { label: '朝 6:30〜9:30', range: [390, 570], pxMin: 10.5 },
+  { label: '昼 10:00〜15:00', range: [600, 900], pxMin: 6.5 },
+  { label: '夕 17:00〜21:00', range: [1020, 1260], pxMin: 10.5 },
 ];
 
 function fmtMin(m) {
@@ -36,6 +33,21 @@ export default function TokaiDiagramClient({ diagram }) {
   const [dirFilter, setDirFilter] = useState('both');
   const [typeFilter, setTypeFilter] = useState('all');
   const [selectedId, setSelectedId] = useState(null);
+  const [isMobile, setIsMobile] = useState(false);
+  const [controlsOpen, setControlsOpen] = useState(false);
+
+  useEffect(() => {
+    const update = () => {
+      const mobile = window.innerWidth <= 760;
+      setIsMobile(mobile);
+    };
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+
+  const STATION_W = isMobile ? 142 : 230;
+  const HEADER_H = isMobile ? 32 : 38;
 
   const [s0, s1] = range;
   const [t0, t1] = timeRange;
@@ -82,73 +94,85 @@ export default function TokaiDiagramClient({ diagram }) {
   );
 
   return (
-    <main className={styles.app}>
-      <header className={styles.toolbar}>
-        <Link href="/yanaka" className={styles.backLink} title="谷中日本鉄道トップへ" aria-label="谷中日本鉄道トップへ">
-          <ArrowLeft size={18} />
-        </Link>
-        <div className={styles.brand}>
-          <span className={styles.badge}>YH 東海ライン</span>
-          <div className={styles.title}>
-            <strong>東海ライン本線 ダイヤグラム（列車運行図表）</strong>
-            <span>
-              {subStations[0].name}〜{subStations[subStations.length - 1].name}（{subStations.length}駅・表示列車{' '}
-              {visibleTrains.length}本）
-            </span>
+    <div className={styles.app}>
+      <div className={styles.toolbar}>
+        <div className={styles.topRow}>
+          <Link href="/yanaka" className={styles.backLink} title="谷中日本鉄道トップへ" aria-label="谷中日本鉄道トップへ">
+            <ArrowLeft size={18} />
+          </Link>
+          <div className={styles.brand}>
+            <span className={styles.badge}>YH 東海</span>
+            <div className={styles.title}>
+              <strong>東海ライン本線 ダイヤグラム</strong>
+              <span>
+                {subStations[0].name}〜{subStations[subStations.length - 1].name}（{visibleTrains.length}本）
+              </span>
+            </div>
+          </div>
+          <button
+            type="button"
+            className={styles.mobileToggle}
+            aria-expanded={controlsOpen}
+            onClick={() => setControlsOpen((v) => !v)}
+          >
+            <SlidersHorizontal size={14} />
+            <span>{controlsOpen ? '閉じる' : '区間・時間'}</span>
+          </button>
+        </div>
+
+        <div className={`${styles.controlsBar} ${controlsOpen ? styles.open : ''}`}>
+          <div className={styles.segGroup} role="group" aria-label="表示区間">
+            {REGION_TABS.map((tab) => {
+              const active = range[0] === tab.range[0] && range[1] === tab.range[1];
+              return (
+                <button
+                  key={tab.label}
+                  type="button"
+                  className={`${styles.segBtn} ${active ? styles.active : ''}`}
+                  onClick={() => {
+                    setRange(tab.range);
+                    setPxPerStation(tab.range[1] - tab.range[0] > 180 ? 15 : 26);
+                  }}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className={styles.segGroup} role="group" aria-label="時間帯">
+            {TIME_TABS.map((tab) => {
+              const active = timeRange[0] === tab.range[0] && timeRange[1] === tab.range[1];
+              return (
+                <button
+                  key={tab.label}
+                  type="button"
+                  className={`${styles.segBtn} ${active ? styles.active : ''}`}
+                  onClick={() => {
+                    setTimeRange(tab.range);
+                    setPxPerMin(tab.pxMin);
+                  }}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className={styles.filters}>
+            <select aria-label="上下線" value={dirFilter} onChange={(e) => setDirFilter(e.target.value)}>
+              <option value="both">下り・上り両方</option>
+              <option value="down">下り（大阪梅田方面）</option>
+              <option value="up">上り（東京方面）</option>
+            </select>
+            <select aria-label="種別" value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)}>
+              <option value="all">全種別（特急〜普通）</option>
+              <option value="express">優等列車のみ</option>
+              <option value="izumi">特急いずみのみ</option>
+            </select>
           </div>
         </div>
-
-        <div className={styles.segGroup} role="group" aria-label="表示区間">
-          {REGION_TABS.map((tab) => {
-            const active = range[0] === tab.range[0] && range[1] === tab.range[1];
-            return (
-              <button
-                key={tab.label}
-                type="button"
-                className={`${styles.segBtn} ${active ? styles.active : ''}`}
-                onClick={() => {
-                  setRange(tab.range);
-                  setPxPerStation(tab.range[1] - tab.range[0] > 180 ? 15 : 26);
-                }}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className={styles.segGroup} role="group" aria-label="時間帯">
-          {TIME_TABS.map((tab) => {
-            const active = timeRange[0] === tab.range[0] && timeRange[1] === tab.range[1];
-            return (
-              <button
-                key={tab.label}
-                type="button"
-                className={`${styles.segBtn} ${active ? styles.active : ''}`}
-                onClick={() => {
-                  setTimeRange(tab.range);
-                  setPxPerMin(tab.pxMin);
-                }}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className={styles.filters}>
-          <select aria-label="上下線" value={dirFilter} onChange={(e) => setDirFilter(e.target.value)}>
-            <option value="both">下り・上り両方</option>
-            <option value="down">下り（大阪梅田方面）のみ</option>
-            <option value="up">上り（東京方面）のみ</option>
-          </select>
-          <select aria-label="種別" value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)}>
-            <option value="all">全種別（特急〜普通）</option>
-            <option value="express">優等列車のみ（特急・新快・急行・快速）</option>
-            <option value="izumi">特急いずみのみ（甲・乙・α・β）</option>
-          </select>
-        </div>
-      </header>
+      </div>
 
       <div className={styles.legendStrip}>
         {Object.entries(types).map(([k, t]) => (
@@ -161,10 +185,16 @@ export default function TokaiDiagramClient({ diagram }) {
 
       <div className={styles.main}>
         <div className={styles.scroller}>
-          <div className={styles.gridWrap}>
+          <div
+            className={styles.gridWrap}
+            style={{
+              gridTemplateColumns: `${STATION_W}px auto`,
+              gridTemplateRows: `${HEADER_H}px auto`,
+            }}
+          >
             <div className={styles.corner}>
               <span>駅名</span>
-              <span>営業キロ</span>
+              {!isMobile && <span>営業キロ</span>}
             </div>
 
             <svg className={styles.timeHeader} width={chartW} height={HEADER_H}>
@@ -174,9 +204,9 @@ export default function TokaiDiagramClient({ diagram }) {
                   <text
                     key={tl.m}
                     x={tl.x}
-                    y={24}
+                    y={isMobile ? 20 : 24}
                     textAnchor="middle"
-                    fontSize={tl.isHour ? 14 : 11.5}
+                    fontSize={tl.isHour ? (isMobile ? 12.5 : 14) : isMobile ? 10.5 : 11.5}
                     fontWeight={tl.isHour ? 800 : 600}
                     fill={tl.isHour ? '#132a20' : '#4a6558'}
                   >
@@ -201,24 +231,29 @@ export default function TokaiDiagramClient({ diagram }) {
                     {(st.major || pxPerStation >= 15) && (
                       <>
                         <text
-                          x={12}
+                          x={isMobile ? 8 : 12}
                           y={y + 4.5}
-                          fontSize={st.major ? 14 : 12}
+                          fontSize={st.major ? (isMobile ? 12.5 : 14) : isMobile ? 11 : 12}
                           fontWeight={st.major ? 800 : 600}
                           fill={st.major ? '#0f172a' : '#334155'}
+                          stroke="#ffffff"
+                          strokeWidth={4}
+                          paintOrder="stroke"
                         >
                           {st.name}
                         </text>
-                        <text
-                          x={STATION_W - 10}
-                          y={y + 4}
-                          textAnchor="end"
-                          fontSize={11}
-                          fontWeight={st.major ? 700 : 500}
-                          fill="#64748b"
-                        >
-                          {st.km.toFixed(1)}
-                        </text>
+                        {!isMobile && (
+                          <text
+                            x={STATION_W - 10}
+                            y={y + 4}
+                            textAnchor="end"
+                            fontSize={11}
+                            fontWeight={st.major ? 700 : 500}
+                            fill="#64748b"
+                          >
+                            {st.km.toFixed(1)}
+                          </text>
+                        )}
                       </>
                     )}
                   </g>
@@ -310,7 +345,7 @@ export default function TokaiDiagramClient({ diagram }) {
                       points={ptsStr}
                       fill="none"
                       stroke="transparent"
-                      strokeWidth={12}
+                      strokeWidth={14}
                       style={{ cursor: 'pointer' }}
                       onClick={() => setSelectedId(tr.id)}
                     />
@@ -382,6 +417,6 @@ export default function TokaiDiagramClient({ diagram }) {
           </aside>
         )}
       </div>
-    </main>
+    </div>
   );
 }
