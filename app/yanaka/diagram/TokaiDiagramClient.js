@@ -61,13 +61,14 @@ export default function TokaiDiagramClient({ diagram }) {
 
   const timeLines = useMemo(() => {
     const arr = [];
-    const startGrid = Math.ceil(t0 / 10) * 10;
-    for (let m = startGrid; m <= t1; m += 10) {
+    const step = pxPerMin >= 7.5 ? 1 : pxPerMin >= 3.8 ? 5 : pxPerMin >= 2.0 ? 10 : pxPerMin >= 1.1 ? 30 : 60;
+    const startGrid = Math.ceil(t0 / step) * step;
+    for (let m = startGrid; m <= t1; m += step) {
       const isHour = m % 60 === 0;
       const isHalf = m % 30 === 0;
-      if (!isHour && !isHalf && pxPerMin < 2.2) continue;
-      if (!isHour && pxPerMin < 1.1) continue;
-      arr.push({ m, x: xOf(m), isHour, isHalf });
+      const isTen = m % 10 === 0;
+      const isFive = m % 5 === 0;
+      arr.push({ m, x: xOf(m), isHour, isHalf, isTen, isFive });
     }
     return arr;
   }, [t0, t1, pxPerMin]);
@@ -199,7 +200,7 @@ export default function TokaiDiagramClient({ diagram }) {
 
             <svg className={styles.timeHeader} width={chartW} height={HEADER_H}>
               {timeLines
-                .filter((tl) => tl.isHour || (tl.isHalf && pxPerMin >= 4.0))
+                .filter((tl) => tl.isHour || (tl.isHalf && pxPerMin >= 4.0) || (tl.isTen && pxPerMin >= 11.5))
                 .map((tl) => (
                   <text
                     key={tl.m}
@@ -269,8 +270,18 @@ export default function TokaiDiagramClient({ diagram }) {
                   y1={0}
                   x2={tl.x}
                   y2={chartH}
-                  stroke={tl.isHour ? '#6e9f88' : tl.isHalf ? '#b2cfc1' : '#e3eee8'}
-                  strokeWidth={tl.isHour ? 1.6 : 0.9}
+                  stroke={
+                    tl.isHour
+                      ? '#558b73'
+                      : tl.isHalf
+                        ? '#8eb8a4'
+                        : tl.isTen
+                          ? '#b7d4c6'
+                          : tl.isFive
+                            ? '#d4e6dd'
+                            : '#ebf3ef'
+                  }
+                  strokeWidth={tl.isHour ? 1.8 : tl.isHalf ? 1.2 : tl.isTen ? 0.9 : tl.isFive ? 0.75 : 0.55}
                   strokeDasharray={tl.isHalf && !tl.isHour ? '5 4' : undefined}
                 />
               ))}
@@ -358,7 +369,7 @@ export default function TokaiDiagramClient({ diagram }) {
         </div>
 
         <div className={styles.zoomCtrl}>
-          <button type="button" onClick={() => setPxPerMin((v) => Math.min(18, v * 1.35))}>
+          <button type="button" onClick={() => setPxPerMin((v) => Math.min(28, v * 1.35))}>
             横＋
           </button>
           <button type="button" onClick={() => setPxPerMin((v) => Math.max(1.0, v / 1.35))}>
