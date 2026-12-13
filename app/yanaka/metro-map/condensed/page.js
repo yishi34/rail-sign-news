@@ -1,4 +1,4 @@
-import mapData from '../../../../data/map-3d-kml.json';
+import mapData from '../../../../data/map-national-kml.json';
 import { buildSchematic } from '../../../../data/metro-schematic';
 import SchematicMap from '../SchematicMap';
 
