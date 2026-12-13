@@ -1,7 +1,4 @@
-import mapData from '../../../../data/map-national-kml.json';
-import yanakaData from '../../../../data/yanaka.json';
-import { buildTokaiDiagram } from '../../../../data/tokai-diagram';
-import { buildOkumusashiDiagram } from '../../../../data/okumusashi-diagram';
+import { getAllDiagrams } from '../../../../data/diagram-registry';
 import TokaiDiagramClient from '../TokaiDiagramClient';
 
 export const metadata = {
@@ -12,7 +9,5 @@ export const metadata = {
 };
 
 export default function OkumusashiDiagramPage() {
-  const tokai = buildTokaiDiagram(mapData.lines);
-  const okumusashi = buildOkumusashiDiagram(mapData.lines, yanakaData);
-  return <TokaiDiagramClient diagrams={{ tokai, okumusashi }} initialLine="okumusashi" />;
+  return <TokaiDiagramClient diagrams={getAllDiagrams()} initialLine="okumusashi" />;
 }

@@ -64,6 +64,31 @@ const LINE_CONFIGS = {
       { value: 'express', label: '急行のみ' },
     ],
   },
+  matsusato: {
+    id: 'matsusato',
+    badge: 'MS 松里',
+    badgeBg: '#2e4a8f',
+    title: '松里線 ダイヤグラム',
+    ariaLabel: '松里線 ダイヤグラム',
+    defaultRange: [0, 87],
+    defaultTimeRange: [390, 570],
+    defaultPxMin: 10.5,
+    defaultPxStation: 20,
+    dirDown: '下り（水戸・城里中央方面）',
+    dirUp: '上り（谷鉄上野方面）',
+    regionTabs: [
+      { label: '全線167.5km（上野〜城里中央）', range: [0, 87], pxStation: 20 },
+      { label: '都市部（上野〜谷鉄取手）', range: [0, 30], pxStation: 28 },
+      { label: '茨城（取手〜水戸〜城里中央）', range: [30, 87], pxStation: 24 },
+    ],
+    timeTabs: [
+      { label: '全日 4:40〜24:30', range: [280, 1470], pxMin: 3.5 },
+      { label: '朝 6:30〜9:30', range: [390, 570], pxMin: 10.5 },
+      { label: '昼 10:00〜15:00', range: [600, 900], pxMin: 6.5 },
+      { label: '夕 17:00〜21:00', range: [1020, 1260], pxMin: 10.5 },
+    ],
+    typeOptions: [{ value: 'all', label: '全列車（各駅停車）' }],
+  },
 };
 
 function fmtMin(m) {

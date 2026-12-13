@@ -175,6 +175,24 @@ export default function YanakaTimetablePage() {
             >
               <span>OM 谷鉄 奥武蔵線 ダイヤグラム（列車運行図表）を見る →</span>
             </Link>
+            <Link
+              href="/yanaka/diagram/matsusato"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                padding: "9px 14px",
+                borderRadius: 6,
+                background: "#eef3fc",
+                border: "1px solid #2e4a8f",
+                color: "#1e3a8a",
+                fontWeight: 700,
+                fontSize: 13.5,
+                textDecoration: "none",
+              }}
+            >
+              <span>MS 谷鉄 松里線 ダイヤグラム（列車運行図表）を見る →</span>
+            </Link>
           </div>
           {pdfs.length > 0 && (
             <div className="tt-pdf-list">
