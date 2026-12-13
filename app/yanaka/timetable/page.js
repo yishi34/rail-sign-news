@@ -193,6 +193,24 @@ export default function YanakaTimetablePage() {
             >
               <span>MS 谷鉄 松里線 ダイヤグラム（列車運行図表）を見る →</span>
             </Link>
+            <Link
+              href="/yanaka/diagram/hinotama"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                padding: "9px 14px",
+                borderRadius: 6,
+                background: "#ecfeff",
+                border: "1px solid #0b8a8f",
+                color: "#0e7490",
+                fontWeight: 700,
+                fontSize: 13.5,
+                textDecoration: "none",
+              }}
+            >
+              <span>HT 谷鉄 檜多摩線 ダイヤグラム（列車運行図表）を見る →</span>
+            </Link>
           </div>
           {pdfs.length > 0 && (
             <div className="tt-pdf-list">

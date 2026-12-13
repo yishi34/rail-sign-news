@@ -89,6 +89,31 @@ const LINE_CONFIGS = {
     ],
     typeOptions: [{ value: 'all', label: '全列車（各駅停車）' }],
   },
+  hinotama: {
+    id: 'hinotama',
+    badge: 'HT 檜多摩',
+    badgeBg: '#0b8a8f',
+    title: '檜多摩線 ダイヤグラム',
+    ariaLabel: '檜多摩線 ダイヤグラム',
+    defaultRange: [0, 15],
+    defaultTimeRange: [300, 1470],
+    defaultPxMin: 3.5,
+    defaultPxStation: 34,
+    dirDown: '下り（五日市・神宮寺方面）',
+    dirUp: '上り（谷鉄八王子方面）',
+    regionTabs: [
+      { label: '全線29.3km（八王子〜神宮寺）', range: [0, 15], pxStation: 34 },
+      { label: '市街区間（八王子〜五日市）', range: [0, 9], pxStation: 40 },
+      { label: '山間区間（五日市〜神宮寺）', range: [9, 15], pxStation: 44 },
+    ],
+    timeTabs: [
+      { label: '全日 5:00〜24:30', range: [300, 1470], pxMin: 3.5 },
+      { label: '朝 6:30〜9:30', range: [390, 570], pxMin: 10.5 },
+      { label: '昼 10:00〜15:00', range: [600, 900], pxMin: 6.5 },
+      { label: '夕 17:00〜21:00', range: [1020, 1260], pxMin: 10.5 },
+    ],
+    typeOptions: [{ value: 'all', label: '全列車（各駅停車）' }],
+  },
 };
 
 function fmtMin(m) {
