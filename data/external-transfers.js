@@ -30,6 +30,10 @@ export const EXTERNAL_TRANSFERS = {
     short: 'JR・日比谷線・TX',
     lines: ['JR各線', '東京メトロ日比谷線', 'つくばエクスプレス'],
   },
+  'matsusato:2': {
+    short: '東武・メトロ・都営・京成',
+    lines: ['東武スカイツリーライン', '東京メトロ半蔵門線', '都営浅草線', '京成押上線'],
+  },
   'tono:1': {
     short: 'JR・メトロ銀座線',
     lines: ['JR山手線', 'JR京浜東北線', 'JR中央線', '東京メトロ銀座線'],
@@ -39,8 +43,8 @@ export const EXTERNAL_TRANSFERS = {
     lines: ['JR各線', '京急線'],
   },
   'gotanda:0': {
-    short: '東急五反田線直通・JR・都営',
-    lines: ['東急五反田線（直通運転）', 'JR山手線', '都営浅草線'],
+    short: '東急池上線直通・JR・都営',
+    lines: ['東急池上線（直通運転）', 'JR山手線', '都営浅草線'],
   },
   '大井町': {
     short: '東急大井町線直通・JR・りんかい',

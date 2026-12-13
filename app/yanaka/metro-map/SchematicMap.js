@@ -19,12 +19,28 @@ import {
 import styles from './map.module.css';
 
 const MAX_PNG_PIXELS = 16_000_000;
+const V_ROTATE_CHARS = {
+  'ー': '｜',
+  '−': '｜',
+  '-': '｜',
+  '（': '︵',
+  '）': '︶',
+  '〈': '︿',
+  '〉': '﹀',
+};
 
 export default function SchematicMap({ diagram }) {
-  const { routes, stations, sheet, totalStops, variant } = diagram;
-  const compact = variant !== 'standard';
-  const mapTitle = variant === 'condensed' ? '首都圏路線図 凝縮版' : variant === 'dense' ? '首都圏路線図 高密度版' : compact ? '首都圏路線図 コンパクト版' : '首都圏路線図';
-  const fileName = `yanaka-metropolitan-${compact ? variant : 'network'}`;
+  const {
+    routes,
+    externalRoutes = [],
+    externalThroughLines = [],
+    faintExternalLines = [],
+    routeBadges = [],
+    stations,
+    sheet,
+    totalStops,
+  } = diagram;
+
   const svgRef = useRef(null);
   const groupRef = useRef(null);
   const zoomRef = useRef(null);
@@ -38,13 +54,15 @@ export default function SchematicMap({ diagram }) {
   const [legendOpen, setLegendOpen] = useState(false);
   const [zoomPct, setZoomPct] = useState(100);
 
-  const routesById = useMemo(() => new Map(routes.map((r) => [r.id, r])), [routes]);
+  const allRoutes = useMemo(() => [...routes, ...externalRoutes], [routes, externalRoutes]);
+  const routesById = useMemo(() => new Map(allRoutes.map((r) => [r.id, r])), [allRoutes]);
 
   const trimmedQuery = query.trim();
   const searchResults = useMemo(() => {
     if (!trimmedQuery) return [];
+    const q = trimmedQuery.toLowerCase();
     return stations
-      .filter((s) => s.names.some((n) => n.trim().includes(trimmedQuery)))
+      .filter((s) => s.names.some((n) => n.trim().toLowerCase().includes(q)))
       .slice(0, 12);
   }, [stations, trimmedQuery]);
 
@@ -60,7 +78,7 @@ export default function SchematicMap({ diagram }) {
     };
 
     const behavior = zoom()
-      .scaleExtent([0.45, 36])
+      .scaleExtent([0.65, 24])
       .clickDistance(4)
       .wheelDelta(calcWheelDelta)
       .on('zoom', (event) => {
@@ -74,7 +92,6 @@ export default function SchematicMap({ diagram }) {
     const handleViewportWheel = (event) => {
       if (event.deltaY === 0) return;
       event.preventDefault();
-      // SVG外のオーバーレイ（コントロールバー・駅情報カード等）でのホイール操作もズームに連動させる
       if (svgEl && svgEl.contains(event.target)) return;
       const factor = Math.pow(2, calcWheelDelta(event));
       svg.call(behavior.scaleBy, factor);
@@ -100,7 +117,7 @@ export default function SchematicMap({ diagram }) {
     setActive(null);
   }
 
-  function focusStation(station, k = 5.5) {
+  function focusStation(station, k = 4.2) {
     if (!zoomRef.current) return;
     setSelected(station.id);
     setQuery('');
@@ -114,9 +131,10 @@ export default function SchematicMap({ diagram }) {
   function focusCenter() {
     const hub = stations.find((s) => s.id === '谷鉄東京') || stations[0];
     if (!hub || !zoomRef.current) return;
+    const k = 2.8;
     select(svgRef.current).call(
       zoomRef.current.transform,
-      zoomIdentity.translate(sheet.width / 2 - hub.x * 3.4, sheet.height / 2 - hub.y * 3.4).scale(3.4)
+      zoomIdentity.translate(sheet.width / 2 - hub.x * k, sheet.height / 2 - hub.y * k).scale(k)
     );
   }
 
@@ -148,7 +166,7 @@ export default function SchematicMap({ diagram }) {
       await document.fonts.ready;
       const blob = new Blob([makeSVG()], { type: 'image/svg+xml;charset=utf-8' });
       if (format === 'svg') {
-        save(blob, `${fileName}.svg`);
+        save(blob, 'yanaka-metropolitan-network.svg');
         return;
       }
       url = URL.createObjectURL(blob);
@@ -167,7 +185,7 @@ export default function SchematicMap({ diagram }) {
       context.drawImage(img, 0, 0, canvas.width, canvas.height);
       const png = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
       if (!png) throw new Error('export');
-      save(png, `${fileName}.png`);
+      save(png, 'yanaka-metropolitan-network.png');
     } catch {
       setError('画像を保存できませんでした。もう一度お試しください。');
     } finally {
@@ -177,7 +195,11 @@ export default function SchematicMap({ diagram }) {
   }
 
   const chosen = stations.find((s) => s.id === selected);
-  const northX = sheet.width - 230;
+  const colStep = Math.floor((sheet.width - 200) / 9);
+  const orderedStations = useMemo(
+    () => [...stations.filter((s) => !s.isMajorPill), ...stations.filter((s) => !!s.isMajorPill)],
+    [stations]
+  );
 
   return (
     <main className={styles.app}>
@@ -187,14 +209,8 @@ export default function SchematicMap({ diagram }) {
         </Link>
         <div className={styles.title}>
           <strong>首都圏路線図</strong>
-          <span>谷中日本鉄道（{routes.length}路線・延べ{totalStops}駅）</span>
+          <span>谷中日本鉄道（{routes.length}路線・{totalStops}駅）</span>
         </div>
-        <nav aria-label="路線図の形式">
-          <Link href="/yanaka/metro-map" aria-current={!compact ? 'page' : undefined}>通常版</Link>
-          <Link href="/yanaka/metro-map/compact" aria-current={variant === 'compact' ? 'page' : undefined}>コンパクト版</Link>
-          <Link href="/yanaka/metro-map/dense" aria-current={variant === 'dense' ? 'page' : undefined}>高密度版</Link>
-          <Link href="/yanaka/metro-map/condensed" aria-current={variant === 'condensed' ? 'page' : undefined}>凝縮版</Link>
-        </nav>
         <div className={styles.search}>
           <Search size={17} />
           <input
@@ -218,7 +234,7 @@ export default function SchematicMap({ diagram }) {
                 searchResults.map((s) => (
                   <button key={s.id} onClick={() => focusStation(s)}>
                     <span>{s.name}</span>
-                    <small>{s.routes.map((id) => routesById.get(id).name).join('・')}</small>
+                    <small>{s.routes.map((id) => routesById.get(id)?.name).filter(Boolean).join('・')}</small>
                   </button>
                 ))
               ) : (
@@ -267,7 +283,7 @@ export default function SchematicMap({ diagram }) {
             </button>
           ))}
           <p className={styles.note}>
-            {compact ? '空想鉄道 No.522953 準拠。駅間距離と方角は実際とは異なります。' : '空想鉄道 No.522953 のKML正データを基に、地理的位置関係を保って白紙上に直線模式化しています。マウスホイールで拡大縮小・ドラッグで移動できます。'}
+            空想鉄道 No.522953 準拠。熱海・軽井沢・草津温泉・黒磯・水戸・多古町までを1枚の東京近郊路線図として構成しています。マウスホイールで拡大縮小・ドラッグで移動できます。
           </p>
           <div className={styles.links}>
             <Link href="/yanaka/national-map" className={styles.other}>
@@ -282,146 +298,422 @@ export default function SchematicMap({ diagram }) {
           </div>
         </aside>
 
-        <section className={styles.viewport} ref={viewportRef} aria-label={mapTitle}>
+        <section className={styles.viewport} ref={viewportRef} aria-label="首都圏路線図">
           <svg
             ref={svgRef}
             viewBox={`0 0 ${sheet.width} ${sheet.height}`}
             className={styles.svg}
             role="img"
-            aria-label={`谷中日本鉄道 首都圏${routes.length}路線 延べ${totalStops}駅の首都圏路線図`}
+            aria-label={`谷中日本鉄道 東京近郊${routes.length}路線 延べ${totalStops}駅の首都圏路線図`}
           >
-            <title>{`谷中日本鉄道 ${mapTitle}`}</title>
-            <g ref={groupRef} data-map-content="" fontFamily='Arial, "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif'>
+            <title>谷中日本鉄道 東京近郊路線図</title>
+            <g
+              ref={groupRef}
+              data-map-content=""
+              textRendering="geometricPrecision"
+              fontFamily='Arial, "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif'
+            >
               <rect width={sheet.width} height={sheet.height} fill="#ffffff" />
+              <rect
+                x="32"
+                y="28"
+                width={sheet.width - 64}
+                height={sheet.height - 56}
+                rx="12"
+                fill="none"
+                stroke="#18804a"
+                strokeWidth="7"
+              />
 
-              {/* シート上部ヘッダー */}
-              {compact && <rect x="14" y="14" width={sheet.width - 28} height={sheet.height - 28} fill="none" stroke="#243239" strokeWidth="8" />}
-              <rect x="100" y="80" width="28" height="180" fill="#e5b92b" />
-              <rect x="142" y="80" width="28" height="180" fill="#18804a" />
-              <text x="210" y="168" fontSize="128" fontWeight="700" fill="#17252a">
-                谷中日本鉄道　{mapTitle}
+              {/* 上部ヘッダー帯 */}
+              <rect x="36" y="32" width={sheet.width - 72} height="220" fill="#f6faf8" />
+              <line x1="36" y1="252" x2={sheet.width - 36} y2="252" stroke="#18804a" strokeWidth="5" />
+              <rect x="96" y="66" width="22" height="150" fill="#e5b92b" />
+              <rect x="128" y="66" width="22" height="150" fill="#18804a" />
+              <text x="178" y="142" fontSize="92" fontWeight="800" fill="#152226" letterSpacing="2.5">
+                谷中日本鉄道　東京近郊路線図
               </text>
-              <text x="212" y="248" fontSize="50" letterSpacing="0.8" fill="#667176">
-                YANAKA JAPAN RAILWAY / METROPOLITAN NETWORK (25 LINES)
+              <text x="180" y="202" fontSize="34" fontWeight="600" fill="#4f6066" letterSpacing="1">
+                YANAKA JAPAN RAILWAY — GREATER TOKYO SUBURBAN NETWORK ({routes.length} LINES · {totalStops} STATIONS)
               </text>
-              {compact ? <text x={sheet.width - 100} y="200" textAnchor="end" fontSize="54" fontWeight="700" fill="#354e49">25路線 ／ 延べ{totalStops}駅</text> : <g fill="#526268" stroke="#526268" aria-label="北が上">
-                <text x={northX} y="144" textAnchor="middle" fontSize="68" fontWeight="700" stroke="none">
-                  北
+
+              {/* 右上記号凡例 */}
+              <g transform={`translate(${sheet.width - 2780}, 140)`}>
+                <rect x="0" y="-24" width="132" height="48" rx="10" fill="#222629" />
+                <text x="66" y="0" textAnchor="middle" dominantBaseline="central" fontSize="25" fontWeight="800" fill="#ffffff">
+                  主要駅
                 </text>
-                <path
-                  d={`M${northX} 274 V168 M${northX - 28} 198 L${northX} 168 L${northX + 28} 198`}
-                  fill="none"
-                  strokeWidth="9"
-                  strokeLinejoin="round"
-                />
-              </g>}
-              <line x1="100" x2={sheet.width - 100} y1="304" y2="304" stroke="#18804a" strokeWidth="11" />
+                <text x="154" y="2" dominantBaseline="central" fontSize="30" fontWeight="700" fill="#243239">
+                  乗換・主要駅
+                </text>
 
-              {/* 25路線の八方位模式パス */}
-              {routes.map((r) => (
-                <g key={r.id} opacity={active && active !== r.id ? 0.1 : 1}>
-                  <polyline
-                    points={r.path.map((p) => p.join(',')).join(' ')}
-                    fill="none"
-                    stroke="#ffffff"
-                    strokeWidth="46"
-                    strokeLinejoin="round"
-                    strokeLinecap="round"
-                  />
-                  <polyline
-                    points={r.path.map((p) => p.join(',')).join(' ')}
-                    fill="none"
-                    stroke={r.color}
-                    strokeWidth="30"
-                    strokeLinejoin="round"
-                    strokeLinecap="round"
-                  />
-                </g>
-              ))}
+                <circle cx="430" cy="0" r="11" fill="#ffffff" stroke="#222629" strokeWidth="4.5" />
+                <text x="456" y="2" dominantBaseline="central" fontSize="30" fontWeight="700" fill="#243239">
+                  一般駅
+                </text>
 
-              {compact && <g stroke="#78888b" strokeWidth="4" fill="none">
-                {stations.filter(s => s.label.distance > 62).map(s => (
-                  <line key={s.id} x1={s.x} y1={s.y} x2={s.label.x} y2={s.label.y}
-                    opacity={active && !s.routes.includes(active) ? 0.14 : 1} />
-                ))}
-              </g>}
-              {stations.map((s) => (
+                <rect x="625" y="-25" width="118" height="50" rx="11" fill="#222629" stroke="#0072bc" strokeWidth="6" />
+                <text x="684" y="0" textAnchor="middle" dominantBaseline="central" fontSize="24" fontWeight="800" fill="#ffffff">
+                  乗換
+                </text>
+                <text x="764" y="2" dominantBaseline="central" fontSize="30" fontWeight="700" fill="#0072bc">
+                  他社線乗換（クリックで詳細）
+                </text>
+
+                <line x1="1265" y1="0" x2="1365" y2="0" stroke="#e60012" strokeWidth="13" strokeDasharray="22 14" />
+                <polygon points="1360,-14 1392,0 1360,14" fill="#e60012" />
+                <text x="1410" y="2" dominantBaseline="central" fontSize="30" fontWeight="700" fill="#243239">
+                  他社線直通
+                </text>
+              </g>
+
+              {/* 薄い他社連絡ルート（東武野田線等） */}
+              {faintExternalLines.map((f) => {
+                const pts = f.path.map((p) => p.join(',')).join(' ');
+                const { x: bx, y: by, w: bw, h: bh } = f.badgeBox;
+                return (
+                  <g key={f.id} data-faint-id={f.id} opacity={active ? 0.14 : 0.48}>
+                    <polyline
+                      points={pts}
+                      fill="none"
+                      stroke="#ffffff"
+                      strokeWidth="22"
+                      strokeLinejoin="round"
+                      strokeLinecap="round"
+                    />
+                    <polyline
+                      points={pts}
+                      fill="none"
+                      stroke={f.color}
+                      strokeWidth="13"
+                      strokeDasharray="22 10"
+                      strokeLinejoin="round"
+                      strokeLinecap="round"
+                    />
+                    <rect x={bx} y={by} width={bw} height={bh} rx="8" fill="#ffffff" stroke={f.color} strokeWidth="3" />
+                    <text
+                      x={bx + bw / 2}
+                      y={by + bh / 2 + 1}
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                      fontSize="22"
+                      fontWeight="700"
+                      fill={f.color}
+                    >
+                      {f.label}
+                    </text>
+                    <title>{f.name}</title>
+                  </g>
+                );
+              })}
+
+              {/* 他社線直通破線矢印＋案内バッジ */}
+              {externalThroughLines.map((t) => {
+                const pts = t.path.map((p) => p.join(',')).join(' ');
+                const end = t.path[t.path.length - 1];
+                const prev = t.path[t.path.length - 2];
+                const angle = ((Math.atan2(end[1] - prev[1], end[0] - prev[0]) * 180) / Math.PI).toFixed(2);
+                const endX = end[0].toFixed(1);
+                const endY = end[1].toFixed(1);
+                const { x: bx, y: by, w: bw, h: bh } = t.badgeBox;
+                return (
+                  <g key={t.id} data-through-id={t.id} opacity={active && active !== t.routeId ? 0.12 : 1}>
+                    <polyline points={pts} fill="none" stroke="#ffffff" strokeWidth="32" strokeLinecap="round" />
+                    <polyline
+                      points={pts}
+                      fill="none"
+                      stroke={t.color}
+                      strokeWidth="18"
+                      strokeDasharray="30 16"
+                      strokeLinejoin="round"
+                    />
+                    <polygon
+                      points="-6,-20 34,0 -6,20 4,0"
+                      transform={`translate(${endX}, ${endY}) rotate(${angle})`}
+                      fill={t.color}
+                      stroke="#ffffff"
+                      strokeWidth="5"
+                      paintOrder="stroke"
+                    />
+                    <rect x={bx} y={by} width={bw} height={bh} rx="9" fill="#ffffff" stroke={t.color} strokeWidth="4.5" />
+                    <text
+                      x={bx + bw / 2}
+                      y={by + bh / 2 + 1}
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                      fontSize="25"
+                      fontWeight="800"
+                      fill={t.color}
+                    >
+                      {t.label}
+                    </text>
+                    <title>{t.name}</title>
+                  </g>
+                );
+              })}
+
+              {/* 路線パス（他社線東急東谷線＋谷鉄26路線・路面電車は白破線芯入り） */}
+              {[...externalRoutes, ...routes].map((r) => {
+                const pts = r.path.map((p) => p.join(',')).join(' ');
+                return (
+                  <g key={r.id} data-route-id={r.id} opacity={active && active !== r.id ? 0.12 : 1}>
+                    <polyline
+                      points={pts}
+                      fill="none"
+                      stroke="#ffffff"
+                      strokeWidth="37"
+                      strokeLinejoin="round"
+                      strokeLinecap="round"
+                    />
+                    <polyline
+                      points={pts}
+                      fill="none"
+                      stroke={r.color}
+                      strokeWidth="28"
+                      strokeLinejoin="round"
+                      strokeLinecap="round"
+                    />
+                    {r.isTram && (
+                      <polyline
+                        points={pts}
+                        fill="none"
+                        stroke="#ffffff"
+                        strokeWidth="9"
+                        strokeDasharray="14 14"
+                        strokeLinejoin="round"
+                        strokeLinecap="butt"
+                      />
+                    )}
+                  </g>
+                );
+              })}
+
+              {/* 路線記号付きカラー路線名バッジ */}
+              {routeBadges.map((b) => {
+                const x = b.cx - b.w / 2;
+                const y = b.cy - b.h / 2;
+                const isTramBadge = routesById.get(b.id)?.isTram;
+                const labelText = isTramBadge ? `${b.name} (路面)` : b.name;
+                return (
+                  <g
+                    key={b.id}
+                    data-badge-route={b.id}
+                    opacity={active && active !== b.id ? 0.14 : 1}
+                    style={{ cursor: b.id.startsWith('tokyu') ? 'default' : 'pointer' }}
+                    onClick={() => {
+                      if (!b.id.startsWith('tokyu')) {
+                        setActive(active === b.id ? null : b.id);
+                        setSelected(null);
+                      }
+                    }}
+                  >
+                    <rect x={x} y={y} width={b.w} height={b.h} rx="10" fill={b.color} stroke="#ffffff" strokeWidth="4.5" />
+                    {b.code ? (
+                      <>
+                        <rect x={x + 8} y={y + 8} width="64" height={b.h - 16} rx="6" fill="#ffffff" />
+                        <text
+                          x={x + 40}
+                          y={b.cy + 1}
+                          textAnchor="middle"
+                          dominantBaseline="central"
+                          fontSize="22"
+                          fontWeight="800"
+                          fill={b.color}
+                        >
+                          {b.code}
+                        </text>
+                        <text
+                          x={x + 84}
+                          y={b.cy + 1}
+                          dominantBaseline="central"
+                          fontSize="27"
+                          fontWeight="800"
+                          fill="#ffffff"
+                          letterSpacing="0.8"
+                        >
+                          {labelText}
+                        </text>
+                      </>
+                    ) : (
+                      <text
+                        x={b.cx}
+                        y={b.cy + 1}
+                        textAnchor="middle"
+                        dominantBaseline="central"
+                        fontSize="27"
+                        fontWeight="800"
+                        fill="#ffffff"
+                        letterSpacing="0.8"
+                      >
+                        {labelText}
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
+
+              {/* 駅（一般駅＋主要黒カプセル駅） */}
+              {orderedStations.map((s) => (
                 <g
                   key={s.id}
+                  data-pill={s.pill ? '1' : '0'}
                   className={styles.stationNode}
                   opacity={active && !s.routes.includes(active) ? 0.14 : 1}
                   onClick={() => setSelected(s.id)}
                 >
-                  {s.routes.length > 1 && (
-                    <g strokeLinecap="round">
+                  {s.pill ? (
+                    (() => {
+                      const { cx, cy, w: pw, h: ph, vertical, fontSize, mainName, subName } = s.pill;
+                      const x = cx - pw / 2;
+                      const y = cy - ph / 2;
+                      return (
+                        <>
+                          {s.externalTransfers?.length > 0 && (
+                            <rect
+                              x={x - 4}
+                              y={y - 4}
+                              width={pw + 8}
+                              height={ph + 8}
+                              rx="14"
+                              fill="none"
+                              stroke="#0072bc"
+                              strokeWidth="5.5"
+                            />
+                          )}
+                          <rect x={x} y={y} width={pw} height={ph} rx="11" fill="#222629" stroke="#ffffff" strokeWidth="3.5" />
+                          {subName ? (
+                            <>
+                              <text
+                                x={cx}
+                                y={cy - 8}
+                                textAnchor="middle"
+                                dominantBaseline="central"
+                                fontSize={fontSize}
+                                fontWeight="800"
+                                fill="#ffffff"
+                                letterSpacing="1.5"
+                              >
+                                {mainName}
+                              </text>
+                              <text
+                                x={cx}
+                                y={cy + 15}
+                                textAnchor="middle"
+                                dominantBaseline="central"
+                                fontSize="12.5"
+                                fontWeight="700"
+                                fill="#d8e3e6"
+                              >
+                                {subName}
+                              </text>
+                            </>
+                          ) : vertical ? (
+                            (() => {
+                              const chars = [...s.name].map((ch) => V_ROTATE_CHARS[ch] || ch);
+                              const step = fontSize * 1.06;
+                              const startY = cy - ((chars.length - 1) * step) / 2;
+                              return (
+                                <text
+                                  x={cx}
+                                  y={cy}
+                                  textAnchor="middle"
+                                  dominantBaseline="central"
+                                  fontSize={fontSize}
+                                  fontWeight="800"
+                                  fill="#ffffff"
+                                >
+                                  {chars.map((ch, idx) => (
+                                    <tspan key={idx} x={cx} y={(startY + idx * step).toFixed(1)}>
+                                      {ch}
+                                    </tspan>
+                                  ))}
+                                </text>
+                              );
+                            })()
+                          ) : (
+                            <text
+                              x={cx}
+                              y={cy + 1}
+                              textAnchor="middle"
+                              dominantBaseline="central"
+                              fontSize={fontSize}
+                              fontWeight="800"
+                              fill="#ffffff"
+                              letterSpacing="1"
+                            >
+                              {s.name}
+                            </text>
+                          )}
+                        </>
+                      );
+                    })()
+                  ) : (
+                    <>
+                      {s.externalTransfers?.length > 0 && (
+                        <circle cx={s.x} cy={s.y} r="17" fill="none" stroke="#0072bc" strokeWidth="4" />
+                      )}
                       {s.platforms.map((p, i) => (
-                        <line key={`outline-${i}`} x1={s.x} y1={s.y} x2={p.x} y2={p.y} stroke="#243239" strokeWidth="46" />
+                        <circle
+                          key={i}
+                          cx={p.x}
+                          cy={p.y}
+                          r="9.5"
+                          fill="#ffffff"
+                          stroke={routesById.get(p.route)?.color || '#222629'}
+                          strokeWidth="4"
+                        />
                       ))}
-                      {s.platforms.map((p, i) => (
-                        <line key={`fill-${i}`} x1={s.x} y1={s.y} x2={p.x} y2={p.y} stroke="#ffffff" strokeWidth="32" />
-                      ))}
-                    </g>
+                      <text
+                        x={s.label.x}
+                        y={s.label.y}
+                        textAnchor={s.label.anchor}
+                        dominantBaseline="central"
+                        writingMode={s.label.vertical ? 'vertical-rl' : undefined}
+                        fontSize={s.label.size}
+                        fontWeight="700"
+                        fill="#182428"
+                        stroke="#ffffff"
+                        strokeWidth="8"
+                        paintOrder="stroke"
+                        strokeLinejoin="round"
+                      >
+                        {s.name}
+                      </text>
+                    </>
                   )}
-                  {s.platforms.map((p, i) => (
-                    <circle
-                      key={i}
-                      cx={p.x}
-                      cy={p.y}
-                      r="15"
-                      fill="#ffffff"
-                      stroke={routesById.get(p.route).color}
-                      strokeWidth="5"
-                    />
-                  ))}
                   {selected === s.id && (
-                    <circle data-selection="" cx={s.x} cy={s.y} r="46" fill="none" stroke="#ec562c" strokeWidth="8" />
+                    <circle data-selection="" cx={s.x} cy={s.y} r="44" fill="none" stroke="#ec562c" strokeWidth="8" />
                   )}
-                  {compact && s.routes.length > 1 && (
-                    <rect x={s.label.box.x} y={s.label.box.y} width={s.label.box.w} height={s.label.box.h}
-                      rx="15" fill="#22363a" />
-                  )}
-                  <text
-                    x={compact && s.routes.length > 1 ? s.label.box.x + s.label.box.w / 2 : s.label.x}
-                    y={compact && s.routes.length > 1 ? s.label.box.y + s.label.box.h / 2 : s.label.y}
-                    textAnchor={compact && s.routes.length > 1 ? 'middle' : s.label.anchor}
-                    dominantBaseline="central"
-                    writingMode={s.label.vertical ? 'vertical-rl' : undefined}
-                    fontSize={s.label.size}
-                    fontWeight={s.routes.length > 1 ? '700' : '600'}
-                    fill={compact && s.routes.length > 1 ? '#ffffff' : '#17252a'}
-                    stroke={compact && s.routes.length > 1 ? 'none' : '#ffffff'}
-                    strokeWidth={compact ? 6 : 11}
-                    paintOrder="stroke"
-                    strokeLinejoin="round"
-                  >
-                    {s.name}
-                  </text>
-                  <title>{`${s.names.join(' / ')}: ${s.routes.map((id) => routesById.get(id).name).join('・')}`}</title>
+                  <title>
+                    {`${s.names.join(' / ')}: ${s.routes.map((id) => routesById.get(id)?.name).filter(Boolean).join('・')}${
+                      s.externalTransfers?.length ? ` ｜ 他社線乗換: ${s.externalTransfers.join('・')}` : ''
+                    }`}
+                  </title>
                 </g>
               ))}
 
-              {/* 下部凡例（25路線・5列×5行） */}
-              {routes.filter(r => r.tag).map(({ id, color, tag }) => (
-                <g key={id} transform={`translate(${tag.x},${tag.y})`} opacity={active && active !== id ? 0.14 : 1}>
-                  <rect width={tag.w} height={tag.h} rx="10" fill="white" stroke={color} strokeWidth="7" />
-                  <rect x="12" y="12" width="12" height={tag.h - 24} rx="4" fill={color} />
-                  <text x="38" y={tag.h / 2} dominantBaseline="central" fontSize="45" fontWeight="700" fill="#213436">{tag.name}</text>
-                </g>
-              ))}
-              <line x1="100" x2={sheet.width - 100} y1={compact ? sheet.height - 255 : 9880} y2={compact ? sheet.height - 255 : 9880} stroke="#dce2e3" strokeWidth="6" />
-              {routes.map((r, i) => (
-                <g key={r.id} transform={compact
-                  ? `translate(${100 + (i % 9) * Math.floor((sheet.width - 195) / 9)}, ${sheet.height - 200 + Math.floor(i / 9) * 70})`
-                  : `translate(${120 + (i % 5) * 2190}, ${9965 + Math.floor(i / 5) * 78})`}>
-                  <line x1="0" y1="0" x2="104" y2="0" stroke={r.color} strokeWidth="26" strokeLinecap="round" />
-                  <text x="128" y="16" fontSize={compact ? 44 : 52} fill="#243239">
-                    {r.name}
-                  </text>
-                </g>
-              ))}
-              {!compact && <text x="120" y="10385" fontSize="38" fill="#626c70">
-                ○ 駅　◎ 乗換駅　｜　空想鉄道No.522953 KML準拠・位置関係を保ち線形を模式化　｜　東海ラインは小田原まで・東北ラインは谷鉄宇都宮まで掲載
-              </text>}
+              {/* 下部路線一覧フッター (9列×3行) */}
+              <rect x="36" y="7090" width={sheet.width - 72} height="278" fill="#f6faf8" />
+              <line x1="36" y1="7090" x2={sheet.width - 36} y2="7090" stroke="#cbd6d8" strokeWidth="4" />
+              {allRoutes.map((r, i) => {
+                const gx = 100 + (i % 9) * colStep;
+                const gy = 7146 + Math.floor(i / 9) * 76;
+                const note = r.partialNote || (r.isTram ? '路面電車' : '');
+                return (
+                  <g key={r.id} transform={`translate(${gx}, ${gy})`}>
+                    <rect x="0" y="-15" width="54" height="30" rx="5" fill={r.color} />
+                    {r.code && (
+                      <text x="27" y="1" textAnchor="middle" dominantBaseline="central" fontSize="16.5" fontWeight="800" fill="#ffffff">
+                        {r.code}
+                      </text>
+                    )}
+                    <text x="66" y="2" dominantBaseline="central" fontSize="24" fontWeight="700" fill="#1e2c30">
+                      {r.name}
+                      {note ? `（${note}）` : ''}
+                    </text>
+                  </g>
+                );
+              })}
             </g>
           </svg>
 
@@ -476,7 +768,13 @@ export default function SchematicMap({ diagram }) {
               </button>
               <strong>{chosen.name}</strong>
               {chosen.names.length > 1 && <small>{chosen.names.join(' / ')}</small>}
-              <span>{chosen.routes.map((id) => routesById.get(id).name).join('・')}</span>
+              <span>{chosen.routes.map((id) => routesById.get(id)?.name).filter(Boolean).join('・')}</span>
+              {chosen.externalTransfers?.length > 0 && (
+                <div style={{ marginTop: 8, paddingTop: 8, borderTop: '1px solid #e2eaec' }}>
+                  <strong style={{ fontSize: 12, color: '#0072bc', display: 'block', marginBottom: 2 }}>他社線乗換</strong>
+                  <span style={{ fontSize: 12, color: '#243239' }}>{chosen.externalTransfers.join('・')}</span>
+                </div>
+              )}
             </div>
           )}
 
