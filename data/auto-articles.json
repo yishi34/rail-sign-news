@@ -45,6 +45,33 @@
     }
   },
   {
+    "title": "「JR貝塚駅」大学跡地開発の新駅、ダイヤ改正にあわせ開業　顔認証や生成AIも",
+    "category": "service",
+    "date": "2026-12-13",
+    "source": {
+      "name": "鉄道プレスネット",
+      "url": "https://news.railway-pressnet.com/archives/95702"
+    }
+  },
+  {
+    "title": "廃止危機だった「元近鉄の路線」に乗ってみた！ ピカピカ車両は満席続出、判明した利用実態",
+    "category": "cars",
+    "date": "2026-12-13",
+    "source": {
+      "name": "乗りものニュース",
+      "url": "https://trafficnews.jp/post/733944"
+    }
+  },
+  {
+    "title": "東京唯一「鉄道の無い市」にできる新駅もデザイン決定――多摩モノレール延伸部 No.1駅からNo.7駅まで全く異なる！",
+    "category": "news",
+    "date": "2026-12-13",
+    "source": {
+      "name": "乗りものニュース",
+      "url": "https://trafficnews.jp/post/736842"
+    }
+  },
+  {
     "title": "信越本線の新駅「豊岡だるま駅」2027年3月のダイヤ改正にあわせ開業",
     "category": "service",
     "date": "2026-12-12",
@@ -195,6 +222,51 @@
     "source": {
       "name": "2nd-train",
       "url": "https://2nd-train.net/topics/article/80587/"
+    }
+  },
+  {
+    "title": "【京王】つつじヶ丘駅2番線にホームドアが設置",
+    "category": "news",
+    "date": "2026-12-12",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80605/"
+    }
+  },
+  {
+    "title": "【しな鉄】戸倉駅で「115系入換乗車体験＆撮影会」夜の部が開催 S3編成とS7編成が登場",
+    "category": "cars",
+    "date": "2026-12-12",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80603/"
+    }
+  },
+  {
+    "title": "【阪急】6300系6352FのC#6802が陸送準備",
+    "category": "news",
+    "date": "2026-12-12",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80602/"
+    }
+  },
+  {
+    "title": "【JR東】特急「あずさ21号 あずさ60周年記念号」が運転",
+    "category": "news",
+    "date": "2026-12-12",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80601/"
+    }
+  },
+  {
+    "title": "【JR海】373系F12編成使用「未来のシェフが贈る 美食トレインツアー」が催行",
+    "category": "cars",
+    "date": "2026-12-12",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80600/"
     }
   },
   {
@@ -1725,78 +1797,6 @@
     "source": {
       "name": "2nd-train",
       "url": "https://2nd-train.net/topics/article/80480/"
-    }
-  },
-  {
-    "title": "【京急】 新1000形1841編成 大師線試運転",
-    "category": "cars",
-    "date": "2026-12-08",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80479/"
-    }
-  },
-  {
-    "title": "【JR東】E231系マト108編成にグリーンウォリアーズ東葛ヘッドマーク掲出",
-    "category": "cars",
-    "date": "2026-12-08",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80478/"
-    }
-  },
-  {
-    "title": "【近鉄】21000系UB02がモケット更新を終えて高安出場回送",
-    "category": "news",
-    "date": "2026-12-08",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80477/"
-    }
-  },
-  {
-    "title": "【しな鉄】SR1系S314編成+S315編成がJ-TREC横浜を出場",
-    "category": "cars",
-    "date": "2026-12-08",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80476/"
-    }
-  },
-  {
-    "title": "JR東日本「新夜行列車」運行日やダイヤ、料金など決定　昼行の運行開始時期も",
-    "category": "service",
-    "date": "2026-12-08",
-    "source": {
-      "name": "鉄道プレスネット",
-      "url": "https://news.railway-pressnet.com/archives/95371"
-    }
-  },
-  {
-    "title": "JR東日本「ご当地Suica」2027年3月開始。訪問先で画面切り替わり、観光や交通割引、防災まで1つに",
-    "category": "travel",
-    "date": "2026-12-08",
-    "source": {
-      "name": "トラベル Watch",
-      "url": "https://travel.watch.impress.co.jp/docs/news/2162932.html"
-    }
-  },
-  {
-    "title": "JR東日本、夜行特急「ルナ・アズール」2027年4月16日運行開始。片道2万9000円～、全95個室で品川～青森間",
-    "category": "news",
-    "date": "2026-12-08",
-    "source": {
-      "name": "トラベル Watch",
-      "url": "https://travel.watch.impress.co.jp/docs/news/2162893.html"
-    }
-  },
-  {
-    "title": "JR東日本，2030年代中ごろに山手線と上越新幹線でドライバレス運転（GOA3）を実現へ",
-    "category": "news",
-    "date": "2026-12-08",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/08/235000.html"
     }
   }
 ]
