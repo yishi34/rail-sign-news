@@ -114,6 +114,35 @@ const LINE_CONFIGS = {
     ],
     typeOptions: [{ value: 'all', label: '全列車（各駅停車）' }],
   },
+  tohoku: {
+    id: 'tohoku',
+    badge: 'TH 東北',
+    badgeBg: '#2468b4',
+    title: '東北ライン（黒磯まで） ダイヤグラム',
+    ariaLabel: '東北ライン ダイヤグラム',
+    defaultRange: [0, 44],
+    defaultTimeRange: [390, 570],
+    defaultPxMin: 10.5,
+    defaultPxStation: 24,
+    dirDown: '下り（宇都宮・谷鉄黒磯方面）',
+    dirUp: '上り（谷鉄上野方面）',
+    regionTabs: [
+      { label: '全線160km（上野〜黒磯）', range: [0, 44], pxStation: 24 },
+      { label: '都市部（上野〜谷鉄大宮）', range: [0, 15], pxStation: 34 },
+      { label: '北関東（大宮〜黒磯）', range: [15, 44], pxStation: 26 },
+    ],
+    timeTabs: [
+      { label: '全日 4:30〜24:30', range: [270, 1470], pxMin: 3.5 },
+      { label: '朝 6:30〜9:30', range: [390, 570], pxMin: 10.5 },
+      { label: '昼 10:00〜15:00', range: [600, 900], pxMin: 6.5 },
+      { label: '夕 17:00〜21:00', range: [1020, 1260], pxMin: 10.5 },
+    ],
+    typeOptions: [
+      { value: 'all', label: '全種別（特急・急行・各停）' },
+      { value: 'express', label: '優等列車のみ' },
+      { value: 'limited', label: '特急みちのくのみ' },
+    ],
+  },
 };
 
 function fmtMin(m) {
@@ -193,6 +222,7 @@ export default function TokaiDiagramClient({ diagram, diagrams, initialLine = 't
       trains.filter((tr) => {
         if (dirFilter !== 'both' && tr.dir !== dirFilter) return false;
         if (typeFilter === 'izumi' && !tr.type.startsWith('izumi')) return false;
+        if (typeFilter === 'limited' && tr.type !== 'limited') return false;
         if (typeFilter === 'express' && tr.type === 'loc') return false;
         const minIdx = Math.min(tr.pts[0][0], tr.pts[tr.pts.length - 1][0]);
         const maxIdx = Math.max(tr.pts[0][0], tr.pts[tr.pts.length - 1][0]);
@@ -471,7 +501,7 @@ export default function TokaiDiagramClient({ diagram, diagrams, initialLine = 't
                         paintOrder="stroke"
                         pointerEvents="none"
                       >
-                        {tr.type.startsWith('izumi') ? tr.name.replace('特急', '') : `${tSpec.short} ${tr.no}`}
+                        {tr.type.startsWith('izumi') || tr.type === 'limited' ? tr.name.replace('特急', '') : `${tSpec.short} ${tr.no}`}
                       </text>
                     );
                   }

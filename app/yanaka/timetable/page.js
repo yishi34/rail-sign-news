@@ -211,6 +211,24 @@ export default function YanakaTimetablePage() {
             >
               <span>HT 谷鉄 檜多摩線 ダイヤグラム（列車運行図表）を見る →</span>
             </Link>
+            <Link
+              href="/yanaka/diagram/tohoku"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                padding: "9px 14px",
+                borderRadius: 6,
+                background: "#eff6ff",
+                border: "1px solid #2468b4",
+                color: "#1e40af",
+                fontWeight: 700,
+                fontSize: 13.5,
+                textDecoration: "none",
+              }}
+            >
+              <span>TH 谷鉄 東北ライン（〜黒磯） ダイヤグラムを見る →</span>
+            </Link>
           </div>
           {pdfs.length > 0 && (
             <div className="tt-pdf-list">
