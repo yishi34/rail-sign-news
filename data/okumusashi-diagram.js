@@ -132,5 +132,17 @@ export function buildOkumusashiDiagram(nationalLines, yanakaData) {
     }
   }
 
+  // 3. 谷鉄秩父(94) ⇔ 谷鉄熊谷(72) の区間普通列車（毎時1往復）
+  for (let h = 5; h <= 22; h++) {
+    const upDep = h * 60 + 5;
+    const downDep = h * 60 + 10;
+    trains.push(
+      buildTrain(`OM-LC-U${h}`, `${5200 + h}M`, 'loc', 'up', 94, 72, upDep, '区間普通（谷鉄熊谷行）')
+    );
+    trains.push(
+      buildTrain(`OM-LC-D${h}`, `${5100 + h}M`, 'loc', 'down', 72, 94, downDep, '区間普通（秩父行）')
+    );
+  }
+
   return { stations, types: TYPES, trains };
 }
