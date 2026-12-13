@@ -15,6 +15,7 @@ export default function sitemap() {
     "/yanaka/routemap",
     "/yanaka/limited-express",
     "/yanaka/timetable",
+    "/yanaka/diagram",
     "/yanaka/history",
     "/yanaka/trains",
     "/yanaka/routemap-maker",

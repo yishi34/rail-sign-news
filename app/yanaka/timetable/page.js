@@ -138,6 +138,26 @@ export default function YanakaTimetablePage() {
             <h2>路線別時刻表</h2>
             <span className="en-sub en">LINE TIMETABLES</span>
           </div>
+          <div style={{ marginBottom: 14 }}>
+            <Link
+              href="/yanaka/diagram"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                padding: "9px 14px",
+                borderRadius: 6,
+                background: "#fff5ef",
+                border: "1px solid #df6721",
+                color: "#b4460a",
+                fontWeight: 700,
+                fontSize: 13.5,
+                textDecoration: "none",
+              }}
+            >
+              <span>YH 東海ライン本線 ダイヤグラム（列車運行図表）を見る →</span>
+            </Link>
+          </div>
           {pdfs.length > 0 && (
             <div className="tt-pdf-list">
               {pdfs.map((item) => (
