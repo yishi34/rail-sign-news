@@ -108,6 +108,9 @@ function buildTrain(id, number, type, dir, startIdx, endIdx, depMin, nameOverrid
 const trains = [];
 let seq = 1;
 
+// 0. 始発列車：4:43 谷鉄東京発 普通 藤沢行
+trains.push(buildTrain(`T${seq++}`, '101M', 'loc', 'down', 0, 52, 4 * 60 + 43, '始発 普通（藤沢行）'));
+
 // 1. 特急いずみ（甲・乙・α・β）全線 585km (06:00〜21:00)
 const izumiPatterns = [
   ['izumi-ko', 0, '特急いずみ1号（甲）', '特急いずみ2号（甲）'],

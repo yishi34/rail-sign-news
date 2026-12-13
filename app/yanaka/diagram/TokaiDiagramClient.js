@@ -13,7 +13,7 @@ const REGION_TABS = [
 ];
 
 const TIME_TABS = [
-  { label: '全日 5:00〜24:30', range: [300, 1470], pxMin: 3.5 },
+  { label: '全日 4:30〜24:30', range: [270, 1470], pxMin: 3.5 },
   { label: '朝 6:30〜9:30', range: [390, 570], pxMin: 10.5 },
   { label: '昼 10:00〜15:00', range: [600, 900], pxMin: 6.5 },
   { label: '夕 17:00〜21:00', range: [1020, 1260], pxMin: 10.5 },
