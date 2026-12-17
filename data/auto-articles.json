@@ -45,6 +45,42 @@
     }
   },
   {
+    "title": "西九州新幹線ダイヤ改正「開業以来初の増発」設備異なる指定席・自由席の比率変更も",
+    "category": "service",
+    "date": "2026-12-17",
+    "source": {
+      "name": "鉄道プレスネット",
+      "url": "https://news.railway-pressnet.com/archives/95829"
+    }
+  },
+  {
+    "title": "小田急、新宿西口の地下通路を19日始発から切り換え。丸ノ内線・大江戸線利用者に影響",
+    "category": "service",
+    "date": "2026-12-17",
+    "source": {
+      "name": "トラベル Watch",
+      "url": "https://travel.watch.impress.co.jp/docs/news/2165308.html"
+    }
+  },
+  {
+    "title": "埼玉県所沢市の「分岐駅」が様変わりへ 西武鉄道が待望の「西口」整備に着手！ 新駅舎＆新改札も",
+    "category": "news",
+    "date": "2026-12-17",
+    "source": {
+      "name": "乗りものニュース",
+      "url": "https://trafficnews.jp/post/738140"
+    }
+  },
+  {
+    "title": "登場から61年「近鉄最古の特急車両」最後の1本がついに引退へ 消滅した“旧塗装”を復刻 最後の1年へ",
+    "category": "cars",
+    "date": "2026-12-17",
+    "source": {
+      "name": "乗りものニュース",
+      "url": "https://trafficnews.jp/post/737925"
+    }
+  },
+  {
     "title": "岡山～松山・高知の特急「全車指定席」に　2027年3月ダイヤ改正にあわせ",
     "category": "service",
     "date": "2026-12-16",
@@ -1761,42 +1797,6 @@
     "source": {
       "name": "2nd-train",
       "url": "https://2nd-train.net/topics/article/80594/"
-    }
-  },
-  {
-    "title": "【札幌市交】雪1形雪2号が本線試運転",
-    "category": "cars",
-    "date": "2026-12-12",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80593/"
-    }
-  },
-  {
-    "title": "【台鐵】国家鉄道博物館のDR2057が煜翔機械を出場し陸送",
-    "category": "news",
-    "date": "2026-12-12",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80592/"
-    }
-  },
-  {
-    "title": "【京成】3200形3239-3240+3244編成が京葉臨海鉄道線内を甲種輸送",
-    "category": "cars",
-    "date": "2026-12-12",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80591/"
-    }
-  },
-  {
-    "title": "【JR西】205系NE404編成が京都鉄道博物館で特別展示",
-    "category": "cars",
-    "date": "2026-12-12",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80589/"
     }
   }
 ]
