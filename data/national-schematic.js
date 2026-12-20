@@ -115,6 +115,54 @@ const HUB_GROUPS = {
   '谷鉄熊本': ['kyushu:79', 'oita:0'],
 };
 
+// 空想鉄道 No.522953 公式の路線記号（41路線）
+const OFFICIAL_ROUTE_CODES = {
+  tokai: 'YH',
+  sanyo: 'SH',
+  kyushu: 'KS',
+  tohoku: 'TH',
+  setouchi: 'ST',
+  toyama: 'TY',
+  gatama: 'GT',
+  nagano: 'NG',
+  'kitadake-climb': 'KT',
+  yamagata: 'YM',
+  oita: 'OO',
+  meifu: 'NF',
+  osaka: 'O',
+  daira: 'OR',
+  wakayama: 'WK',
+  tsuyama: 'TZ',
+  'kure-branch': 'SH',
+  'fuchucho-branch': 'SH',
+  'yanaka-line': 'YY',
+  'musashi-loop': 'ML',
+  okumusashi: 'OM',
+  'musashi-branch': 'OM',
+  tama: 'TM',
+  'yamanote-west': 'YS',
+  'sagami-tanzawa': 'SZ',
+  hamasaki: 'OM',
+  'zushi-hayama': 'ZH',
+  tono: 'TN',
+  'bay-monorail': 'KM',
+  rinkai: 'RK',
+  asano: 'AS',
+  gotanda: 'G',
+  oimachi: 'OM',
+  hachioji: 'HO',
+  hinotama: 'HT',
+  musashi: 'MS',
+  yoto: 'YT',
+  'tako-branch': 'TO',
+  moriya: 'MR',
+  takasaki: 'TK',
+  matsusato: 'MS',
+};
+
+// 路面電車（路線図では白破線芯入りで描画）
+const TRAM_ROUTES = new Set(['asano']);
+
 const DISPLAY_NAME_OVERRIDES = {
   'okumusashi:31': '谷鉄国分寺',
   'tama:16': '谷鉄国分寺',
@@ -571,7 +619,8 @@ export function buildNationalSchematic(source) {
       id: line.id,
       name: line.name,
       color: line.color,
-      code: String(lineOrder + 1).padStart(2, '0'),
+      code: OFFICIAL_ROUTE_CODES[line.id] || '',
+      isTram: TRAM_ROUTES.has(line.id),
       loop: !!line.loop,
       path,
       stops,
@@ -645,6 +694,26 @@ export function buildNationalSchematic(source) {
     });
   }
 
+  // 東武野田線（アーバンパークライン）：谷鉄大宮〜谷鉄船橋の薄い他社連絡ルート
+  const faintLines = [];
+  const omiyaNode = stations.find((s) => s.id === '谷鉄大宮');
+  const funabashiNode = stations.find((s) => s.id === 'yoto:11');
+  if (omiyaNode && funabashiNode) {
+    const nodaPath = octilinear([
+      [omiyaNode.x, omiyaNode.y],
+      [funabashiNode.x, funabashiNode.y],
+    ]);
+    const mid = along(nodaPath, 0.5);
+    faintLines.push({
+      id: 'tobu-noda-faint',
+      name: '東武野田線（アーバンパークライン）',
+      label: '東武野田線',
+      color: '#00a6d6',
+      path: nodaPath,
+      labelPos: { x: mid.x, y: mid.y },
+    });
+  }
+
   const occupied = [];
   const markers = stations.flatMap((s) => s.platforms.map((p) => ({ x: p.x - 28, y: p.y - 28, w: 56, h: 56 })));
   const allSegments = [
@@ -694,11 +763,11 @@ export function buildNationalSchematic(source) {
   }
   if (gotanda) {
     externalThroughLines.push({
-      id: 'tokyu-gotanda-through',
+      id: 'tokyu-ikegami-through',
       routeId: 'gotanda',
       fromId: gotanda.id,
-      name: '東急五反田線直通',
-      label: '東急五反田線直通',
+      name: '東急池上線直通（旗の台・蒲田方面）',
+      label: '東急池上線直通',
       color: '#e60012',
       path: [
         [gotanda.x, gotanda.y],
@@ -882,9 +951,85 @@ export function buildNationalSchematic(source) {
     occupied.push(best.box);
   }
 
+  // 路線記号バッジ（駅ラベル・駅マーカー・他路線を避けて各路線上に配置）
+  const routeBadges = [];
+  const BADGE_W = 96;
+  const BADGE_H = 56;
+  const segsByRoute = new Map(
+    routes.map((r) => [r.id, r.path.slice(1).map((pt, i) => [r.path[i], pt])])
+  );
+  for (const r of routes) {
+    if (!r.code) continue;
+    const cum = [0];
+    for (let i = 1; i < r.path.length; i++) {
+      cum.push(cum[i - 1] + Math.hypot(r.path[i][0] - r.path[i - 1][0], r.path[i][1] - r.path[i - 1][1]));
+    }
+    const total = cum[cum.length - 1];
+    if (total < 200) continue;
+    const pointAt = (d) => {
+      let i = 1;
+      while (i < cum.length - 1 && cum[i] < d) i++;
+      const seg = cum[i] - cum[i - 1] || 1;
+      const t = (d - cum[i - 1]) / seg;
+      return [
+        r.path[i - 1][0] + (r.path[i][0] - r.path[i - 1][0]) * t,
+        r.path[i - 1][1] + (r.path[i][1] - r.path[i - 1][1]) * t,
+      ];
+    };
+    const otherSegs = [
+      ...routes.filter((o) => o.id !== r.id).flatMap((o) => segsByRoute.get(o.id)),
+      ...externalRoutes.flatMap((o) => o.path.slice(1).map((pt, i) => [o.path[i], pt])),
+    ];
+    const count = Math.max(1, Math.min(5, Math.round(total / 9000)));
+    for (let k = 1; k <= count; k++) {
+      const target = (total * k) / (count + 1);
+      const window = Math.min(total * 0.3, 3200);
+      let best = null;
+      for (let d = Math.max(60, target - window); d <= Math.min(total - 60, target + window); d += 40) {
+        const [px, py] = pointAt(d);
+        const [qx, qy] = pointAt(Math.min(total, d + 20));
+        const [ox, oy] = pointAt(Math.max(0, d - 20));
+        const len = Math.hypot(qx - ox, qy - oy) || 1;
+        const nx = -(qy - oy) / len;
+        const ny = (qx - ox) / len;
+        for (const off of [0, 62, -62]) {
+          const cx = px + nx * off;
+          const cy = py + ny * off;
+          const box = { x: cx - BADGE_W / 2, y: cy - BADGE_H / 2, w: BADGE_W, h: BADGE_H };
+          if (box.x < 40 || box.y < Y_OFFSET + 40 || box.x + box.w > sheet.width - 40 || box.y + box.h > 24650) continue;
+          const collisions = occupied.filter((o) => overlap(box, o)).length;
+          const markerHits = markers.filter((m) => overlap(box, m)).length;
+          const lineHits = otherSegs.filter(([p1, p2]) => segIntersectsBox(p1, p2, box, 12)).length;
+          const score =
+            collisions * 1e7 + markerHits * 2e5 + lineHits * 5e4 + Math.abs(d - target) * 0.05 + (off === 0 ? 0 : 40);
+          if (!best || score < best.score) best = { cx, cy, box, score, collisions, markerHits, lineHits };
+        }
+      }
+      if (best) {
+        routeBadges.push({
+          id: r.id,
+          code: r.code,
+          name: r.name,
+          color: r.color,
+          cx: best.cx,
+          cy: best.cy,
+          w: BADGE_W,
+          h: BADGE_H,
+          collisions: best.collisions,
+          markerHits: best.markerHits,
+          lineHits: best.lineHits,
+        });
+        occupied.push(best.box);
+        markers.push(best.box);
+      }
+    }
+  }
+
   return {
     routes,
     externalRoutes,
+    faintLines,
+    routeBadges,
     stations,
     externalThroughLines,
     sheet,

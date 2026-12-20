@@ -21,7 +21,7 @@ import styles from '../metro-map/map.module.css';
 const MAX_PNG_PIXELS = 16_000_000;
 
 export default function NationalSchematicMap({ diagram }) {
-  const { routes, externalRoutes = [], stations, externalThroughLines = [], sheet, totalStops } = diagram;
+  const { routes, externalRoutes = [], faintLines = [], routeBadges = [], stations, externalThroughLines = [], sheet, totalStops } = diagram;
   const svgRef = useRef(null);
   const groupRef = useRef(null);
   const zoomRef = useRef(null);
@@ -253,7 +253,11 @@ export default function NationalSchematicMap({ diagram }) {
               className={styles.route}
             >
               <span style={{ background: r.color }} />
-              <span>{r.name}</span>
+              <span>
+                {r.code ? <b style={{ color: r.color, marginRight: 6, fontWeight: 800 }}>{r.code}</b> : null}
+                {r.name}
+                {r.isTram ? '（路面）' : ''}
+              </span>
               <small>{r.stops.length}駅</small>
             </button>
           ))}
@@ -379,7 +383,36 @@ export default function NationalSchematicMap({ diagram }) {
                 </g>
               ))}
 
-              {/* 41路線の八方位模式パス */}
+              {/* 東武野田線（薄い他社連絡ルート） */}
+              {faintLines.map((f) => (
+                <g key={f.id} opacity={active ? 0.08 : 0.5}>
+                  <polyline
+                    points={f.path.map((p) => p.join(',')).join(' ')}
+                    fill="none"
+                    stroke={f.color}
+                    strokeWidth="16"
+                    strokeDasharray="36 22"
+                    strokeLinejoin="round"
+                    strokeLinecap="butt"
+                  />
+                  <text
+                    x={f.labelPos.x}
+                    y={f.labelPos.y - 34}
+                    textAnchor="middle"
+                    fontSize="36"
+                    fontWeight="700"
+                    fill={f.color}
+                    stroke="#ffffff"
+                    strokeWidth="10"
+                    paintOrder="stroke"
+                  >
+                    {f.label}
+                  </text>
+                  <title>{f.name}</title>
+                </g>
+              ))}
+
+              {/* 41路線の八方位模式パス（路面電車は白破線芯入り） */}
               {routes.map((r) => (
                 <g key={r.id} opacity={active && active !== r.id ? 0.1 : 1}>
                   <polyline
@@ -398,6 +431,17 @@ export default function NationalSchematicMap({ diagram }) {
                     strokeLinejoin="round"
                     strokeLinecap="round"
                   />
+                  {r.isTram && (
+                    <polyline
+                      points={r.path.map((p) => p.join(',')).join(' ')}
+                      fill="none"
+                      stroke="#ffffff"
+                      strokeWidth="9"
+                      strokeDasharray="16 16"
+                      strokeLinejoin="round"
+                      strokeLinecap="butt"
+                    />
+                  )}
                 </g>
               ))}
 
@@ -464,18 +508,59 @@ export default function NationalSchematicMap({ diagram }) {
                 </g>
               ))}
 
+              {/* 路線記号バッジ（路線上） */}
+              {routeBadges.map((b, i) => (
+                <g
+                  key={`${b.id}-${i}`}
+                  opacity={active && active !== b.id ? 0.14 : 1}
+                  style={{ cursor: 'pointer' }}
+                  onClick={() => {
+                    setActive(active === b.id ? null : b.id);
+                    setSelected(null);
+                  }}
+                >
+                  <rect
+                    x={b.cx - b.w / 2}
+                    y={b.cy - b.h / 2}
+                    width={b.w}
+                    height={b.h}
+                    rx="12"
+                    fill="#ffffff"
+                    stroke={b.color}
+                    strokeWidth="8"
+                  />
+                  <text
+                    x={b.cx}
+                    y={b.cy + 2}
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                    fontSize="38"
+                    fontWeight="800"
+                    fill={b.color}
+                  >
+                    {b.code}
+                  </text>
+                  <title>{`${b.code} ${b.name}`}</title>
+                </g>
+              ))}
+
               {/* 下部凡例（41路線・7列×6行） */}
               <line x1="140" x2={sheet.width - 140} y1="24740" y2="24740" stroke="#dce2e3" strokeWidth="10" />
               {routes.map((r, i) => (
                 <g key={r.id} transform={`translate(${180 + (i % 7) * 5050}, ${24880 + Math.floor(i / 7) * 155})`}>
                   <line x1="0" y1="0" x2="180" y2="0" stroke={r.color} strokeWidth="42" strokeLinecap="round" />
+                  {r.isTram && (
+                    <line x1="10" y1="0" x2="170" y2="0" stroke="#ffffff" strokeWidth="10" strokeDasharray="16 16" />
+                  )}
                   <text x="220" y="28" fontSize="92" fill="#243239">
+                    {r.code ? `${r.code}  ` : ''}
                     {r.name}
+                    {r.isTram ? '（路面）' : ''}
                   </text>
                 </g>
               ))}
               <text x="180" y="25880" fontSize="72" fill="#626c70">
-                ○ 駅　◎ 乗換駅　◎(青枠) 他社線乗換（駅をクリックして詳細表示）　╌▶ 他社線直通　｜　空想鉄道No.522953 KML準拠・全国41路線（延べ1,685駅）
+                ○ 駅　◎ 乗換駅　◎(青枠) 他社線乗換（駅をクリックして詳細表示）　╌▶ 他社線直通　┄ 東武野田線（連絡ルート）　白破線入り＝路面電車　｜　空想鉄道No.522953 KML準拠・全国41路線（延べ1,685駅）
               </text>
             </g>
           </svg>

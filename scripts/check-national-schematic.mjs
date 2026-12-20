@@ -92,8 +92,18 @@ for (const id of ['谷鉄東京', '谷鉄品川', 'yanaka-line:7', 'sagami-tanza
 }
 const iwateFujisawa = stations.find((s) => s.id === 'tohoku:139');
 assert.equal(iwateFujisawa?.externalTransfers?.length || 0, 0, 'Iwate Fujisawa must not get Kanagawa Fujisawa transfers');
-for (const tid of ['keio-sagamihara-through', 'midosuji-through', 'tokyu-gotanda-through', 'tokyu-oimachi-through', 'keikyu-zushi-through']) {
+for (const tid of ['keio-sagamihara-through', 'midosuji-through', 'tokyu-ikegami-through', 'tokyu-oimachi-through', 'keikyu-zushi-through']) {
   assert(diagram.externalThroughLines?.some((t) => t.id === tid), `Expected through-line ${tid}`);
 }
 const toya = diagram.externalRoutes?.find((r) => r.id === 'tokyu-toya');
 assert(toya && toya.stops.length === 7, `Expected 7 stops on tokyu-toya, got ${toya?.stops.length}`);
+
+// 路線記号・路面電車・池上線直通・野田線
+assert(routes.every((r) => /^[A-Z]{1,3}$/.test(r.code)), 'All routes need official route codes');
+assert.equal(routes.find((r) => r.id === 'tokai').code, 'YH');
+assert.equal(routes.find((r) => r.id === 'matsusato').code, 'MS');
+assert.equal(routes.find((r) => r.id === 'asano').isTram, true);
+assert(diagram.externalThroughLines.some((t) => t.label === '東急池上線直通'));
+assert.equal(diagram.faintLines.length, 1);
+assert(diagram.routeBadges.length >= routes.length, 'Expected at least one badge per route');
+console.log('Route symbols OK, badges:', diagram.routeBadges.length);
