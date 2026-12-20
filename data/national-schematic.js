@@ -999,21 +999,19 @@ export function buildNationalSchematic(source) {
     occupied.push(best.box);
   }
 
-  // 路線記号バッジ（駅ラベル・駅マーカー・他路線を避けて各路線上に配置）
+  // 路線横のナンバリング板（路線記号＋路線名：駅ラベル・駅マーカー・路線線を避けて各路線の横に配置）
   const routeBadges = [];
-  const BADGE_W = 96;
-  const BADGE_H = 56;
-  const segsByRoute = new Map(
-    routes.map((r) => [r.id, r.path.slice(1).map((pt, i) => [r.path[i], pt])])
-  );
+  const BADGE_H = 74;
   for (const r of routes) {
     if (!r.code) continue;
+    const labelStr = r.isTram ? `${r.name} (路面)` : r.name;
+    const bw = labelStr.length * 42 + 136;
     const cum = [0];
     for (let i = 1; i < r.path.length; i++) {
       cum.push(cum[i - 1] + Math.hypot(r.path[i][0] - r.path[i - 1][0], r.path[i][1] - r.path[i - 1][1]));
     }
     const total = cum[cum.length - 1];
-    if (total < 200) continue;
+    if (total < 160) continue;
     const pointAt = (d) => {
       let i = 1;
       while (i < cum.length - 1 && cum[i] < d) i++;
@@ -1024,32 +1022,33 @@ export function buildNationalSchematic(source) {
         r.path[i - 1][1] + (r.path[i][1] - r.path[i - 1][1]) * t,
       ];
     };
-    const otherSegs = [
-      ...routes.filter((o) => o.id !== r.id).flatMap((o) => segsByRoute.get(o.id)),
-      ...externalRoutes.flatMap((o) => o.path.slice(1).map((pt, i) => [o.path[i], pt])),
-    ];
-    const count = Math.max(1, Math.min(5, Math.round(total / 9000)));
+    const count = Math.max(1, Math.min(4, Math.round(total / 11000)));
     for (let k = 1; k <= count; k++) {
       const target = (total * k) / (count + 1);
-      const window = Math.min(total * 0.3, 3200);
+      const window = Math.min(total * 0.38, 4200);
       let best = null;
-      for (let d = Math.max(60, target - window); d <= Math.min(total - 60, target + window); d += 40) {
+      for (let d = Math.max(60, target - window); d <= Math.min(total - 60, target + window); d += 50) {
         const [px, py] = pointAt(d);
         const [qx, qy] = pointAt(Math.min(total, d + 20));
         const [ox, oy] = pointAt(Math.max(0, d - 20));
         const len = Math.hypot(qx - ox, qy - oy) || 1;
         const nx = -(qy - oy) / len;
         const ny = (qx - ox) / len;
-        for (const off of [0, 62, -62]) {
-          const cx = px + nx * off;
-          const cy = py + ny * off;
-          const box = { x: cx - BADGE_W / 2, y: cy - BADGE_H / 2, w: BADGE_W, h: BADGE_H };
+        const baseClear = Math.abs(nx) * (bw / 2 + 46) + Math.abs(ny) * (BADGE_H / 2 + 46);
+        for (const mult of [1, -1, 1.45, -1.45, 2.0, -2.0]) {
+          const cx = px + nx * baseClear * mult;
+          const cy = py + ny * baseClear * mult;
+          const box = { x: cx - bw / 2, y: cy - BADGE_H / 2, w: bw, h: BADGE_H };
           if (box.x < 40 || box.y < Y_OFFSET + 40 || box.x + box.w > sheet.width - 40 || box.y + box.h > 24650) continue;
           const collisions = occupied.filter((o) => overlap(box, o)).length;
           const markerHits = markers.filter((m) => overlap(box, m)).length;
-          const lineHits = otherSegs.filter(([p1, p2]) => segIntersectsBox(p1, p2, box, 12)).length;
+          const lineHits = allSegments.filter(([p1, p2]) => segIntersectsBox(p1, p2, box, 14)).length;
           const score =
-            collisions * 1e7 + markerHits * 2e5 + lineHits * 5e4 + Math.abs(d - target) * 0.05 + (off === 0 ? 0 : 40);
+            collisions * 1e7 +
+            markerHits * 2e5 +
+            lineHits * 5e4 +
+            Math.abs(d - target) * 0.02 +
+            (Math.abs(mult) - 1) * 180;
           if (!best || score < best.score) best = { cx, cy, box, score, collisions, markerHits, lineHits };
         }
       }
@@ -1061,7 +1060,7 @@ export function buildNationalSchematic(source) {
           color: r.color,
           cx: best.cx,
           cy: best.cy,
-          w: BADGE_W,
+          w: bw,
           h: BADGE_H,
           collisions: best.collisions,
           markerHits: best.markerHits,

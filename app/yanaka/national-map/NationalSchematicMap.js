@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity } from 'd3-zoom';
@@ -20,12 +20,327 @@ import styles from '../metro-map/map.module.css';
 
 const MAX_PNG_PIXELS = 16_000_000;
 
+const NationalMapContent = memo(function NationalMapContent({
+  routes,
+  externalRoutes,
+  faintLines,
+  routeBadges,
+  stations,
+  externalThroughLines,
+  routesById,
+  sheet,
+  totalStops,
+  northX,
+  active,
+  selected,
+  onSelectStation,
+  onToggleRoute,
+}) {
+  return (
+    <>
+      <rect width={sheet.width} height={sheet.height} fill="#ffffff" />
+
+      {/* シート上部ヘッダー */}
+      <rect x="140" y="95" width="38" height="240" fill="#e5b92b" />
+      <rect x="196" y="95" width="38" height="240" fill="#18804a" />
+      <text x="290" y="216" fontSize="176" fontWeight="700" fill="#17252a">
+        谷中日本鉄道　全国路線図
+      </text>
+      <text x="292" y="320" fontSize="68" letterSpacing="1.1" fill="#667176">
+        YANAKA JAPAN RAILWAY / NATIONWIDE NETWORK ({routes.length} LINES · {totalStops.toLocaleString()} STATIONS)
+      </text>
+      <g fill="#526268" stroke="#526268" aria-label="北が上">
+        <text x={northX} y="160" textAnchor="middle" fontSize="64" fontWeight="800" stroke="none">
+          北
+        </text>
+        <path
+          d={`M${northX} 355 V215 M${northX - 38} 255 L${northX} 215 L${northX + 38} 255`}
+          fill="none"
+          strokeWidth="12"
+          strokeLinejoin="round"
+        />
+      </g>
+      <line x1="140" x2={sheet.width - 140} y1="395" y2="395" stroke="#18804a" strokeWidth="14" />
+
+      {/* 他社線直通（橋本→京王線など） */}
+      {externalThroughLines.map((t) => {
+        const end = t.path[t.path.length - 1];
+        const prev = t.path[t.path.length - 2];
+        const angle = (Math.atan2(end[1] - prev[1], end[0] - prev[0]) * 180) / Math.PI;
+        return (
+          <g key={t.id} opacity={active && active !== t.routeId ? 0.1 : 1}>
+            <polyline
+              points={t.path.map((p) => p.join(',')).join(' ')}
+              fill="none"
+              stroke="#ffffff"
+              strokeWidth="40"
+              strokeLinejoin="round"
+              strokeLinecap="round"
+            />
+            <polyline
+              points={t.path.map((p) => p.join(',')).join(' ')}
+              fill="none"
+              stroke={t.color}
+              strokeWidth="22"
+              strokeDasharray="44 26"
+              strokeLinejoin="round"
+              strokeLinecap="butt"
+            />
+            <polygon
+              points="-8,-22 36,0 -8,22 4,0"
+              transform={`translate(${end[0]}, ${end[1]}) rotate(${angle})`}
+              fill={t.color}
+              stroke="#ffffff"
+              strokeWidth="6"
+              paintOrder="stroke"
+              strokeLinejoin="round"
+            />
+            <text
+              x={t.labelPos.x}
+              y={t.labelPos.y}
+              textAnchor={t.labelAnchor || 'start'}
+              dominantBaseline="central"
+              fontSize="38"
+              fontWeight="700"
+              fill={t.color}
+              stroke="#ffffff"
+              strokeWidth="10"
+              paintOrder="stroke"
+              strokeLinejoin="round"
+            >
+              {t.label}
+            </text>
+            <title>{t.name}</title>
+          </g>
+        );
+      })}
+
+      {/* 他社線（東急東谷線など） */}
+      {externalRoutes.map((r) => (
+        <g key={r.id} opacity={active && active !== r.id ? 0.1 : 1}>
+          <polyline
+            points={r.path.map((p) => p.join(',')).join(' ')}
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth="44"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+          <polyline
+            points={r.path.map((p) => p.join(',')).join(' ')}
+            fill="none"
+            stroke={r.color}
+            strokeWidth="26"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+        </g>
+      ))}
+
+      {/* 東武野田線（薄い他社連絡ルート） */}
+      {faintLines.map((f) => (
+        <g key={f.id} opacity={active ? 0.08 : 0.5}>
+          <polyline
+            points={f.path.map((p) => p.join(',')).join(' ')}
+            fill="none"
+            stroke={f.color}
+            strokeWidth="16"
+            strokeDasharray="36 22"
+            strokeLinejoin="round"
+            strokeLinecap="butt"
+          />
+          <text
+            x={f.labelPos.x}
+            y={f.labelPos.y - 34}
+            textAnchor="middle"
+            fontSize="36"
+            fontWeight="700"
+            fill={f.color}
+            stroke="#ffffff"
+            strokeWidth="10"
+            paintOrder="stroke"
+          >
+            {f.label}
+          </text>
+          <title>{f.name}</title>
+        </g>
+      ))}
+
+      {/* 46路線の八方位模式パス（路面電車は白破線芯入り） */}
+      {routes.map((r) => (
+        <g key={r.id} opacity={active && active !== r.id ? 0.1 : 1}>
+          <polyline
+            points={r.path.map((p) => p.join(',')).join(' ')}
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth="46"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+          <polyline
+            points={r.path.map((p) => p.join(',')).join(' ')}
+            fill="none"
+            stroke={r.color}
+            strokeWidth="30"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+          {r.isTram && (
+            <polyline
+              points={r.path.map((p) => p.join(',')).join(' ')}
+              fill="none"
+              stroke="#ffffff"
+              strokeWidth="9"
+              strokeDasharray="16 16"
+              strokeLinejoin="round"
+              strokeLinecap="butt"
+            />
+          )}
+        </g>
+      ))}
+
+      {/* 全駅マーカー・乗換カプセル・駅名ラベル */}
+      {stations.map((s) => (
+        <g
+          key={s.id}
+          className={styles.stationNode}
+          opacity={active && !s.routes.includes(active) ? 0.14 : 1}
+          onClick={() => onSelectStation(s.id)}
+        >
+          {s.routes.length > 1 && (
+            <g strokeLinecap="round">
+              {s.externalTransfers?.length > 0 &&
+                s.platforms.map((p, i) => (
+                  <line key={`ext-${i}`} x1={s.x} y1={s.y} x2={p.x} y2={p.y} stroke="#0072bc" strokeWidth="56" />
+                ))}
+              {s.platforms.map((p, i) => (
+                <line key={`outline-${i}`} x1={s.x} y1={s.y} x2={p.x} y2={p.y} stroke="#243239" strokeWidth="46" />
+              ))}
+              {s.platforms.map((p, i) => (
+                <line key={`fill-${i}`} x1={s.x} y1={s.y} x2={p.x} y2={p.y} stroke="#ffffff" strokeWidth="32" />
+              ))}
+            </g>
+          )}
+          {s.routes.length === 1 && s.externalTransfers?.length > 0 && (
+            <circle cx={s.x} cy={s.y} r="23" fill="none" stroke="#0072bc" strokeWidth="4.5" />
+          )}
+          {s.platforms.map((p, i) => (
+            <circle
+              key={i}
+              cx={p.x}
+              cy={p.y}
+              r="15"
+              fill="#ffffff"
+              stroke={routesById.get(p.route).color}
+              strokeWidth="5"
+            />
+          ))}
+          {selected === s.id && (
+            <circle data-selection="" cx={s.x} cy={s.y} r="46" fill="none" stroke="#ec562c" strokeWidth="8" />
+          )}
+          <text
+            x={s.label.x}
+            y={s.label.y}
+            textAnchor={s.label.anchor}
+            dominantBaseline="central"
+            writingMode={s.label.vertical ? 'vertical-rl' : undefined}
+            fontSize={s.label.size}
+            fontWeight={s.routes.length > 1 ? '700' : '600'}
+            fill="#17252a"
+            stroke="#ffffff"
+            strokeWidth="11"
+            paintOrder="stroke"
+            strokeLinejoin="round"
+          >
+            {s.name}
+          </text>
+          <title>
+            {`${s.names.join(' / ')}: ${s.routes.map((id) => routesById.get(id).name).join('・')}${
+              s.externalTransfers?.length ? ` ｜ 他社線乗換: ${s.externalTransfers.join('・')}` : ''
+            }`}
+          </title>
+        </g>
+      ))}
+
+      {/* 路線の横のナンバリング板（路線記号＋路線名） */}
+      {routeBadges.map((b, i) => {
+        const x = b.cx - b.w / 2;
+        const y = b.cy - b.h / 2;
+        const isTramBadge = routesById.get(b.id)?.isTram;
+        const labelText = isTramBadge ? `${b.name} (路面)` : b.name;
+        return (
+          <g
+            key={`${b.id}-${i}`}
+            opacity={active && active !== b.id ? 0.14 : 1}
+            style={{ cursor: 'pointer' }}
+            onClick={() => onToggleRoute(b.id)}
+          >
+            <rect
+              x={x}
+              y={y}
+              width={b.w}
+              height={b.h}
+              rx="14"
+              fill={b.color}
+              stroke="#ffffff"
+              strokeWidth="6"
+            />
+            <rect x={x + 10} y={y + 10} width="84" height={b.h - 20} rx="8" fill="#ffffff" />
+            <text
+              x={x + 52}
+              y={b.cy + 2}
+              textAnchor="middle"
+              dominantBaseline="central"
+              fontSize="32"
+              fontWeight="800"
+              fill={b.color}
+            >
+              {b.code}
+            </text>
+            <text
+              x={x + 110}
+              y={b.cy + 2}
+              dominantBaseline="central"
+              fontSize="38"
+              fontWeight="800"
+              fill="#ffffff"
+            >
+              {labelText}
+            </text>
+            <title>{`${b.code} ${labelText}`}</title>
+          </g>
+        );
+      })}
+
+      {/* 下部凡例（46路線・7列×7行） */}
+      <line x1="140" x2={sheet.width - 140} y1="24740" y2="24740" stroke="#dce2e3" strokeWidth="10" />
+      {routes.map((r, i) => (
+        <g key={r.id} transform={`translate(${180 + (i % 7) * 5050}, ${24860 + Math.floor(i / 7) * 134})`}>
+          <line x1="0" y1="0" x2="180" y2="0" stroke={r.color} strokeWidth="42" strokeLinecap="round" />
+          {r.isTram && (
+            <line x1="10" y1="0" x2="170" y2="0" stroke="#ffffff" strokeWidth="10" strokeDasharray="16 16" />
+          )}
+          <text x="220" y="28" fontSize="92" fill="#243239">
+            {r.code ? `${r.code}  ` : ''}
+            {r.name}
+            {r.isTram ? '（路面）' : ''}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="25880" fontSize="72" fill="#626c70">
+        ○ 駅　◎ 乗換駅　◎(青枠) 他社線乗換（駅をクリックして詳細表示）　╌▶ 他社線直通　┄ 東武野田線（連絡ルート）　白破線入り＝路面電車　｜　空想鉄道No.522953 KML準拠・全国{routes.length}路線（延べ{totalStops.toLocaleString()}駅）
+      </text>
+    </>
+  );
+});
+
 export default function NationalSchematicMap({ diagram }) {
   const { routes, externalRoutes = [], faintLines = [], routeBadges = [], stations, externalThroughLines = [], sheet, totalStops } = diagram;
   const svgRef = useRef(null);
   const groupRef = useRef(null);
   const zoomRef = useRef(null);
   const viewportRef = useRef(null);
+  const zoomPctRef = useRef(null);
 
   const [active, setActive] = useState(null);
   const [query, setQuery] = useState('');
@@ -62,6 +377,11 @@ export default function NationalSchematicMap({ diagram }) {
       .wheelDelta(calcWheelDelta)
       .on('zoom', (event) => {
         select(groupRef.current).attr('transform', event.transform);
+        if (zoomPctRef.current) {
+          zoomPctRef.current.textContent = `${Math.round(event.transform.k * 100)}%`;
+        }
+      })
+      .on('end', (event) => {
         setZoomPct(Math.round(event.transform.k * 100));
       });
 
@@ -175,6 +495,11 @@ export default function NationalSchematicMap({ diagram }) {
 
   const chosen = stations.find((s) => s.id === selected);
   const northX = sheet.width - 320;
+  const handleSelectStation = useCallback((id) => setSelected(id), []);
+  const handleToggleRoute = useCallback((id) => {
+    setActive((prev) => (prev === id ? null : id));
+    setSelected(null);
+  }, []);
 
   return (
     <main className={styles.app}>
@@ -283,285 +608,23 @@ export default function NationalSchematicMap({ diagram }) {
             aria-label={`谷中日本鉄道 全国${routes.length}路線 延べ${totalStops}駅の全国路線図`}
           >
             <title>谷中日本鉄道 全国路線図</title>
-            <g ref={groupRef} data-map-content="" fontFamily='Arial, "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif'>
-              <rect width={sheet.width} height={sheet.height} fill="#ffffff" />
-
-              {/* シート上部ヘッダー */}
-              <rect x="140" y="95" width="38" height="240" fill="#e5b92b" />
-              <rect x="196" y="95" width="38" height="240" fill="#18804a" />
-              <text x="290" y="216" fontSize="176" fontWeight="700" fill="#17252a">
-                谷中日本鉄道　全国路線図
-              </text>
-              <text x="292" y="320" fontSize="68" letterSpacing="1.1" fill="#667176">
-                YANAKA JAPAN RAILWAY / NATIONWIDE NETWORK ({routes.length} LINES · {totalStops.toLocaleString()} STATIONS)
-              </text>
-              <g fill="#526268" stroke="#526268" aria-label="北が上">
-                <text x={northX} y="180" textAnchor="middle" fontSize="88" fontWeight="700" stroke="none">
-                  北
-                </text>
-                <path
-                  d={`M${northX} 355 V215 M${northX - 38} 255 L${northX} 215 L${northX + 38} 255`}
-                  fill="none"
-                  strokeWidth="12"
-                  strokeLinejoin="round"
-                />
-              </g>
-              <line x1="140" x2={sheet.width - 140} y1="395" y2="395" stroke="#18804a" strokeWidth="14" />
-
-              {/* 他社線直通（橋本→京王線など） */}
-              {externalThroughLines.map((t) => {
-                const end = t.path[t.path.length - 1];
-                const prev = t.path[t.path.length - 2];
-                const angle = (Math.atan2(end[1] - prev[1], end[0] - prev[0]) * 180) / Math.PI;
-                return (
-                  <g key={t.id} opacity={active && active !== t.routeId ? 0.1 : 1}>
-                    <polyline
-                      points={t.path.map((p) => p.join(',')).join(' ')}
-                      fill="none"
-                      stroke="#ffffff"
-                      strokeWidth="40"
-                      strokeLinejoin="round"
-                      strokeLinecap="round"
-                    />
-                    <polyline
-                      points={t.path.map((p) => p.join(',')).join(' ')}
-                      fill="none"
-                      stroke={t.color}
-                      strokeWidth="22"
-                      strokeDasharray="44 26"
-                      strokeLinejoin="round"
-                      strokeLinecap="butt"
-                    />
-                    <polygon
-                      points="-8,-22 36,0 -8,22 4,0"
-                      transform={`translate(${end[0]}, ${end[1]}) rotate(${angle})`}
-                      fill={t.color}
-                      stroke="#ffffff"
-                      strokeWidth="6"
-                      paintOrder="stroke"
-                      strokeLinejoin="round"
-                    />
-                    <text
-                      x={t.labelPos.x}
-                      y={t.labelPos.y}
-                      textAnchor={t.labelAnchor || 'start'}
-                      dominantBaseline="central"
-                      fontSize="38"
-                      fontWeight="700"
-                      fill={t.color}
-                      stroke="#ffffff"
-                      strokeWidth="10"
-                      paintOrder="stroke"
-                      strokeLinejoin="round"
-                    >
-                      {t.label}
-                    </text>
-                    <title>{t.name}</title>
-                  </g>
-                );
-              })}
-
-              {/* 他社線（東急東谷線など） */}
-              {externalRoutes.map((r) => (
-                <g key={r.id} opacity={active && active !== r.id ? 0.1 : 1}>
-                  <polyline
-                    points={r.path.map((p) => p.join(',')).join(' ')}
-                    fill="none"
-                    stroke="#ffffff"
-                    strokeWidth="44"
-                    strokeLinejoin="round"
-                    strokeLinecap="round"
-                  />
-                  <polyline
-                    points={r.path.map((p) => p.join(',')).join(' ')}
-                    fill="none"
-                    stroke={r.color}
-                    strokeWidth="26"
-                    strokeLinejoin="round"
-                    strokeLinecap="round"
-                  />
-                </g>
-              ))}
-
-              {/* 東武野田線（薄い他社連絡ルート） */}
-              {faintLines.map((f) => (
-                <g key={f.id} opacity={active ? 0.08 : 0.5}>
-                  <polyline
-                    points={f.path.map((p) => p.join(',')).join(' ')}
-                    fill="none"
-                    stroke={f.color}
-                    strokeWidth="16"
-                    strokeDasharray="36 22"
-                    strokeLinejoin="round"
-                    strokeLinecap="butt"
-                  />
-                  <text
-                    x={f.labelPos.x}
-                    y={f.labelPos.y - 34}
-                    textAnchor="middle"
-                    fontSize="36"
-                    fontWeight="700"
-                    fill={f.color}
-                    stroke="#ffffff"
-                    strokeWidth="10"
-                    paintOrder="stroke"
-                  >
-                    {f.label}
-                  </text>
-                  <title>{f.name}</title>
-                </g>
-              ))}
-
-              {/* 41路線の八方位模式パス（路面電車は白破線芯入り） */}
-              {routes.map((r) => (
-                <g key={r.id} opacity={active && active !== r.id ? 0.1 : 1}>
-                  <polyline
-                    points={r.path.map((p) => p.join(',')).join(' ')}
-                    fill="none"
-                    stroke="#ffffff"
-                    strokeWidth="46"
-                    strokeLinejoin="round"
-                    strokeLinecap="round"
-                  />
-                  <polyline
-                    points={r.path.map((p) => p.join(',')).join(' ')}
-                    fill="none"
-                    stroke={r.color}
-                    strokeWidth="30"
-                    strokeLinejoin="round"
-                    strokeLinecap="round"
-                  />
-                  {r.isTram && (
-                    <polyline
-                      points={r.path.map((p) => p.join(',')).join(' ')}
-                      fill="none"
-                      stroke="#ffffff"
-                      strokeWidth="9"
-                      strokeDasharray="16 16"
-                      strokeLinejoin="round"
-                      strokeLinecap="butt"
-                    />
-                  )}
-                </g>
-              ))}
-
-              {/* 全駅マーカー・乗換カプセル・駅名ラベル */}
-              {stations.map((s) => (
-                <g
-                  key={s.id}
-                  className={styles.stationNode}
-                  opacity={active && !s.routes.includes(active) ? 0.14 : 1}
-                  onClick={() => setSelected(s.id)}
-                >
-                  {s.routes.length > 1 && (
-                    <g strokeLinecap="round">
-                      {s.externalTransfers?.length > 0 &&
-                        s.platforms.map((p, i) => (
-                          <line key={`ext-${i}`} x1={s.x} y1={s.y} x2={p.x} y2={p.y} stroke="#0072bc" strokeWidth="56" />
-                        ))}
-                      {s.platforms.map((p, i) => (
-                        <line key={`outline-${i}`} x1={s.x} y1={s.y} x2={p.x} y2={p.y} stroke="#243239" strokeWidth="46" />
-                      ))}
-                      {s.platforms.map((p, i) => (
-                        <line key={`fill-${i}`} x1={s.x} y1={s.y} x2={p.x} y2={p.y} stroke="#ffffff" strokeWidth="32" />
-                      ))}
-                    </g>
-                  )}
-                  {s.routes.length === 1 && s.externalTransfers?.length > 0 && (
-                    <circle cx={s.x} cy={s.y} r="23" fill="none" stroke="#0072bc" strokeWidth="4.5" />
-                  )}
-                  {s.platforms.map((p, i) => (
-                    <circle
-                      key={i}
-                      cx={p.x}
-                      cy={p.y}
-                      r="15"
-                      fill="#ffffff"
-                      stroke={routesById.get(p.route).color}
-                      strokeWidth="5"
-                    />
-                  ))}
-                  {selected === s.id && (
-                    <circle data-selection="" cx={s.x} cy={s.y} r="46" fill="none" stroke="#ec562c" strokeWidth="8" />
-                  )}
-                  <text
-                    x={s.label.x}
-                    y={s.label.y}
-                    textAnchor={s.label.anchor}
-                    dominantBaseline="central"
-                    writingMode={s.label.vertical ? 'vertical-rl' : undefined}
-                    fontSize={s.label.size}
-                    fontWeight={s.routes.length > 1 ? '700' : '600'}
-                    fill="#17252a"
-                    stroke="#ffffff"
-                    strokeWidth="11"
-                    paintOrder="stroke"
-                    strokeLinejoin="round"
-                  >
-                    {s.name}
-                  </text>
-                  <title>
-                    {`${s.names.join(' / ')}: ${s.routes.map((id) => routesById.get(id).name).join('・')}${
-                      s.externalTransfers?.length ? ` ｜ 他社線乗換: ${s.externalTransfers.join('・')}` : ''
-                    }`}
-                  </title>
-                </g>
-              ))}
-
-              {/* 路線記号バッジ（路線上） */}
-              {routeBadges.map((b, i) => (
-                <g
-                  key={`${b.id}-${i}`}
-                  opacity={active && active !== b.id ? 0.14 : 1}
-                  style={{ cursor: 'pointer' }}
-                  onClick={() => {
-                    setActive(active === b.id ? null : b.id);
-                    setSelected(null);
-                  }}
-                >
-                  <rect
-                    x={b.cx - b.w / 2}
-                    y={b.cy - b.h / 2}
-                    width={b.w}
-                    height={b.h}
-                    rx="12"
-                    fill="#ffffff"
-                    stroke={b.color}
-                    strokeWidth="8"
-                  />
-                  <text
-                    x={b.cx}
-                    y={b.cy + 2}
-                    textAnchor="middle"
-                    dominantBaseline="central"
-                    fontSize="38"
-                    fontWeight="800"
-                    fill={b.color}
-                  >
-                    {b.code}
-                  </text>
-                  <title>{`${b.code} ${b.name}`}</title>
-                </g>
-              ))}
-
-              {/* 下部凡例（46路線・7列×7行） */}
-              <line x1="140" x2={sheet.width - 140} y1="24740" y2="24740" stroke="#dce2e3" strokeWidth="10" />
-              {routes.map((r, i) => (
-                <g key={r.id} transform={`translate(${180 + (i % 7) * 5050}, ${24860 + Math.floor(i / 7) * 134})`}>
-                  <line x1="0" y1="0" x2="180" y2="0" stroke={r.color} strokeWidth="42" strokeLinecap="round" />
-                  {r.isTram && (
-                    <line x1="10" y1="0" x2="170" y2="0" stroke="#ffffff" strokeWidth="10" strokeDasharray="16 16" />
-                  )}
-                  <text x="220" y="28" fontSize="92" fill="#243239">
-                    {r.code ? `${r.code}  ` : ''}
-                    {r.name}
-                    {r.isTram ? '（路面）' : ''}
-                  </text>
-                </g>
-              ))}
-              <text x="180" y="25880" fontSize="72" fill="#626c70">
-                ○ 駅　◎ 乗換駅　◎(青枠) 他社線乗換（駅をクリックして詳細表示）　╌▶ 他社線直通　┄ 東武野田線（連絡ルート）　白破線入り＝路面電車　｜　空想鉄道No.522953 KML準拠・全国{routes.length}路線（延べ{totalStops.toLocaleString()}駅）
-              </text>
+            <g ref={groupRef} data-map-content="" fontFamily='Arial, "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif' style={{ willChange: 'transform' }}>
+              <NationalMapContent
+                routes={routes}
+                externalRoutes={externalRoutes}
+                faintLines={faintLines}
+                routeBadges={routeBadges}
+                stations={stations}
+                externalThroughLines={externalThroughLines}
+                routesById={routesById}
+                sheet={sheet}
+                totalStops={totalStops}
+                northX={northX}
+                active={active}
+                selected={selected}
+                onSelectStation={handleSelectStation}
+                onToggleRoute={handleToggleRoute}
+              />
             </g>
           </svg>
 
@@ -584,6 +647,7 @@ export default function NationalSchematicMap({ diagram }) {
             </button>
             <button
               type="button"
+              ref={zoomPctRef}
               className={styles.zoomBadge}
               title="倍率をリセット（全体を表示）"
               aria-label={`現在倍率 ${zoomPct}%・全体を表示`}
