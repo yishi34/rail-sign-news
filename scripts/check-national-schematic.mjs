@@ -10,8 +10,8 @@ const mapData = JSON.parse(fs.readFileSync(path.join(root, 'data', 'map-national
 const diagram = buildNationalSchematic(mapData.lines);
 const { routes, stations, sheet, totalStops, labelOverlaps, labelMarkerHits, labelLineHits } = diagram;
 
-assert.equal(routes.length, 41, `Expected 41 routes, got ${routes.length}`);
-assert.equal(totalStops, 1685, `Expected 1685 total stops, got ${totalStops}`);
+assert.equal(routes.length, 46, `Expected 46 routes, got ${routes.length}`);
+assert.equal(totalStops, 1820, `Expected 1820 total stops, got ${totalStops}`);
 
 for (let i = 0; i < mapData.lines.length; i++) {
   const kmlLine = mapData.lines[i];
@@ -102,6 +102,11 @@ assert(toya && toya.stops.length === 7, `Expected 7 stops on tokyu-toya, got ${t
 assert(routes.every((r) => /^[A-Z]{1,3}$/.test(r.code)), 'All routes need official route codes');
 assert.equal(routes.find((r) => r.id === 'tokai').code, 'YH');
 assert.equal(routes.find((r) => r.id === 'matsusato').code, 'MS');
+assert.equal(routes.find((r) => r.id === 'shimokita').code, 'SK');
+assert.equal(routes.find((r) => r.id === 'tsugaru-kaikyo').code, 'TG');
+assert.equal(routes.find((r) => r.id === 'kansatsu').code, 'KT');
+assert.equal(routes.find((r) => r.id === 'tatsu').code, 'TD');
+assert.equal(routes.find((r) => r.id === 'kesennuma').code, 'KN');
 assert.equal(routes.find((r) => r.id === 'asano').isTram, true);
 assert(diagram.externalThroughLines.some((t) => t.label === '東急池上線直通'));
 assert.equal(diagram.faintLines.length, 1);

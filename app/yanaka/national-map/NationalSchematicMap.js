@@ -262,7 +262,7 @@ export default function NationalSchematicMap({ diagram }) {
             </button>
           ))}
           <p className={styles.note}>
-            空想鉄道 No.522953 のKML正データを基に、全国41路線・延べ{totalStops.toLocaleString()}駅の地理的位置関係を保って白紙上に直線模式化しています。マウスホイールで拡大縮小・ドラッグで移動できます。
+            空想鉄道 No.522953 のKML正データを基に、全国{routes.length}路線・延べ{totalStops.toLocaleString()}駅の地理的位置関係を保って白紙上に直線模式化しています。マウスホイールで拡大縮小・ドラッグで移動できます。
           </p>
           <div className={styles.links}>
             <Link href="/yanaka/metro-map" className={styles.other}>
@@ -544,10 +544,10 @@ export default function NationalSchematicMap({ diagram }) {
                 </g>
               ))}
 
-              {/* 下部凡例（41路線・7列×6行） */}
+              {/* 下部凡例（46路線・7列×7行） */}
               <line x1="140" x2={sheet.width - 140} y1="24740" y2="24740" stroke="#dce2e3" strokeWidth="10" />
               {routes.map((r, i) => (
-                <g key={r.id} transform={`translate(${180 + (i % 7) * 5050}, ${24880 + Math.floor(i / 7) * 155})`}>
+                <g key={r.id} transform={`translate(${180 + (i % 7) * 5050}, ${24860 + Math.floor(i / 7) * 134})`}>
                   <line x1="0" y1="0" x2="180" y2="0" stroke={r.color} strokeWidth="42" strokeLinecap="round" />
                   {r.isTram && (
                     <line x1="10" y1="0" x2="170" y2="0" stroke="#ffffff" strokeWidth="10" strokeDasharray="16 16" />
@@ -560,7 +560,7 @@ export default function NationalSchematicMap({ diagram }) {
                 </g>
               ))}
               <text x="180" y="25880" fontSize="72" fill="#626c70">
-                ○ 駅　◎ 乗換駅　◎(青枠) 他社線乗換（駅をクリックして詳細表示）　╌▶ 他社線直通　┄ 東武野田線（連絡ルート）　白破線入り＝路面電車　｜　空想鉄道No.522953 KML準拠・全国41路線（延べ1,685駅）
+                ○ 駅　◎ 乗換駅　◎(青枠) 他社線乗換（駅をクリックして詳細表示）　╌▶ 他社線直通　┄ 東武野田線（連絡ルート）　白破線入り＝路面電車　｜　空想鉄道No.522953 KML準拠・全国{routes.length}路線（延べ{totalStops.toLocaleString()}駅）
               </text>
             </g>
           </svg>

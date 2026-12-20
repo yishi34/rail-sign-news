@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
-"""Generate data/map-national-kml.json for all 41 lines (1,685 stations) from KML."""
+"""Generate data/map-national-kml.json for all 46 lines (1,820 stations) from KML."""
 
 from __future__ import annotations
 
 import json
 import math
+import os
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-KML_PATH = Path(r"G:\マイドライブ\Muse\yanaka_ku-tetsu_522953.kml")
+DEFAULT_KML = Path(r"G:\マイドライブ\Muse\yanaka_ku-tetsu_522953.kml")
+FALLBACK_KML = Path(
+    r"C:\Users\Yasuhiro\.gemini\antigravity\brain\215767e1-22d6-4ea5-983b-8ddb8c50a3e6\browser_sandbox\downloads\522953.kml"
+)
+KML_PATH = Path(os.environ.get("KUTETSU_KML", "")) if os.environ.get("KUTETSU_KML") else (
+    DEFAULT_KML if DEFAULT_KML.exists() else FALLBACK_KML
+)
 OUT_PATH = ROOT / "data" / "map-national-kml.json"
 
 # (id, kmlName, displayName, color, isLoop)
@@ -57,6 +64,12 @@ ROUTES_SPEC = [
     ("moriya", "守谷線", "守谷線", "#ea580c", False),
     ("takasaki", "高崎線", "高崎線", "#0891b2", False),
     ("matsusato", "松里線", "松里線", "#2e4a8f", False),
+    # 新規5路線（2026/12/20 更新）
+    ("shimokita", "下北線", "下北線", "#0284c7", False),
+    ("tsugaru-kaikyo", "津軽海峡線", "津軽海峡線", "#1d4ed8", False),
+    ("kansatsu", "函札線", "函札線", "#0f766e", False),
+    ("tatsu", "多津線", "多津線", "#0d9488", False),
+    ("kesennuma", "気仙沼線", "気仙沼線", "#16a34a", False),
 ]
 
 
@@ -121,7 +134,7 @@ def main():
             stations.append(
                 {
                     "index": idx,
-                    "name": sname,
+                    "name": sname.strip(),
                     "coordinates": coord,
                 }
             )
@@ -141,8 +154,8 @@ def main():
             obj["loop"] = True
         lines_out.append(obj)
 
-    assert len(lines_out) == 41, f"Expected 41 lines, got {len(lines_out)}"
-    assert total_stations == 1685, f"Expected 1685 stations, got {total_stations}"
+    assert len(lines_out) == 46, f"Expected 46 lines, got {len(lines_out)}"
+    assert total_stations == 1820, f"Expected 1820 stations, got {total_stations}"
 
     payload = {
         "source": "空想鉄道 No.522953 谷中日本鐵道 (yanaka_ku-tetsu_522953.kml)",
