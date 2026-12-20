@@ -328,7 +328,7 @@ const NationalMapContent = memo(function NationalMapContent({
         </g>
       ))}
       <text x="180" y="25880" fontSize="72" fill="#626c70">
-        ○ 駅　◎ 乗換駅　◎(青枠) 他社線乗換（駅をクリックして詳細表示）　╌▶ 他社線直通　┄ 東武野田線（連絡ルート）　白破線入り＝路面電車　｜　空想鉄道No.522953 KML準拠・全国{routes.length}路線（延べ{totalStops.toLocaleString()}駅）
+        ○ 駅　◎ 乗換駅　◎(青枠) 他社線乗換（駅をクリックして詳細表示）　╌▶ 他社線直通　白破線入り＝路面電車　｜　空想鉄道No.522953 KML準拠・全国{routes.length}路線（延べ{totalStops.toLocaleString()}駅）
       </text>
     </>
   );

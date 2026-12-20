@@ -109,6 +109,6 @@ assert.equal(routes.find((r) => r.id === 'tatsu').code, 'TD');
 assert.equal(routes.find((r) => r.id === 'kesennuma').code, 'KN');
 assert.equal(routes.find((r) => r.id === 'asano').isTram, true);
 assert(diagram.externalThroughLines.some((t) => t.label === '東急池上線直通'));
-assert.equal(diagram.faintLines.length, 1);
+assert.equal(diagram.faintLines.length, 0);
 assert(diagram.routeBadges.length >= routes.length, 'Expected at least one badge per route');
 console.log('Route symbols OK, badges:', diagram.routeBadges.length);

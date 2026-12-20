@@ -742,25 +742,7 @@ export function buildNationalSchematic(source) {
     });
   }
 
-  // 東武野田線（アーバンパークライン）：谷鉄大宮〜谷鉄船橋の薄い他社連絡ルート
   const faintLines = [];
-  const omiyaNode = stations.find((s) => s.id === '谷鉄大宮');
-  const funabashiNode = stations.find((s) => s.id === 'yoto:11');
-  if (omiyaNode && funabashiNode) {
-    const nodaPath = octilinear([
-      [omiyaNode.x, omiyaNode.y],
-      [funabashiNode.x, funabashiNode.y],
-    ]);
-    const mid = along(nodaPath, 0.5);
-    faintLines.push({
-      id: 'tobu-noda-faint',
-      name: '東武野田線（アーバンパークライン）',
-      label: '東武野田線',
-      color: '#00a6d6',
-      path: nodaPath,
-      labelPos: { x: mid.x, y: mid.y },
-    });
-  }
 
   const occupied = [];
   const markers = stations.flatMap((s) => s.platforms.map((p) => ({ x: p.x - 28, y: p.y - 28, w: 56, h: 56 })));
