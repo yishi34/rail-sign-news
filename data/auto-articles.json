@@ -45,6 +45,33 @@
     }
   },
   {
+    "title": "東広島市とJR西日本「自動運転バス」営業運行試験　西条駅～広島大学",
+    "category": "news",
+    "date": "2026-12-23",
+    "source": {
+      "name": "鉄道プレスネット",
+      "url": "https://news.railway-pressnet.com/archives/96612"
+    }
+  },
+  {
+    "title": "ミャクミャク×大阪メトロのコラボグッズが買える。なんば駅に初の自販機を設置",
+    "category": "news",
+    "date": "2026-12-23",
+    "source": {
+      "name": "トラベル Watch",
+      "url": "https://travel.watch.impress.co.jp/docs/news/2167082.html"
+    }
+  },
+  {
+    "title": "電車内の迷惑行為ランキングで首位交代 その行為とは？ 訪日客の行為に迷惑を感じた回答者は「約8割」",
+    "category": "news",
+    "date": "2026-12-23",
+    "source": {
+      "name": "乗りものニュース",
+      "url": "https://trafficnews.jp/post/739644"
+    }
+  },
+  {
     "title": "E131系130番代R131編成＋R132編成が配給輸送される",
     "category": "cars",
     "date": "2026-12-22",
@@ -1770,33 +1797,6 @@
     "source": {
       "name": "2nd-train",
       "url": "https://2nd-train.net/topics/article/80734/"
-    }
-  },
-  {
-    "title": "【芝山】3600形3668編成にシングルアーム式パンタグラフ搭載",
-    "category": "cars",
-    "date": "2026-12-18",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80733/"
-    }
-  },
-  {
-    "title": "【東モノ】10000形10061Fが「モンチッチ」ラッピング列車(第2弾)仕様で運転中",
-    "category": "cars",
-    "date": "2026-12-18",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80732/"
-    }
-  },
-  {
-    "title": "【名市交】N3000形N3105H日進工場出場試運転(202612)",
-    "category": "cars",
-    "date": "2026-12-18",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80731/"
     }
   }
 ]
