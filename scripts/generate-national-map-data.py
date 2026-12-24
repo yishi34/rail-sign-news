@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate data/map-national-kml.json for all 46 lines (1,820 stations) from KML."""
+"""Generate data/map-national-kml.json for all 61 lines (2,187 stations) from KML."""
 
 from __future__ import annotations
 
@@ -70,6 +70,22 @@ ROUTES_SPEC = [
     ("kansatsu", "函札線", "函札線", "#0f766e", False),
     ("tatsu", "多津線", "多津線", "#0d9488", False),
     ("kesennuma", "気仙沼線", "気仙沼線", "#16a34a", False),
+    # 新規15路線（2026/12/24 更新）
+    ("awaji", "淡路線", "淡路線", "#e0457b", False),
+    ("awa", "阿波線", "阿波線", "#0077c8", False),
+    ("minami-awaji", "南あわじ線", "南あわじ線", "#000080", False),
+    ("nagasaki", "長崎線", "長崎線", "#0284c7", False),
+    ("osaki", "大崎線", "大崎線", "#000080", False),
+    ("kanoya", "鹿屋線", "鹿屋線", "#0f9d58", False),
+    ("horonai", "幌内本線", "幌内本線", "#7655a6", False),
+    ("rumoi", "留萌線", "留萌線", "#e6009e", False),
+    ("ishikari", "石狩線", "石狩線", "#65a30d", False),
+    ("higashikawa", "東川線", "東川線", "#ea7a12", False),
+    ("naganuma", "長沼線", "長沼線", "#009932", False),
+    ("satsumo", "札網線", "札網線", "#b325bb", False),
+    ("monmo", "紋網線", "紋網線", "#b45309", False),
+    ("akita", "秋田線", "秋田線", "#e11d2e", False),
+    ("maebashi", "前橋線", "前橋線", "#000080", False),
 ]
 
 
@@ -154,8 +170,8 @@ def main():
             obj["loop"] = True
         lines_out.append(obj)
 
-    assert len(lines_out) == 46, f"Expected 46 lines, got {len(lines_out)}"
-    assert total_stations == 1820, f"Expected 1820 stations, got {total_stations}"
+    assert len(lines_out) == 61, f"Expected 61 lines, got {len(lines_out)}"
+    assert total_stations == 2187, f"Expected 2187 stations, got {total_stations}"
 
     payload = {
         "source": "空想鉄道 No.522953 谷中日本鐵道 (yanaka_ku-tetsu_522953.kml)",

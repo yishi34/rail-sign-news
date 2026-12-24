@@ -184,11 +184,11 @@ export const EXTERNAL_TRANSFERS = {
     short: '山陽新幹線・JR・広電',
     lines: ['山陽新幹線', 'JR各線', '広島電鉄'],
   },
-  'setouchi:10': {
+  'setouchi:11': {
     short: 'JR予讃/高徳線・ことでん',
     lines: ['JR予讃線', 'JR高徳線', '高松琴平電鉄', '高松港'],
   },
-  'setouchi:63': {
+  'setouchi:64': {
     short: 'JR予讃線・伊予鉄道',
     lines: ['JR予讃線', '伊予鉄道'],
   },
@@ -208,7 +208,7 @@ export const EXTERNAL_TRANSFERS = {
     short: 'JR日豊本線・久大/豊肥線',
     lines: ['JR日豊本線', 'JR久大本線', 'JR豊肥本線'],
   },
-  'kyushu:111': {
+  '谷鉄鹿児島中央': {
     short: '九州新幹線・JR・市電',
     lines: ['九州新幹線', 'JR鹿児島本線', 'JR指宿枕崎線', '鹿児島市電'],
   },

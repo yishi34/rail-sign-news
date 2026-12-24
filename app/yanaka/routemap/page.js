@@ -542,7 +542,7 @@ export default function YanakaRouteMapPage() {
               <div className="rm-card-body">
                 <div className="rm-legend">
                   <span className="rm-note">
-                    全国41路線・延べ1,685駅と主要駅の他社線乗換・直通運転（東急東谷線含む）を1枚にまとめた拡大縮小対応の路線図です（SVG/PNG保存・印刷対応）。
+                    全国61路線・延べ2,187駅と主要駅の他社線乗換・直通運転（東急東谷線含む）を1枚にまとめた拡大縮小対応の路線図です（SVG/PNG保存・印刷対応）。
                   </span>
                 </div>
                 <div className="rm-downloads" style={{ marginTop: 0 }}>

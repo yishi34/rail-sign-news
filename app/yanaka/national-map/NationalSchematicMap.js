@@ -38,9 +38,10 @@ const NationalMapContent = memo(function NationalMapContent({
 }) {
   return (
     <>
-      <rect width={sheet.width} height={sheet.height} fill="#ffffff" />
+      <rect y={sheet.top} width={sheet.width} height={sheet.height} fill="#ffffff" />
 
       {/* シート上部ヘッダー */}
+      <g transform={`translate(0, ${sheet.top})`}>
       <rect x="140" y="95" width="38" height="240" fill="#e5b92b" />
       <rect x="196" y="95" width="38" height="240" fill="#18804a" />
       <text x="290" y="216" fontSize="176" fontWeight="700" fill="#17252a">
@@ -61,6 +62,7 @@ const NationalMapContent = memo(function NationalMapContent({
         />
       </g>
       <line x1="140" x2={sheet.width - 140} y1="395" y2="395" stroke="#18804a" strokeWidth="14" />
+      </g>
 
       {/* 他社線直通（橋本→京王線など） */}
       {externalThroughLines.map((t) => {
@@ -166,7 +168,7 @@ const NationalMapContent = memo(function NationalMapContent({
         </g>
       ))}
 
-      {/* 46路線の八方位模式パス（路面電車は白破線芯入り） */}
+      {/* 全路線の八方位模式パス（路面電車は白破線芯入り） */}
       {routes.map((r) => (
         <g key={r.id} opacity={active && active !== r.id ? 0.1 : 1}>
           <polyline
@@ -312,10 +314,10 @@ const NationalMapContent = memo(function NationalMapContent({
         );
       })}
 
-      {/* 下部凡例（46路線・7列×7行） */}
+      {/* 下部凡例（8列×8行＝64路線まで） */}
       <line x1="140" x2={sheet.width - 140} y1="24740" y2="24740" stroke="#dce2e3" strokeWidth="10" />
       {routes.map((r, i) => (
-        <g key={r.id} transform={`translate(${180 + (i % 7) * 5050}, ${24860 + Math.floor(i / 7) * 134})`}>
+        <g key={r.id} transform={`translate(${180 + (i % 8) * 4450}, ${24860 + Math.floor(i / 8) * 118})`}>
           <line x1="0" y1="0" x2="180" y2="0" stroke={r.color} strokeWidth="42" strokeLinecap="round" />
           {r.isTram && (
             <line x1="10" y1="0" x2="170" y2="0" stroke="#ffffff" strokeWidth="10" strokeDasharray="16 16" />
@@ -423,7 +425,7 @@ export default function NationalSchematicMap({ diagram }) {
     setLegendOpen(false);
     select(svgRef.current).call(
       zoomRef.current.transform,
-      zoomIdentity.translate(sheet.width / 2 - station.x * k, sheet.height / 2 - station.y * k).scale(k)
+      zoomIdentity.translate(sheet.width / 2 - station.x * k, sheet.top + sheet.height / 2 - station.y * k).scale(k)
     );
   }
 
@@ -433,7 +435,7 @@ export default function NationalSchematicMap({ diagram }) {
     const k = 6.0;
     select(svgRef.current).call(
       zoomRef.current.transform,
-      zoomIdentity.translate(sheet.width / 2 - hub.x * k, sheet.height / 2 - hub.y * k).scale(k)
+      zoomIdentity.translate(sheet.width / 2 - hub.x * k, sheet.top + sheet.height / 2 - hub.y * k).scale(k)
     );
   }
 
@@ -602,7 +604,7 @@ export default function NationalSchematicMap({ diagram }) {
         <section className={styles.viewport} ref={viewportRef} aria-label="全国路線図">
           <svg
             ref={svgRef}
-            viewBox={`0 0 ${sheet.width} ${sheet.height}`}
+            viewBox={`0 ${sheet.top} ${sheet.width} ${sheet.height}`}
             className={styles.svg}
             role="img"
             aria-label={`谷中日本鉄道 全国${routes.length}路線 延べ${totalStops}駅の全国路線図`}

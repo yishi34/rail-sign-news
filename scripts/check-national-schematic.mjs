@@ -10,8 +10,8 @@ const mapData = JSON.parse(fs.readFileSync(path.join(root, 'data', 'map-national
 const diagram = buildNationalSchematic(mapData.lines);
 const { routes, stations, sheet, totalStops, labelOverlaps, labelMarkerHits, labelLineHits } = diagram;
 
-assert.equal(routes.length, 46, `Expected 46 routes, got ${routes.length}`);
-assert.equal(totalStops, 1820, `Expected 1820 total stops, got ${totalStops}`);
+assert.equal(routes.length, 61, `Expected 61 routes, got ${routes.length}`);
+assert.equal(totalStops, 2187, `Expected 2187 total stops, got ${totalStops}`);
 
 for (let i = 0; i < mapData.lines.length; i++) {
   const kmlLine = mapData.lines[i];
@@ -26,7 +26,7 @@ for (let i = 0; i < mapData.lines.length; i++) {
 for (const r of routes) {
   for (const [x, y] of r.path) {
     assert(Number.isFinite(x) && Number.isFinite(y), `Non-finite path coord on ${r.id}`);
-    assert(x >= 0 && x <= sheet.width && y >= 420 && y <= 24700, `Out-of-bounds path coord on ${r.id}: ${x},${y}`);
+    assert(x >= 0 && x <= sheet.width && y >= sheet.top + 420 && y <= 24700, `Out-of-bounds path coord on ${r.id}: ${x},${y}`);
   }
   for (let i = 1; i < r.path.length; i++) {
     const [x1, y1] = r.path[i - 1];
@@ -70,7 +70,7 @@ const kagoshima = findStop('kyushu', 111);
 const moji = findStop('kyushu', 0);
 const hiroshima = findStop('sanyo', 79);
 const okayama = findStop('sanyo', 46);
-const matsuyama = findStop('setouchi', 63);
+const matsuyama = findStop('setouchi', 64);
 const osaka = findStop('tokai', 277);
 const nagoya = findStop('tokai', 214);
 const toyama = findStop('toyama', 110);
