@@ -45,6 +45,69 @@
     }
   },
   {
+    "title": "JR東日本「成田エクスプレス」成田空港発の全列車が新宿へ　ダイヤ改正で増発",
+    "category": "service",
+    "date": "2026-12-25",
+    "source": {
+      "name": "鉄道プレスネット",
+      "url": "https://news.railway-pressnet.com/archives/96529"
+    }
+  },
+  {
+    "title": "黒ミャクひっぱりだこ飯も！　京王百貨店の駅弁大会、2027年は350種類以上。注目駅弁をまとめて紹介",
+    "category": "travel",
+    "date": "2026-12-25",
+    "source": {
+      "name": "トラベル Watch",
+      "url": "https://travel.watch.impress.co.jp/docs/news/2167878.html"
+    }
+  },
+  {
+    "title": "今日から新幹線「のぞみ」自由席なし。年末年始は全席指定、1月5日まで",
+    "category": "news",
+    "date": "2026-12-25",
+    "source": {
+      "name": "トラベル Watch",
+      "url": "https://travel.watch.impress.co.jp/docs/news/2166984.html"
+    }
+  },
+  {
+    "title": "在来線で大阪→和倉温泉「直通」！  5時間半かけて走る列車が4月運転へ 面倒な2回の乗り換え不要に",
+    "category": "news",
+    "date": "2026-12-25",
+    "source": {
+      "name": "乗りものニュース",
+      "url": "https://trafficnews.jp/post/740777"
+    }
+  },
+  {
+    "title": "【東武】80050型81558Fが性能確認試運転",
+    "category": "cars",
+    "date": "2026-12-25",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80876/"
+    }
+  },
+  {
+    "title": "【京成】東京スカイツリーを背に京急1500形デハ1734を吊り上げ",
+    "category": "news",
+    "date": "2026-12-25",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80875/"
+    }
+  },
+  {
+    "title": "【京急】京成線内で脱線した1731編成の車両が4分の1に切断され回送",
+    "category": "cars",
+    "date": "2026-12-25",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80874/"
+    }
+  },
+  {
     "title": "東葉高速鉄道「さくら」に　東海神～飯山満の海老川新駅、開業時の名称決定",
     "category": "news",
     "date": "2026-12-24",
@@ -420,6 +483,15 @@
     "source": {
       "name": "2nd-train",
       "url": "https://2nd-train.net/topics/article/80854/"
+    }
+  },
+  {
+    "title": "バスの仕業ダイヤと勤務シフトを自動算出、北陸鉄道で実証実験…レシップ",
+    "category": "service",
+    "date": "2026-12-24",
+    "source": {
+      "name": "レスポンス",
+      "url": "https://response.jp/article/2026/12/24/420669.html"
     }
   },
   {
@@ -1725,78 +1797,6 @@
     "source": {
       "name": "レスポンス",
       "url": "https://response.jp/article/2026/12/21/420488.html"
-    }
-  },
-  {
-    "title": "台湾高速鉄道に「S0系」JR東海と共同で検討　東海道・山陽新幹線の数年後に導入へ",
-    "category": "news",
-    "date": "2026-12-20",
-    "source": {
-      "name": "鉄道プレスネット",
-      "url": "https://news.railway-pressnet.com/archives/96364"
-    }
-  },
-  {
-    "title": "くま川鉄道，「干支幸福きっぷ（羊）」発売",
-    "category": "travel",
-    "date": "2026-12-20",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/20/071500.html"
-    }
-  },
-  {
-    "title": "岳南電車，「2027年お正月企画」を実施",
-    "category": "news",
-    "date": "2026-12-20",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/20/071000.html"
-    }
-  },
-  {
-    "title": "「青い森鉄道オリジナルグッズ2027福袋」4種類を発売",
-    "category": "news",
-    "date": "2026-12-20",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/20/070500.html"
-    }
-  },
-  {
-    "title": "『都営地下鉄「冬」のワンデーパス』を発売",
-    "category": "news",
-    "date": "2026-12-20",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/20/070000.html"
-    }
-  },
-  {
-    "title": "「京成カラー大集合inくぬぎ山車庫」開催",
-    "category": "news",
-    "date": "2026-12-20",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/20/060000.html"
-    }
-  },
-  {
-    "title": "臨時特急“あずさ83号（白馬エクスプレス）”運転",
-    "category": "news",
-    "date": "2026-12-20",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/20/053000.html"
-    }
-  },
-  {
-    "title": "かつて15往復の特急街道を走る現役「ローカル特急」、木曜夜は回送状態？ 新潟まで乗ってみた",
-    "category": "news",
-    "date": "2026-12-20",
-    "source": {
-      "name": "乗りものニュース",
-      "url": "https://trafficnews.jp/post/737548"
     }
   }
 ]
