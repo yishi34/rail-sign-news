@@ -8,7 +8,7 @@ const ROUTE_SPECS = [
   { id: 'tokai', maxIdx: 93 }, // 谷鉄東京〜谷鉄熱海 (94駅)
   { id: 'tohoku', maxIdx: 44 }, // 谷鉄上野〜谷鉄黒磯 (45駅)
   { id: 'takasaki' }, // 谷鉄大宮〜谷鉄高崎 (32駅)
-  { id: 'gatama', maxIdx: 14 }, // 草津温泉〜谷鉄高崎〜谷鉄軽井沢 (15駅)
+  { id: 'gatama', maxIdx: 14 }, // 草津〜谷鉄高崎〜谷鉄軽井沢 (15駅)
   { id: 'matsusato' }, // 谷鉄上野〜谷鉄水戸〜城里中央 (88駅)
   { id: 'moriya' }, // 谷鉄我孫子〜谷鉄守谷 (6駅)
   { id: 'yoto' }, // 谷鉄東京〜谷鉄千葉〜富里市 (39駅)
@@ -159,7 +159,7 @@ const MAJOR_PILL_STATIONS = new Set([
   'tohoku:44', // 谷鉄黒磯
   'takasaki:14', // 谷鉄行田
   'takasaki:26', // 本庄
-  'gatama:0', // 草津温泉
+  'gatama:0', // 草津
   'gatama:14', // 谷鉄軽井沢
   'matsusato:2', // 業平〈東京スカイツリー前〉
   'matsusato:30', // 谷鉄取手
@@ -227,7 +227,7 @@ const PLANS = {
     [31, '谷鉄高崎', 1640, 520],
   ],
   gatama: [
-    [0, '草津温泉', 380, 390],
+    [0, '草津', 380, 390],
     [7, '谷鉄高崎', 1640, 520, [[1410, 390], [1540, 520]]],
     [14, '谷鉄軽井沢', 380, 690, [[1470, 690]]],
   ],
@@ -567,7 +567,7 @@ export function buildSchematic(nationalLines) {
           : spec.id === 'tohoku'
             ? '谷鉄上野〜谷鉄黒磯'
             : spec.id === 'gatama'
-              ? '草津温泉〜谷鉄軽井沢'
+              ? '草津〜谷鉄軽井沢'
               : '',
     };
   });

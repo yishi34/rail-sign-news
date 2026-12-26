@@ -283,7 +283,7 @@ export default function SchematicMap({ diagram }) {
             </button>
           ))}
           <p className={styles.note}>
-            空想鉄道 No.522953 準拠。熱海・軽井沢・草津温泉・黒磯・水戸・多古町までを1枚の東京近郊路線図として構成しています。マウスホイールで拡大縮小・ドラッグで移動できます。
+            空想鉄道 No.522953 準拠。熱海・軽井沢・草津・黒磯・水戸・多古町までを1枚の東京近郊路線図として構成しています。マウスホイールで拡大縮小・ドラッグで移動できます。
           </p>
           <div className={styles.links}>
             <Link href="/yanaka/national-map" className={styles.other}>
