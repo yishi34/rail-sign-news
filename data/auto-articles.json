@@ -153,6 +153,24 @@
     }
   },
   {
+    "title": "ことでん「新駅の開業日」に琴平線・長尾線ダイヤ改正　列車の増発なども",
+    "category": "service",
+    "date": "2026-12-26",
+    "source": {
+      "name": "鉄道プレスネット",
+      "url": "https://news.railway-pressnet.com/archives/96775"
+    }
+  },
+  {
+    "title": "愛知県最古の鉄道は「日中も盛況」 電車とディーゼル機関車が単線を行き交うJR支線 全線乗車で見えた実態",
+    "category": "cars",
+    "date": "2026-12-26",
+    "source": {
+      "name": "乗りものニュース",
+      "url": "https://trafficnews.jp/post/736044"
+    }
+  },
+  {
     "title": "JR東日本「成田エクスプレス」成田空港発の全列車が新宿へ　ダイヤ改正で増発",
     "category": "service",
     "date": "2026-12-25",
@@ -1779,24 +1797,6 @@
     "source": {
       "name": "railf.jp",
       "url": "https://railf.jp/news/2026/12/21/002000.html"
-    }
-  },
-  {
-    "title": "ホキ800形が後藤総合車両所本所へ",
-    "category": "cars",
-    "date": "2026-12-21",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/21/001000.html"
-    }
-  },
-  {
-    "title": "キハ220形による団体臨時列車運転",
-    "category": "service",
-    "date": "2026-12-21",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/21/000000.html"
     }
   }
 ]
