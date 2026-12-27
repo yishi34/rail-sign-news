@@ -54,6 +54,51 @@
     }
   },
   {
+    "title": "臨時特急“南紀83号・84号”運転",
+    "category": "news",
+    "date": "2026-12-28",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2026/12/28/002000.html"
+    }
+  },
+  {
+    "title": "鉄道博物館が2026年最後の開館日を迎える〜「2026年最後の転車台回転・汽笛吹鳴実演」と「EF58形61号電気機関車 気笛吹鳴」実施〜",
+    "category": "cars",
+    "date": "2026-12-28",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2026/12/28/001500.html"
+    }
+  },
+  {
+    "title": "阪急で「初詣」ヘッドマーク",
+    "category": "news",
+    "date": "2026-12-28",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2026/12/28/001000.html"
+    }
+  },
+  {
+    "title": "銚子電鉄22007編成が定期検査を終え本線に復帰",
+    "category": "cars",
+    "date": "2026-12-28",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2026/12/28/000500.html"
+    }
+  },
+  {
+    "title": "快速“風っこストーブいわき号”運転",
+    "category": "news",
+    "date": "2026-12-28",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2026/12/28/000000.html"
+    }
+  },
+  {
     "title": "岡山の路面電車「岡山駅前広場への乗り入れ日」決まる　乗り換え最大3分短縮へ",
     "category": "news",
     "date": "2026-12-27",
@@ -78,6 +123,168 @@
     "source": {
       "name": "railf.jp",
       "url": "https://railf.jp/news/2026/12/27/001500.html"
+    }
+  },
+  {
+    "title": "JR東西線・学研都市線の京橋駅地下化「工事費は最大468億円増」想定　リスク再評価",
+    "category": "news",
+    "date": "2026-12-27",
+    "source": {
+      "name": "鉄道プレスネット",
+      "url": "https://news.railway-pressnet.com/archives/96843"
+    }
+  },
+  {
+    "title": "キハ261系「はまなす」編成を使用した臨時特急“北斗84号・91号”運転",
+    "category": "cars",
+    "date": "2026-12-27",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2026/12/27/130000.html"
+    }
+  },
+  {
+    "title": "「最強の鉄道車両」ってなに？ 機関車よりパワフルな“通勤電車”もあった！ 「出力」比べで見えた意外な序列",
+    "category": "cars",
+    "date": "2026-12-27",
+    "source": {
+      "name": "乗りものニュース",
+      "url": "https://trafficnews.jp/post/738684"
+    }
+  },
+  {
+    "title": "線路上を歩いて「JR日本最南端の駅」へ！6.8kmもアルミカートに乗れる特別コースも JR九州が体験ツアーを1月開催",
+    "category": "travel",
+    "date": "2026-12-27",
+    "source": {
+      "name": "乗りものニュース",
+      "url": "https://trafficnews.jp/post/739760"
+    }
+  },
+  {
+    "title": "次は何色が来る？ 東急唯一の路面電車が歩行者と道路を横断 空から眺めるカラフルな300形",
+    "category": "news",
+    "date": "2026-12-27",
+    "source": {
+      "name": "乗りものニュース",
+      "url": "https://trafficnews.jp/post/739240"
+    }
+  },
+  {
+    "title": "【阪急】「西国七福神めぐり」ヘッドマークを掲出(2026年)",
+    "category": "news",
+    "date": "2026-12-27",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80928/"
+    }
+  },
+  {
+    "title": "【阪急】「初詣」ヘッドマークを掲出(2026年)",
+    "category": "news",
+    "date": "2026-12-27",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80927/"
+    }
+  },
+  {
+    "title": "【JR北】RS143形「赤い星」が帯広から苗穂へ試運転",
+    "category": "cars",
+    "date": "2026-12-27",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80925/"
+    }
+  },
+  {
+    "title": "【JR東】中山競馬場でのGIレース開催に伴う武蔵野線臨時列車の運転",
+    "category": "service",
+    "date": "2026-12-27",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80924/"
+    }
+  },
+  {
+    "title": "【京成】AE形AE4編成が「ファイナルファンタジー40周年記念ライナー」に",
+    "category": "cars",
+    "date": "2026-12-27",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80923/"
+    }
+  },
+  {
+    "title": "【京急】1500形1545編成が編成を分割され無架線地帯へ移動",
+    "category": "cars",
+    "date": "2026-12-27",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80922/"
+    }
+  },
+  {
+    "title": "【JR東】キハ48形「風っこ」使用の臨時快速「風っこストーブいわき号」を運行",
+    "category": "news",
+    "date": "2026-12-27",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80921/"
+    }
+  },
+  {
+    "title": "【東武】西新井駅3・6番線のホームドアが稼働開始",
+    "category": "news",
+    "date": "2026-12-27",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80920/"
+    }
+  },
+  {
+    "title": "【小田急】3000形3655Fのワンマン対応工事が進む",
+    "category": "news",
+    "date": "2026-12-27",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80919/"
+    }
+  },
+  {
+    "title": "【近鉄】1A系1A04を使用した「おさんぽ遷宮2号」が運転",
+    "category": "news",
+    "date": "2026-12-27",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80918/"
+    }
+  },
+  {
+    "title": "【JR西】207系Y1編成が本線試運転 運番表示器は撤去",
+    "category": "cars",
+    "date": "2026-12-27",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80916/"
+    }
+  },
+  {
+    "title": "【西武】練馬高野台駅改札付近にてモニター付きインターホンを設置",
+    "category": "news",
+    "date": "2026-12-27",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80915/"
+    }
+  },
+  {
+    "title": "【JR九】キハ40-8054が小倉総合車両センターを出場",
+    "category": "cars",
+    "date": "2026-12-27",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80914/"
     }
   },
   {
@@ -1590,213 +1797,6 @@
     "source": {
       "name": "railf.jp",
       "url": "https://railf.jp/news/2026/12/22/001500.html"
-    }
-  },
-  {
-    "title": "「JR西日本×familiar」コラボレーション商品全7アイテムを発売",
-    "category": "news",
-    "date": "2026-12-22",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/22/001000.html"
-    }
-  },
-  {
-    "title": "「JR北海道 ふるさと入場券」第3弾のデザインを変更",
-    "category": "news",
-    "date": "2026-12-22",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/22/000500.html"
-    }
-  },
-  {
-    "title": "インド高速鉄道「最高速度350km/hの国産車」鉄道相が設計・製造を指示　E10系導入は",
-    "category": "news",
-    "date": "2026-12-22",
-    "source": {
-      "name": "鉄道プレスネット",
-      "url": "https://news.railway-pressnet.com/archives/96397"
-    }
-  },
-  {
-    "title": "川崎大師、大晦日22時～三が日に交通規制。駅からは歩行者用道路に、京急の大師線増発や直通バスも",
-    "category": "service",
-    "date": "2026-12-22",
-    "source": {
-      "name": "トラベル Watch",
-      "url": "https://travel.watch.impress.co.jp/docs/news/2166577.html"
-    }
-  },
-  {
-    "title": "「AI生成」と疑う人続出？「プチプチ公式」が鉄道車両全体が梱包材に覆われる映像を公開「このまま出荷できそう」",
-    "category": "cars",
-    "date": "2026-12-22",
-    "source": {
-      "name": "乗りものニュース",
-      "url": "https://trafficnews.jp/post/739291"
-    }
-  },
-  {
-    "title": "「駅に入場するだけの定期券」がある駅に待望の南北自由通路 いよいよ新駅舎の工事着手 高尾駅",
-    "category": "news",
-    "date": "2026-12-22",
-    "source": {
-      "name": "乗りものニュース",
-      "url": "https://trafficnews.jp/post/739202"
-    }
-  },
-  {
-    "title": "【JR西】125系F2編成 吹田総合車両所本所入場回送",
-    "category": "cars",
-    "date": "2026-12-22",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80817/"
-    }
-  },
-  {
-    "title": "【名鉄】2200系2234Fが舞木検査場出場試運転",
-    "category": "cars",
-    "date": "2026-12-22",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80816/"
-    }
-  },
-  {
-    "title": "【名鉄】500系511Fが猿投検車支区に返却される",
-    "category": "news",
-    "date": "2026-12-22",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80815/"
-    }
-  },
-  {
-    "title": "JR東海の特急やホームライナー「チケットレス」拡大　ICカードのエリアも",
-    "category": "news",
-    "date": "2026-12-22",
-    "source": {
-      "name": "鉄道プレスネット",
-      "url": "https://news.railway-pressnet.com/archives/96595"
-    }
-  },
-  {
-    "title": "筑肥線・唐津線103系「定期運転を終了」ダイヤ改正で　新形式車「307系」に更新",
-    "category": "cars",
-    "date": "2026-12-22",
-    "source": {
-      "name": "鉄道プレスネット",
-      "url": "https://news.railway-pressnet.com/archives/96170"
-    }
-  },
-  {
-    "title": "オールタイムレンタカー、横浜・桜木町駅から徒歩2分に新ステーション",
-    "category": "news",
-    "date": "2026-12-22",
-    "source": {
-      "name": "レスポンス",
-      "url": "https://response.jp/article/2026/12/22/420570.html"
-    }
-  },
-  {
-    "title": "電力から鉄道・航空へ、生成AIと数理最適化で業務変革を広げるグリッド【キーパーソンに聞く2027年の展望】",
-    "category": "news",
-    "date": "2026-12-22",
-    "source": {
-      "name": "レスポンス",
-      "url": "https://response.jp/article/2026/12/22/420558.html"
-    }
-  },
-  {
-    "title": "「おじさんだって、スイーツ食べたいんだよ！」男性人気を開拓した駅ナカクレープ・コロット、なぜ消えゆく？",
-    "category": "news",
-    "date": "2026-12-22",
-    "source": {
-      "name": "トラベル Watch",
-      "url": "https://travel.watch.impress.co.jp/docs/news/2166878.html"
-    }
-  },
-  {
-    "title": "明治神宮の2027年初詣、原宿駅周辺で交通規制。大晦日21時～1月3日に車両通行止めや車線規制",
-    "category": "cars",
-    "date": "2026-12-22",
-    "source": {
-      "name": "トラベル Watch",
-      "url": "https://travel.watch.impress.co.jp/docs/news/2166931.html"
-    }
-  },
-  {
-    "title": "成田山新勝寺、2027年初詣の混雑ピークは三が日11時～13時。1月中は成田駅付近から交通規制、京成は終夜運転も",
-    "category": "news",
-    "date": "2026-12-22",
-    "source": {
-      "name": "トラベル Watch",
-      "url": "https://travel.watch.impress.co.jp/docs/news/2166889.html"
-    }
-  },
-  {
-    "title": "特急“はまかぜ”で車両増結を実施",
-    "category": "cars",
-    "date": "2026-12-22",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/22/223000.html"
-    }
-  },
-  {
-    "title": "あいの風とやま鉄道521系1000番代中間車2両が甲種輸送される",
-    "category": "cars",
-    "date": "2026-12-22",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/22/213000.html"
-    }
-  },
-  {
-    "title": "銚子電鉄2000形2002編成に「ありがとう銚子電鉄標準塗装」ヘッドマーク",
-    "category": "cars",
-    "date": "2026-12-22",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/22/210000.html"
-    }
-  },
-  {
-    "title": "広島電鉄200形「ハノーバー電車」による「クリスマス電車」運転",
-    "category": "news",
-    "date": "2026-12-22",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/22/203000.html"
-    }
-  },
-  {
-    "title": "東葉高速鉄道，東海神駅—飯山満駅間の新駅名称を「海老川さくら」に決定",
-    "category": "news",
-    "date": "2026-12-22",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/22/180000.html"
-    }
-  },
-  {
-    "title": "近鉄，「令和9年カレンダー付き入場券（2月分）」を発売",
-    "category": "news",
-    "date": "2026-12-22",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/22/174500.html"
-    }
-  },
-  {
-    "title": "伊豆箱根鉄道，鉄道むすめ「修善寺まきの」誕生日記念企画を実施〜記念グッズの発売と記念ヘッドマークでの運行〜",
-    "category": "news",
-    "date": "2026-12-22",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/22/173000.html"
     }
   }
 ]
