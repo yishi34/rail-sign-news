@@ -54,6 +54,33 @@
     }
   },
   {
+    "title": "岡山の路面電車「岡山駅前広場への乗り入れ日」決まる　乗り換え最大3分短縮へ",
+    "category": "news",
+    "date": "2026-12-27",
+    "source": {
+      "name": "鉄道プレスネット",
+      "url": "https://news.railway-pressnet.com/archives/96808"
+    }
+  },
+  {
+    "title": "鉄道博物館「183ランチトレイン」クハ183-1020・モハ189-31がきれいな姿に",
+    "category": "news",
+    "date": "2026-12-27",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2026/12/27/003000.html"
+    }
+  },
+  {
+    "title": "鉄道博物館で企画展サテライト展示開催",
+    "category": "news",
+    "date": "2026-12-27",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2026/12/27/001500.html"
+    }
+  },
+  {
     "title": "2027年1月23日名鉄「EL120形運転台添乗体験in豊明」を開催",
     "category": "news",
     "date": "2026-12-26",
@@ -339,6 +366,15 @@
     "source": {
       "name": "2nd-train",
       "url": "https://2nd-train.net/topics/article/80901/"
+    }
+  },
+  {
+    "title": "蒸気機関車 1両丸ごと、全パーツ?! …走るメカニズムを知る",
+    "category": "cars",
+    "date": "2026-12-26",
+    "source": {
+      "name": "レスポンス",
+      "url": "http://response.jp/article/2026/12/26/420733.html"
     }
   },
   {
@@ -726,6 +762,15 @@
     "source": {
       "name": "2nd-train",
       "url": "https://2nd-train.net/topics/article/80877/"
+    }
+  },
+  {
+    "title": "約3200km離れた車両を遠隔運転、FORT Roboticsが体験デモへ…CES 2027",
+    "category": "cars",
+    "date": "2026-12-25",
+    "source": {
+      "name": "レスポンス",
+      "url": "http://response.jp/article/2026/12/25/420725.html"
     }
   },
   {
@@ -1752,51 +1797,6 @@
     "source": {
       "name": "railf.jp",
       "url": "https://railf.jp/news/2026/12/22/173000.html"
-    }
-  },
-  {
-    "title": "名鉄「MEITETSU SAKURA PROJECT.」を実施〜「よし！入場券セット」も発売〜",
-    "category": "news",
-    "date": "2026-12-22",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/22/161500.html"
-    }
-  },
-  {
-    "title": "2027年1月17日〜2月28日JR東海，岐阜駅開業140周年キャンペーンを実施",
-    "category": "news",
-    "date": "2026-12-22",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/event/2026/12/22/161000.html"
-    }
-  },
-  {
-    "title": "JR九州，787系「ハリー・ポッター」ラッピング列車を運転・臨時列車「マジカルジャーニー号」も設定",
-    "category": "cars",
-    "date": "2026-12-22",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/event/2026/12/22/160500.html"
-    }
-  },
-  {
-    "title": "大阪市高速電気軌道，「大阪城東部地区1.5期開発事業」の計画概要を決定〜新駅・駅ビルや約12000人収容のアリーナ，約600戸の複合棟などを整備〜",
-    "category": "news",
-    "date": "2026-12-22",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/22/160000.html"
-    }
-  },
-  {
-    "title": "JR西日本，大阪城公園駅接続デッキのデザインに大阪公立大学の学生のアイデアを反映へ〜2028年春ごろの供用開始を目指す〜",
-    "category": "news",
-    "date": "2026-12-22",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/22/154500.html"
     }
   }
 ]
