@@ -74,36 +74,44 @@ export default function YanakaHistoryPage() {
             {history.bands.map((band, i) => {
               const rows = buildYearRows(band.company, band.japan);
               return (
-                <Fragment key={i}>
-                  <div className="era-label">{band.era}</div>
-                  {rows.length === 0 ? (
-                    <>
-                      <div className="era era-co" />
-                      <div className="era era-jp" />
-                    </>
-                  ) : (
-                    rows.map((row, rIdx) => {
-                      const posClass =
-                        rows.length === 1
-                          ? "is-single"
-                          : rIdx === 0
-                            ? "is-first"
-                            : rIdx === rows.length - 1
-                              ? "is-last"
-                              : "is-mid";
-                      return (
-                        <Fragment key={`${i}-${row.yNum}`}>
-                          <div className={`era era-cell era-co ${posClass}`}>
-                            <Events items={row.co} />
-                          </div>
-                          <div className={`era era-cell era-jp ${posClass}`}>
-                            <Events items={row.jp} />
-                          </div>
-                        </Fragment>
-                      );
-                    })
-                  )}
-                </Fragment>
+                <details className="era-group" open key={i}>
+                  <summary className="era-label">
+                    <span className="era-caret" aria-hidden="true">▶</span>
+                    <span className="era-name">{band.era}</span>
+                    <span className="era-count">
+                      谷鉄 {band.company.length}件・日本 {band.japan.length}件
+                    </span>
+                  </summary>
+                  <div className="era-grid">
+                    {rows.length === 0 ? (
+                      <>
+                        <div className="era era-co" />
+                        <div className="era era-jp" />
+                      </>
+                    ) : (
+                      rows.map((row, rIdx) => {
+                        const posClass =
+                          rows.length === 1
+                            ? "is-single"
+                            : rIdx === 0
+                              ? "is-first"
+                              : rIdx === rows.length - 1
+                                ? "is-last"
+                                : "is-mid";
+                        return (
+                          <Fragment key={`${i}-${row.yNum}`}>
+                            <div className={`era era-cell era-co ${posClass}`}>
+                              <Events items={row.co} />
+                            </div>
+                            <div className={`era era-cell era-jp ${posClass}`}>
+                              <Events items={row.jp} />
+                            </div>
+                          </Fragment>
+                        );
+                      })
+                    )}
+                  </div>
+                </details>
               );
             })}
           </div>

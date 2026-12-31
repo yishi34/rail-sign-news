@@ -246,8 +246,15 @@ main.yk-main{grid-template-columns:minmax(0,1fr)}
 .yk-eras .th{font-weight:900;font-size:.92rem;padding-bottom:8px}
 .yk-eras .th-co{color:#b07c00}
 .yk-eras .th-jp{color:var(--ynr-green)}
-/* 時代の見出し(枠の上に渡す) */
-.yk-eras .era-label{grid-column:1/-1;margin-top:12px;margin-bottom:6px;font-weight:700;font-size:.82rem;color:var(--caption);letter-spacing:.02em}
+/* 時代の折りたたみブロック */
+.yk-eras .era-group{grid-column:1/-1;margin-top:12px}
+.yk-eras .era-label{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:#f3f5f6;font-weight:700;font-size:.85rem;color:var(--sign-ink);letter-spacing:.02em;user-select:none;transition:background .15s}
+.yk-eras .era-label::-webkit-details-marker{display:none}
+.yk-eras .era-label:hover{background:#e7ecef}
+.yk-eras .era-caret{display:inline-block;font-size:.7rem;color:var(--ynr-green);transition:transform .16s ease}
+.yk-eras .era-group[open] .era-caret{transform:rotate(90deg)}
+.yk-eras .era-count{margin-left:auto;font-size:.76rem;font-weight:600;color:var(--caption)}
+.yk-eras .era-grid{margin-top:6px;display:grid;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:0;align-items:stretch}
 /* 枠: 黄色=谷中 / 薄緑=日本。枠線は使わず背景色だけで区切る */
 .yk-eras .era{padding:14px 16px;border-radius:10px;display:grid;gap:10px;align-content:start}
 .yk-eras .era-cell{padding:6px 16px;border-radius:0;gap:8px}
@@ -262,7 +269,7 @@ main.yk-main{grid-template-columns:minmax(0,1fr)}
 .yk-eras .ev .yr{font-weight:700;flex:none;color:#1a1a1a}
 .yk-eras .ev .tx{font-weight:600;line-height:1.5}
 @media (max-width:720px){
-  .yk-eras{column-gap:8px}
+  .yk-eras,.yk-eras .era-grid{column-gap:8px}
   .yk-eras .era{padding:11px 11px}
   .yk-eras .era-cell{padding:5px 11px}
   .yk-eras .era-cell.is-first{padding-top:11px}
