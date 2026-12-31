@@ -55,7 +55,7 @@ const LINE_GROUPS = [
   {
     title: "広域・観光路線",
     en: "REGIONAL & SCENIC LINES",
-    ids: ["toyama", "nagano", "gatama", "hamasaki", "kitadake-climb", "tsuyama", "oita", "takachiho-aso-trolley"],
+    ids: ["toyama", "nagano", "gatama", "hamasaki", "kitadake-climb", "tsuyama", "oita"],
   },
 ];
 
