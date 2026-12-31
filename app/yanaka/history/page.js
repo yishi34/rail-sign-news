@@ -23,6 +23,28 @@ function Events({ items }) {
   );
 }
 
+function parseYearNum(yearStr) {
+  const m = String(yearStr || "").match(/\d+/);
+  return m ? Number(m[0]) : 0;
+}
+
+// 1つの時代内の出来事を「年」ごとに昇順で並べ、左右の縦位置を揃える
+function buildYearRows(company, japan) {
+  const byYear = new Map();
+  const add = (list, side) => {
+    for (const item of list) {
+      const yNum = parseYearNum(item.year);
+      if (!byYear.has(yNum)) {
+        byYear.set(yNum, { yNum, co: [], jp: [] });
+      }
+      byYear.get(yNum)[side].push(item);
+    }
+  };
+  add(company, "co");
+  add(japan, "jp");
+  return [...byYear.values()].sort((a, b) => a.yNum - b.yNum);
+}
+
 export default function YanakaHistoryPage() {
   const history = yanaka.history;
   const col = history.columns;
@@ -49,17 +71,41 @@ export default function YanakaHistoryPage() {
           <div className="yk-eras">
             <div className="th th-co">{col.company}</div>
             <div className="th th-jp">{col.japan}</div>
-            {history.bands.map((band, i) => (
-              <Fragment key={i}>
-                <div className="era-label">{band.era}</div>
-                <div className="era era-co">
-                  <Events items={band.company} />
-                </div>
-                <div className="era era-jp">
-                  <Events items={band.japan} />
-                </div>
-              </Fragment>
-            ))}
+            {history.bands.map((band, i) => {
+              const rows = buildYearRows(band.company, band.japan);
+              return (
+                <Fragment key={i}>
+                  <div className="era-label">{band.era}</div>
+                  {rows.length === 0 ? (
+                    <>
+                      <div className="era era-co" />
+                      <div className="era era-jp" />
+                    </>
+                  ) : (
+                    rows.map((row, rIdx) => {
+                      const posClass =
+                        rows.length === 1
+                          ? "is-single"
+                          : rIdx === 0
+                            ? "is-first"
+                            : rIdx === rows.length - 1
+                              ? "is-last"
+                              : "is-mid";
+                      return (
+                        <Fragment key={`${i}-${row.yNum}`}>
+                          <div className={`era era-cell era-co ${posClass}`}>
+                            <Events items={row.co} />
+                          </div>
+                          <div className={`era era-cell era-jp ${posClass}`}>
+                            <Events items={row.jp} />
+                          </div>
+                        </Fragment>
+                      );
+                    })
+                  )}
+                </Fragment>
+              );
+            })}
           </div>
         </section>
       </main>
