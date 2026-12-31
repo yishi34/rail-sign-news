@@ -74,7 +74,7 @@ export default function YanakaHistoryPage() {
             {history.bands.map((band, i) => {
               const rows = buildYearRows(band.company, band.japan);
               return (
-                <details className="era-group" open key={i}>
+                <details className="era-group" key={i}>
                   <summary className="era-label">
                     <span className="era-caret" aria-hidden="true">▶</span>
                     <span className="era-name">{band.era}</span>
