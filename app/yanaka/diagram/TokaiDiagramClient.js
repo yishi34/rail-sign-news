@@ -87,7 +87,10 @@ const LINE_CONFIGS = {
       { label: '昼 10:00〜15:00', range: [600, 900], pxMin: 6.5 },
       { label: '夕 17:00〜21:00', range: [1020, 1260], pxMin: 10.5 },
     ],
-    typeOptions: [{ value: 'all', label: '全列車（各駅停車）' }],
+    typeOptions: [
+      { value: 'all', label: '全種別（急行・各駅停車）' },
+      { value: 'express', label: '急行のみ' },
+    ],
   },
   hinotama: {
     id: 'hinotama',

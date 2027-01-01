@@ -166,23 +166,25 @@ for (let h = 5; h <= 23; h++) {
       trains.push(buildTrain(`T${seq++}`, `${1400 + seq}M`, 'loc', 'up', end6, 7, base + 7));
 
       // 08: 快速 or 新快速（小田原どまり）→ cyc 0, 3（毎時2本）を東京(0)、残りは品川(7)
-      // 東京発は14分・44分にして特急いずみ(00/20/40分)と間隔を均等化
+      // 東京発は14分・54分にして特急いずみ(00/20/40分)・他新快(07/27/47分)と最低6〜7分間隔を厳守
       const tp8 = cyc % 3 === 0 ? 'sp-rap' : 'rap';
       const term8 = cyc % 3 === 0 ? 0 : 7;
-      const dep8 = term8 === 0 ? base + 14 : base + 8;
+      const dep8 = term8 === 0 ? (cyc === 0 ? base + 14 : base + 24) : base + 8;
       trains.push(buildTrain(`T${seq++}`, `${4300 + seq}M`, tp8, 'down', term8, 80, dep8));
       trains.push(buildTrain(`T${seq++}`, `${4400 + seq}M`, tp8, 'up', 80, term8, base + 9));
     }
   } else if (isShoulder) {
     // 3分間隔（毎時20本・小田原どまり中心）：新快速・急行の一部を東京(0)に送りカツカツ化
+    // 特急いずみ(00/20/40分)と最低6〜7分間隔を厳守する発車分テーブル
+    const shoulderTokyoMin = { 0: 7, 4: 14, 8: 27, 12: 34, 16: 48 };
     for (let k = 0; k < 20; k++) {
       const dep = h * 60 + k * 3;
       const mod = k % 4;
       const tp = mod === 0 ? (k % 8 === 0 ? 'sp-rap' : 'exp') : mod === 2 ? 'rap' : 'loc';
       const endIdx = k % 10 === 0 ? 93 : mod === 3 ? 49 : 80;
       const term = mod === 0 ? 0 : 7;
-      const depOff = term === 0 ? (dep % 60 === 0 ? 8 : 0) : 0;
-      trains.push(buildTrain(`T${seq++}`, `${5100 + seq}M`, tp, 'down', term, endIdx, dep + depOff));
+      const finalDep = term === 0 ? h * 60 + shoulderTokyoMin[k] : dep;
+      trains.push(buildTrain(`T${seq++}`, `${5100 + seq}M`, tp, 'down', term, endIdx, finalDep));
       trains.push(buildTrain(`T${seq++}`, `${5200 + seq}M`, tp, 'up', endIdx, term, dep + 1));
     }
   } else {

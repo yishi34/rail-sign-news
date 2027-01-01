@@ -26,14 +26,20 @@ export function buildMatsusatoDiagram(nationalLines) {
   }));
 
   const TYPES = {
+    exp: { name: '急行', short: '急行', color: '#ea580c', width: 2.5 },
     loc: { name: '各駅停車', short: '各停', color: '#1b7a40', width: 1.8 },
   };
 
-  const SPEED_KMH = 50;
+  const SPEED_KMH = {
+    exp: 82,
+    loc: 50,
+  };
+  const EXP_STOPS = MAJOR_SET;
   const HUB_STATIONS = new Set([8, 20, 30, 42, 55, 67, 78]);
 
-  function buildTrain(id, number, dir, startIdx, endIdx, depMin, nameOverride = '') {
+  function buildTrain(id, number, dir, startIdx, endIdx, depMin, nameOverride = '', type = 'loc') {
     const step = dir === 'down' ? 1 : -1;
+    const speed = SPEED_KMH[type] || 50;
     const points = [];
     let t = depMin;
 
@@ -41,22 +47,23 @@ export function buildMatsusatoDiagram(nationalLines) {
       if (idx !== startIdx) {
         const prevIdx = idx - step;
         const distKm = Math.abs(stations[idx].km - stations[prevIdx].km);
-        const runMin = Math.max(1.1, (distKm / SPEED_KMH) * 60);
+        const runMin = Math.max(type === 'exp' ? 0.6 : 1.1, (distKm / speed) * 60);
         t += runMin;
       }
       const isEnd = idx === startIdx || idx === endIdx;
-      const dwell = isEnd ? 0 : HUB_STATIONS.has(idx) ? 1.5 : 0.4;
+      const isStop = isEnd || type !== 'exp' || EXP_STOPS.has(idx);
+      const dwell = !isStop ? 0 : isEnd ? 0 : type === 'exp' ? 1.0 : HUB_STATIONS.has(idx) ? 1.5 : 0.4;
       const arr = t;
       const dep = t + dwell;
-      points.push([idx, Number(arr.toFixed(1)), Number(dep.toFixed(1)), 1]);
+      points.push([idx, Number(arr.toFixed(1)), Number(dep.toFixed(1)), isStop ? 1 : 0]);
       t = dep;
     }
 
     return {
       id,
       no: number,
-      type: 'loc',
-      name: nameOverride || '各駅停車',
+      type,
+      name: nameOverride || TYPES[type]?.name || '各駅停車',
       dir,
       pts: points,
     };
@@ -145,7 +152,36 @@ export function buildMatsusatoDiagram(nationalLines) {
       }
     }
 
-    // 2. 茨城ローカル区間補完（谷鉄取手 30 ⇔ 谷鉄水戸 78 / 城里中央 87）毎時1往復
+    // 2. 急行列車（主要駅停車：谷鉄上野 ⇔ 谷鉄取手・谷鉄水戸・城里中央）
+    if (isPeak) {
+      // ラッシュ時：毎時2往復（02分・32分発）
+      const endExp1 = h % 2 === 0 ? 87 : 78;
+      const destExp1 = endExp1 === 87 ? '城里中央' : '谷鉄水戸';
+      trains.push(
+        buildTrain(`MS-${seq++}`, `${3100 + h * 10}M`, 'down', 0, endExp1, h * 60 + 2, `急行（${destExp1}行）`, 'exp')
+      );
+      trains.push(
+        buildTrain(`MS-${seq++}`, `${3200 + h * 10}M`, 'up', endExp1, 0, h * 60 + 4, '急行（谷鉄上野行）', 'exp')
+      );
+      trains.push(
+        buildTrain(`MS-${seq++}`, `${3300 + h * 10}M`, 'down', 0, 30, h * 60 + 32, '急行（谷鉄取手行）', 'exp')
+      );
+      trains.push(
+        buildTrain(`MS-${seq++}`, `${3400 + h * 10}M`, 'up', 30, 0, h * 60 + 34, '急行（谷鉄上野行）', 'exp')
+      );
+    } else if (h >= 6 && h <= 21) {
+      // 日中・準ラッシュ：毎時1往復（18分発）
+      const endExp = h % 2 === 0 ? 87 : 78;
+      const destExp = endExp === 87 ? '城里中央' : '谷鉄水戸';
+      trains.push(
+        buildTrain(`MS-${seq++}`, `${3100 + h * 10}M`, 'down', 0, endExp, h * 60 + 18, `急行（${destExp}行）`, 'exp')
+      );
+      trains.push(
+        buildTrain(`MS-${seq++}`, `${3200 + h * 10}M`, 'up', endExp, 0, h * 60 + 22, '急行（谷鉄上野行）', 'exp')
+      );
+    }
+
+    // 3. 茨城ローカル区間補完（谷鉄取手 30 ⇔ 谷鉄水戸 78 / 城里中央 87）毎時1往復
     if (h >= 6 && h <= 21) {
       const endLocal = h % 2 === 0 ? 78 : 87;
       const destLocal = endLocal === 87 ? '城里中央' : '谷鉄水戸';
