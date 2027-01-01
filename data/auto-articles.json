@@ -189,6 +189,276 @@
     }
   },
   {
+    "title": "初詣臨時特急“やくおうじ”運転",
+    "category": "news",
+    "date": "2027-01-01",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2027/01/01/212500.html"
+    }
+  },
+  {
+    "title": "近鉄南大阪線で臨時急行“開運号”運転",
+    "category": "news",
+    "date": "2027-01-01",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2027/01/01/211500.html"
+    }
+  },
+  {
+    "title": "臨時特急“シティライナー（成田山開運号）”運転",
+    "category": "news",
+    "date": "2027-01-01",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2027/01/01/211000.html"
+    }
+  },
+  {
+    "title": "臨時特急“南房総初日の出”，255系で運転",
+    "category": "news",
+    "date": "2027-01-01",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2027/01/01/210500.html"
+    }
+  },
+  {
+    "title": "京阪3000系に「初詣」ヘッドマーク",
+    "category": "news",
+    "date": "2027-01-01",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2027/01/01/210000.html"
+    }
+  },
+  {
+    "title": "京阪京津線・石山坂本線の一部編成に「初詣」ヘッドマーク",
+    "category": "cars",
+    "date": "2027-01-01",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2027/01/01/205000.html"
+    }
+  },
+  {
+    "title": "豊後二見ヶ浦の初日の出イベントに合わせて臨時列車運転",
+    "category": "service",
+    "date": "2027-01-01",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2027/01/01/204000.html"
+    }
+  },
+  {
+    "title": "特急“いしづち”の一部列車をキハ185系2両編成が代走",
+    "category": "cars",
+    "date": "2027-01-01",
+    "source": {
+      "name": "railf.jp",
+      "url": "https://railf.jp/news/2027/01/01/203000.html"
+    }
+  },
+  {
+    "title": "【空から撮った鉄道】市電が「加藤清正の名城」をぐるっと囲む！ 2度移転した「街のシンボル」とB系統の関係を追う",
+    "category": "news",
+    "date": "2027-01-01",
+    "source": {
+      "name": "乗りものニュース",
+      "url": "https://trafficnews.jp/post/740379"
+    }
+  },
+  {
+    "title": "戦前生まれ「いもむし」の座り心地は？ “超特急”からパノラマカーまで名鉄特急100年の進化",
+    "category": "news",
+    "date": "2027-01-01",
+    "source": {
+      "name": "乗りものニュース",
+      "url": "https://trafficnews.jp/post/738628"
+    }
+  },
+  {
+    "title": "【JR四】初詣臨時特急「やくおうじ」で運転",
+    "category": "news",
+    "date": "2027-01-01",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/81013/"
+    }
+  },
+  {
+    "title": "【JR東】臨時特急「新宿さざなみ81号」運転",
+    "category": "news",
+    "date": "2027-01-01",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/81012/"
+    }
+  },
+  {
+    "title": "【東臨】大晦日深夜から元日未明に東京テレポート〜大崎間で臨時列車を運転",
+    "category": "service",
+    "date": "2027-01-01",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/81011/"
+    }
+  },
+  {
+    "title": "【銚電】2000形2002編成に「ありがとう銚子電鉄標準塗装」ヘッドマークを掲出",
+    "category": "cars",
+    "date": "2027-01-01",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/81010/"
+    }
+  },
+  {
+    "title": "【京阪】3000系全編成に「初詣」ヘッドマークを掲出、正月ダイヤで「洛楽」を運転",
+    "category": "cars",
+    "date": "2027-01-01",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/81009/"
+    }
+  },
+  {
+    "title": "【北越】HK100形に「鉄道むすめ」謹賀新年ヘッドマーク",
+    "category": "news",
+    "date": "2027-01-01",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/81008/"
+    }
+  },
+  {
+    "title": "【富士急】1200形1205F「富士登山電車」で元日限定の新春おせち列車を運転",
+    "category": "news",
+    "date": "2027-01-01",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/81007/"
+    }
+  },
+  {
+    "title": "【JR西】山陽線で年末年始の不短絡防止列車を運転、運転区間が拡大",
+    "category": "news",
+    "date": "2027-01-01",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/81005/"
+    }
+  },
+  {
+    "title": "【しな鉄】115系S7編成に「鉄道むすめ 2027謹賀新年ヘッドマーク」を掲出",
+    "category": "cars",
+    "date": "2027-01-01",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/81004/"
+    }
+  },
+  {
+    "title": "【京王】1000系に「迎春」ヘッドマーク掲出(202701)",
+    "category": "news",
+    "date": "2027-01-01",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/81001/"
+    }
+  },
+  {
+    "title": "【東武】「SL大樹」「SL大樹ふたら」に干支「未」ヘッドマークを掲出",
+    "category": "news",
+    "date": "2027-01-01",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80999/"
+    }
+  },
+  {
+    "title": "【近鉄】20000系PL01「楽」を使用した「2027年新春初詣列車」運転",
+    "category": "news",
+    "date": "2027-01-01",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80998/"
+    }
+  },
+  {
+    "title": "【名鉄】3500系3504Fに「とよかわ参歩」系統板を掲出",
+    "category": "news",
+    "date": "2027-01-01",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80997/"
+    }
+  },
+  {
+    "title": "【関鉄】特別夜行列車「開運号」を運行 1号・2号ともにキハ0形を使用",
+    "category": "news",
+    "date": "2027-01-01",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80996/"
+    }
+  },
+  {
+    "title": "【京阪】大津線の600形613編成・700形703編成・800系801編成に「初詣」ヘッドマークを取り付け",
+    "category": "cars",
+    "date": "2027-01-01",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80995/"
+    }
+  },
+  {
+    "title": "【JR東】255系マリBe-03編成 臨時特急「南房総初日の出」が運転",
+    "category": "cars",
+    "date": "2027-01-01",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80994/"
+    }
+  },
+  {
+    "title": "【西鉄】3000形3010F「旅人」が終夜運転で普通大牟田行きに充当",
+    "category": "news",
+    "date": "2027-01-01",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80992/"
+    }
+  },
+  {
+    "title": "【長電】8500系T2編成に「2027謹賀新年ヘッドマーク」掲出",
+    "category": "cars",
+    "date": "2027-01-01",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80991/"
+    }
+  },
+  {
+    "title": "【伊豆箱】大雄山線5503編成に「謹賀新年」ヘッドマーク 1月5日まで",
+    "category": "cars",
+    "date": "2027-01-01",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80990/"
+    }
+  },
+  {
+    "title": "【京成】臨時特急「シティライナー」231号·232号(成田山開運号)運転(2027)",
+    "category": "news",
+    "date": "2027-01-01",
+    "source": {
+      "name": "2nd-train",
+      "url": "https://2nd-train.net/topics/article/80989/"
+    }
+  },
+  {
     "title": "御殿場線「すべて4両編成」「増発」で輸送力強化　全ドア乗降のワンマン運転も",
     "category": "cars",
     "date": "2026-12-31",
@@ -1527,276 +1797,6 @@
     "source": {
       "name": "railf.jp",
       "url": "https://railf.jp/news/2026/12/26/233000.html"
-    }
-  },
-  {
-    "title": "京急横浜駅と川崎大師駅に映画「劇場版 薬屋のひとりごと 亡妃の秘宝」デザインの駅名看板",
-    "category": "news",
-    "date": "2026-12-26",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/26/231000.html"
-    }
-  },
-  {
-    "title": "京急川崎駅の副駅名称が「川崎ブレイブサンダース駅」に",
-    "category": "news",
-    "date": "2026-12-26",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/26/230500.html"
-    }
-  },
-  {
-    "title": "養老鉄道7700系TQ05編成に変化",
-    "category": "cars",
-    "date": "2026-12-26",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/26/230000.html"
-    }
-  },
-  {
-    "title": "【激レア潜入】最大80トンを持ち上げる！鉄道の「脱線復旧ジャッキ」と巨大「車輪旋盤」が凄すぎた！",
-    "category": "news",
-    "date": "2026-12-26",
-    "source": {
-      "name": "乗りものニュース",
-      "url": "https://trafficnews.jp/post/740252"
-    }
-  },
-  {
-    "title": "「通勤電車で北緯38度線越え」実は可能？ 韓国の異色の終着駅で見た光景 場所は「元・北朝鮮統治地域」",
-    "category": "news",
-    "date": "2026-12-26",
-    "source": {
-      "name": "乗りものニュース",
-      "url": "https://trafficnews.jp/post/738946"
-    }
-  },
-  {
-    "title": "【KORAIL】311000系312B16編成が全般検査を終えて出場回送",
-    "category": "cars",
-    "date": "2026-12-26",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80913/"
-    }
-  },
-  {
-    "title": "【JR西】N700S H9編成が営業運転開始",
-    "category": "cars",
-    "date": "2026-12-26",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80911/"
-    }
-  },
-  {
-    "title": "【JR西】キハ47-1013が後藤総合車両所を出場",
-    "category": "cars",
-    "date": "2026-12-26",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80910/"
-    }
-  },
-  {
-    "title": "【八戸臨海】第14回ディーゼル機関車撮影会が開催 DD16-303とDE10-1764を展示",
-    "category": "cars",
-    "date": "2026-12-26",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80909/"
-    }
-  },
-  {
-    "title": "【阪神】9300系9505Fが新しい副標を掲出",
-    "category": "news",
-    "date": "2026-12-26",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80908/"
-    }
-  },
-  {
-    "title": "【東急】リニューアル工事を終えた5050系5162Fが休車明けの確認試運転を実施",
-    "category": "cars",
-    "date": "2026-12-26",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80907/"
-    }
-  },
-  {
-    "title": "【近鉄】12400系NN01の大阪難波方2両が増結専用車として営業運転に復帰",
-    "category": "news",
-    "date": "2026-12-26",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80906/"
-    }
-  },
-  {
-    "title": "【北総】9100形9128編成が京急線で特急 三崎口行きに充当",
-    "category": "cars",
-    "date": "2026-12-26",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80905/"
-    }
-  },
-  {
-    "title": "【京急】2100形2133編成「ブルースカイトレイン」が快特横浜行きとして運転",
-    "category": "cars",
-    "date": "2026-12-26",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80904/"
-    }
-  },
-  {
-    "title": "【京成】3700形3708編成が押上線の脱線事故からの復旧に伴う試運転",
-    "category": "cars",
-    "date": "2026-12-26",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80903/"
-    }
-  },
-  {
-    "title": "【智頭】HOT7000系HOT7013が検査を終え後藤総合車両所本所を出場",
-    "category": "cars",
-    "date": "2026-12-26",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80902/"
-    }
-  },
-  {
-    "title": "【IR】521系IR20編成+IR24編成の4両で臨時快速「おかえり快速かが」が運転",
-    "category": "cars",
-    "date": "2026-12-26",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80901/"
-    }
-  },
-  {
-    "title": "蒸気機関車 1両丸ごと、全パーツ?! …走るメカニズムを知る",
-    "category": "cars",
-    "date": "2026-12-26",
-    "source": {
-      "name": "レスポンス",
-      "url": "http://response.jp/article/2026/12/26/420733.html"
-    }
-  },
-  {
-    "title": "JR東日本「成田エクスプレス」成田空港発の全列車が新宿へ　ダイヤ改正で増発",
-    "category": "service",
-    "date": "2026-12-25",
-    "source": {
-      "name": "鉄道プレスネット",
-      "url": "https://news.railway-pressnet.com/archives/96529"
-    }
-  },
-  {
-    "title": "黒ミャクひっぱりだこ飯も！　京王百貨店の駅弁大会、2027年は350種類以上。注目駅弁をまとめて紹介",
-    "category": "travel",
-    "date": "2026-12-25",
-    "source": {
-      "name": "トラベル Watch",
-      "url": "https://travel.watch.impress.co.jp/docs/news/2167878.html"
-    }
-  },
-  {
-    "title": "今日から新幹線「のぞみ」自由席なし。年末年始は全席指定、1月5日まで",
-    "category": "news",
-    "date": "2026-12-25",
-    "source": {
-      "name": "トラベル Watch",
-      "url": "https://travel.watch.impress.co.jp/docs/news/2166984.html"
-    }
-  },
-  {
-    "title": "在来線で大阪→和倉温泉「直通」！  5時間半かけて走る列車が4月運転へ 面倒な2回の乗り換え不要に",
-    "category": "news",
-    "date": "2026-12-25",
-    "source": {
-      "name": "乗りものニュース",
-      "url": "https://trafficnews.jp/post/740777"
-    }
-  },
-  {
-    "title": "【東武】80050型81558Fが性能確認試運転",
-    "category": "cars",
-    "date": "2026-12-25",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80876/"
-    }
-  },
-  {
-    "title": "【京成】東京スカイツリーを背に京急1500形デハ1734を吊り上げ",
-    "category": "news",
-    "date": "2026-12-25",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80875/"
-    }
-  },
-  {
-    "title": "【京急】京成線内で脱線した1731編成の車両が4分の1に切断され回送",
-    "category": "cars",
-    "date": "2026-12-25",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80874/"
-    }
-  },
-  {
-    "title": "相鉄本線「電車40両分のマシン」発進式　線路の地下化工事「長期にわたるが着実に」",
-    "category": "news",
-    "date": "2026-12-25",
-    "source": {
-      "name": "鉄道プレスネット",
-      "url": "https://news.railway-pressnet.com/archives/96731"
-    }
-  },
-  {
-    "title": "約3200km離れた車両を遠隔運転、FORT Roboticsが体験デモへ…CES 2027",
-    "category": "cars",
-    "date": "2026-12-25",
-    "source": {
-      "name": "レスポンス",
-      "url": "https://response.jp/article/2026/12/25/420725.html"
-    }
-  },
-  {
-    "title": "JR東日本ホテルズ、コード決済「teppay」2000ポイント先着付与。対象56施設の宿泊や食事で",
-    "category": "news",
-    "date": "2026-12-25",
-    "source": {
-      "name": "トラベル Watch",
-      "url": "https://travel.watch.impress.co.jp/docs/news/2167743.html"
-    }
-  },
-  {
-    "title": "【週末駅弁】宮島口駅「あなごめし弁当」",
-    "category": "travel",
-    "date": "2026-12-25",
-    "source": {
-      "name": "トラベル Watch",
-      "url": "https://travel.watch.impress.co.jp/docs/series/ekiben/2167664.html"
-    }
-  },
-  {
-    "title": "新橋駅前SL広場で「新橋イルミネーション」開催",
-    "category": "news",
-    "date": "2026-12-25",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/25/213000.html"
     }
   }
 ]
