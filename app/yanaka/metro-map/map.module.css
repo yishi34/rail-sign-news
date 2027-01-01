@@ -534,9 +534,3 @@
     display: none;
   }
 }
-
-/* 全国路線図: 縮小時・操作中は駅名を描かず軽くする */
-.app svg[data-lod='low'] .natLabel,
-.app svg[data-moving='1'] .natLabel {
-  display: none;
-}
