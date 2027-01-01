@@ -716,109 +716,6 @@ function segIntersectsBox(p1, p2, box, pad = 21) {
   return t0 <= t1;
 }
 
-// 快速線・緩行線の区分（緩行線＝既存の路線線、快速線＝並行する二重線で停車駅のみ印を描く）
-const RAPID_SECTIONS = [
-  {
-    id: 'tokai-rapid',
-    routeId: 'tokai',
-    name: '東海ライン 快速線（藤沢〜浜松）',
-    from: 52,
-    to: 167,
-    stops: [52, 80, 93, 110, 138, 167],
-    offset: 64,
-  },
-];
-
-function buildRapidLine(route, cfg) {
-  const path = route.path;
-  const byIndex = new Map(route.stops.map((s) => [s.index, s]));
-  const first = byIndex.get(cfg.from);
-  const last = byIndex.get(cfg.to);
-  if (!first || !last) return null;
-  const cum = [0];
-  for (let i = 1; i < path.length; i++) {
-    cum.push(cum[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]));
-  }
-  const project = (x, y) => {
-    let best = { d: Infinity, s: 0 };
-    for (let i = 1; i < path.length; i++) {
-      const [ax, ay] = path[i - 1];
-      const [bx, by] = path[i];
-      const len2 = (bx - ax) ** 2 + (by - ay) ** 2 || 1;
-      const t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / len2));
-      const d = Math.hypot(x - (ax + (bx - ax) * t), y - (ay + (by - ay) * t));
-      if (d < best.d) best = { d, s: cum[i - 1] + t * Math.sqrt(len2) };
-    }
-    return best.s;
-  };
-  const sFrom = project(first.x, first.y);
-  const sTo = project(last.x, last.y);
-  const pts = [];
-  for (let i = 0; i < path.length; i++) {
-    if (cum[i] > sFrom + 1 && cum[i] < sTo - 1) pts.push({ s: cum[i], x: path[i][0], y: path[i][1] });
-  }
-  for (const idx of cfg.stops) {
-    const st = byIndex.get(idx);
-    if (st) pts.push({ s: project(st.x, st.y), x: st.x, y: st.y, stop: st });
-  }
-  pts.sort((a, b) => a.s - b.s);
-  const clean = [];
-  for (const p of pts) {
-    const prev = clean.at(-1);
-    if (prev && Math.hypot(p.x - prev.x, p.y - prev.y) < 1) {
-      if (p.stop && !prev.stop) prev.stop = p.stop;
-      continue;
-    }
-    clean.push({ ...p });
-  }
-  const normal = (a, b) => {
-    const dx = b.x - a.x;
-    const dy = b.y - a.y;
-    const len = Math.hypot(dx, dy) || 1;
-    return [-dy / len, dx / len];
-  };
-  const out = [];
-  const stops = [];
-  clean.forEach((p, i) => {
-    const n1 = i > 0 ? normal(clean[i - 1], p) : null;
-    const n2 = i < clean.length - 1 ? normal(p, clean[i + 1]) : null;
-    let nx;
-    let ny;
-    let scale = 1;
-    if (n1 && n2) {
-      const mx = n1[0] + n2[0];
-      const my = n1[1] + n2[1];
-      const ml = Math.hypot(mx, my) || 1;
-      nx = mx / ml;
-      ny = my / ml;
-      scale = Math.min(1 / Math.max(0.3, nx * n1[0] + ny * n1[1]), 1.6);
-    } else {
-      [nx, ny] = n1 || n2;
-    }
-    const ex = p.x + nx * cfg.offset * scale;
-    const ey = p.y + ny * cfg.offset * scale;
-    out.push([ex, ey]);
-    if (p.stop) stops.push({ name: p.stop.name, index: p.stop.index, x: p.x, y: p.y, ex, ey });
-  });
-  // 「快速線」の文字を載せる直線区間（停車駅マークから離れた最長区間）
-  const tagCandidates = [];
-  for (let i = 1; i < out.length; i++) {
-    const [ax, ay] = out[i - 1];
-    const [bx, by] = out[i];
-    const len = Math.hypot(bx - ax, by - ay);
-    const mx = (ax + bx) / 2;
-    const my = (ay + by) / 2;
-    const far = stops.every((s) => Math.hypot(s.ex - mx, s.ey - my) > 140);
-    if (len > 420 && far) {
-      let angle = (Math.atan2(by - ay, bx - ax) * 180) / Math.PI;
-      if (angle > 90) angle -= 180;
-      if (angle < -90) angle += 180;
-      tagCandidates.push({ x: mx, y: my, angle, len });
-    }
-  }
-  const tags = tagCandidates.sort((a, b) => b.len - a.len).slice(0, 4);
-  return { id: cfg.id, routeId: cfg.routeId, name: cfg.name, color: route.color, path: out, stops, tags };
-}
 export function buildNationalSchematic(source) {
   if (!Array.isArray(source) || source.length === 0) {
     throw new Error('Missing KML route source');
@@ -980,11 +877,6 @@ export function buildNationalSchematic(source) {
     });
   }
 
-  const rapidLines = RAPID_SECTIONS.map((cfg) => {
-    const r = routes.find((x) => x.id === cfg.routeId);
-    return r ? buildRapidLine(r, cfg) : null;
-  }).filter(Boolean);
-
   const faintLines = [];
 
   const occupied = [];
@@ -992,12 +884,7 @@ export function buildNationalSchematic(source) {
   const allSegments = [
     ...routes.flatMap((r) => r.path.slice(1).map((pt, i) => [r.path[i], pt])),
     ...externalRoutes.flatMap((r) => r.path.slice(1).map((pt, i) => [r.path[i], pt])),
-    ...rapidLines.flatMap((r) => r.path.slice(1).map((pt, i) => [r.path[i], pt])),
-    ...rapidLines.flatMap((r) => r.stops.map((s) => [[s.x, s.y], [s.ex, s.ey]])),
   ];
-  for (const rl of rapidLines) {
-    for (const s of rl.stops) markers.push({ x: s.ex - 28, y: s.ey - 28, w: 56, h: 56 });
-  }
 
   const hashimoto = stations.find((s) => s.id === 'sagami-tanzawa:0');
   const esaka = stations.find((s) => s.id === 'daira:31');
@@ -1306,7 +1193,6 @@ export function buildNationalSchematic(source) {
     routes,
     externalRoutes,
     faintLines,
-    rapidLines,
     routeBadges,
     stations,
     externalThroughLines,
