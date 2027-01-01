@@ -205,6 +205,9 @@ const NationalMapContent = memo(function NationalMapContent({
       {/* 快速線（並行する二重線）。停車駅だけ印を描き、通過する駅には印を描かない */}
       {rapidLines.map((rl) => (
         <g key={rl.id} opacity={active && active !== rl.routeId ? 0.1 : 1}>
+          {rl.stops.map((s) => (
+            <line key={`rl-${s.index}`} x1={s.x} y1={s.y} x2={s.ex} y2={s.ey} stroke="#ffffff" strokeWidth="46" strokeLinecap="round" />
+          ))}
           <polyline
             points={rl.path.map((p) => p.join(',')).join(' ')}
             fill="none"
@@ -213,6 +216,9 @@ const NationalMapContent = memo(function NationalMapContent({
             strokeLinejoin="round"
             strokeLinecap="round"
           />
+          {rl.stops.map((s) => (
+            <line key={`rlc-${s.index}`} x1={s.x} y1={s.y} x2={s.ex} y2={s.ey} stroke={rl.color} strokeWidth="24" strokeLinecap="round" />
+          ))}
           <polyline
             points={rl.path.map((p) => p.join(',')).join(' ')}
             fill="none"
@@ -229,21 +235,11 @@ const NationalMapContent = memo(function NationalMapContent({
             strokeLinejoin="round"
             strokeLinecap="round"
           />
-          {/* 快速線と緩行線をつなぐ部分は乗換駅と同じカプセル表示 */}
-          <g strokeLinecap="round">
-            {rl.stops.map((s) => (
-              <line key={`rlo-${s.index}`} x1={s.x} y1={s.y} x2={s.ex} y2={s.ey} stroke="#243239" strokeWidth="46" />
-            ))}
-            {rl.stops.map((s) => (
-              <line key={`rlf-${s.index}`} x1={s.x} y1={s.y} x2={s.ex} y2={s.ey} stroke="#ffffff" strokeWidth="32" />
-            ))}
-          </g>
           {rl.stops.map((s) => (
-            <circle key={`rlm-${s.index}`} cx={s.ex} cy={s.ey} r="15" fill="#ffffff" stroke={rl.color} strokeWidth="5" />
+            <circle key={`rlm-${s.index}`} cx={s.ex} cy={s.ey} r="17" fill="#ffffff" stroke="#243239" strokeWidth="6" />
           ))}
           {rl.tags.map((tg, ti) => (
-            <text
-              key={ti}
+            <text key={ti}
               x={tg.x}
               y={tg.y}
               transform={`rotate(${tg.angle} ${tg.x} ${tg.y})`}
