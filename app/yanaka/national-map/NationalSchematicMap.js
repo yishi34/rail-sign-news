@@ -20,6 +20,24 @@ import styles from '../metro-map/map.module.css';
 
 const MAX_PNG_PIXELS = 16_000_000;
 
+const MATSUSATO_EXPRESS_STOPS = new Set([
+  '谷鉄上野',
+  '業平〈東京スカイツリー前〉',
+  '谷鉄曳舟',
+  '谷鉄松戸',
+  '谷鉄我孫子',
+  '谷鉄取手',
+  '谷鉄龍ケ崎',
+  '谷鉄潮来',
+  '谷鉄鉾田',
+  '谷鉄水戸',
+  '城里中央',
+]);
+
+function isMatsusatoExpressStop(s) {
+  return s.routes?.includes('matsusato') && (MATSUSATO_EXPRESS_STOPS.has(s.name) || s.names?.some((n) => MATSUSATO_EXPRESS_STOPS.has(n)));
+}
+
 const NationalMapContent = memo(function NationalMapContent({
   routes,
   externalRoutes,
@@ -226,6 +244,9 @@ const NationalMapContent = memo(function NationalMapContent({
           {s.routes.length === 1 && s.externalTransfers?.length > 0 && (
             <circle cx={s.x} cy={s.y} r="23" fill="none" stroke="#0072bc" strokeWidth="4.5" />
           )}
+          {isMatsusatoExpressStop(s) && (
+            <circle cx={s.x} cy={s.y} r={s.routes.length > 1 ? 30 : 22} fill="none" stroke="#ea580c" strokeWidth="4.5" />
+          )}
           {s.platforms.map((p, i) => (
             <circle
               key={i}
@@ -258,8 +279,8 @@ const NationalMapContent = memo(function NationalMapContent({
           </text>
           <title>
             {`${s.names.join(' / ')}: ${s.routes.map((id) => routesById.get(id).name).join('・')}${
-              s.externalTransfers?.length ? ` ｜ 他社線乗換: ${s.externalTransfers.join('・')}` : ''
-            }`}
+              isMatsusatoExpressStop(s) ? ' ｜ 松里線 急行停車' : ''
+            }${s.externalTransfers?.length ? ` ｜ 他社線乗換: ${s.externalTransfers.join('・')}` : ''}`}
           </title>
         </g>
       ))}
@@ -330,7 +351,7 @@ const NationalMapContent = memo(function NationalMapContent({
         </g>
       ))}
       <text x="180" y="25880" fontSize="72" fill="#626c70">
-        ○ 駅　◎ 乗換駅　◎(青枠) 他社線乗換（駅をクリックして詳細表示）　╌▶ 他社線直通　白破線入り＝路面電車　｜　空想鉄道No.522953 KML準拠・全国{routes.length}路線（延べ{totalStops.toLocaleString()}駅）
+        ○ 駅　◎ 乗換駅　◎(青枠) 他社線乗換　◎(橙枠) 松里線 急行停車（駅をクリックして詳細表示）　╌▶ 他社線直通　白破線入り＝路面電車　｜　空想鉄道No.522953 KML準拠・全国{routes.length}路線（延べ{totalStops.toLocaleString()}駅）
       </text>
     </>
   );
@@ -687,6 +708,23 @@ export default function NationalSchematicMap({ diagram }) {
                   ? `${chosen.routes.map((id) => routesById.get(id).name).join('・')}（他社線）`
                   : chosen.routes.map((id) => routesById.get(id).name).join('・')}
               </span>
+              {isMatsusatoExpressStop(chosen) && (
+                <div style={{ marginTop: 8, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                  <span
+                    style={{
+                      display: 'inline-block',
+                      padding: '2px 8px',
+                      borderRadius: 4,
+                      background: '#ea580c',
+                      color: '#ffffff',
+                      fontSize: 11.5,
+                      fontWeight: 800,
+                    }}
+                  >
+                    松里線 急行停車駅
+                  </span>
+                </div>
+              )}
               {chosen.externalTransfers?.length > 0 && (
                 <div style={{ marginTop: 8, paddingTop: 8, borderTop: '1px solid #e5eaec' }}>
                   <strong style={{ fontSize: 12, color: '#0072bc', display: 'block', marginBottom: 2 }}>他社線乗換</strong>
