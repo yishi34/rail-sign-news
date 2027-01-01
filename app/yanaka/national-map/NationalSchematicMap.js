@@ -298,6 +298,7 @@ const NationalMapContent = memo(function NationalMapContent({
             <circle data-selection="" cx={s.x} cy={s.y} r="46" fill="none" stroke="#ec562c" strokeWidth="8" />
           )}
           <text
+            className={styles.natLabel}
             x={s.label.x}
             y={s.label.y}
             textAnchor={s.label.anchor}
@@ -434,15 +435,21 @@ export default function NationalSchematicMap({ diagram }) {
       .scaleExtent([0.45, 50])
       .clickDistance(4)
       .wheelDelta(calcWheelDelta)
+      .on('start', () => svgEl.setAttribute('data-moving', '1'))
       .on('zoom', (event) => {
+        svgEl.setAttribute('data-lod', event.transform.k < 2.5 ? 'low' : 'high');
         select(groupRef.current).attr('transform', event.transform);
         if (zoomPctRef.current) {
           zoomPctRef.current.textContent = `${Math.round(event.transform.k * 100)}%`;
         }
       })
       .on('end', (event) => {
+        svgEl.removeAttribute('data-moving');
+        svgEl.setAttribute('data-lod', event.transform.k < 2.5 ? 'low' : 'high');
         setZoomPct(Math.round(event.transform.k * 100));
       });
+
+    svgEl.setAttribute('data-lod', 'low');
 
     svg.call(behavior);
     zoomRef.current = behavior;
@@ -499,6 +506,8 @@ export default function NationalSchematicMap({ diagram }) {
   function makeSVG() {
     const copy = svgRef.current.cloneNode(true);
     copy.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    copy.removeAttribute('data-lod');
+    copy.removeAttribute('data-moving');
     copy.setAttribute('width', String(sheet.width));
     copy.setAttribute('height', String(sheet.height));
     copy.querySelector('[data-map-content]').removeAttribute('transform');
