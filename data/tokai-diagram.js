@@ -141,11 +141,13 @@ for (let h = 5; h <= 23; h++) {
     for (let cyc = 0; cyc < 6; cyc++) {
       const base = h * 60 + cyc * 10;
       // 00: 新快速（奇数サイクル）または 急行（偶数サイクル）→ 小田原どまり最多
-      // 谷鉄東京(0)発着は毎時2本（cyc 0, 3）のみ、残りは谷鉄品川(7)発着
+      // 谷鉄東京(0)の地下1面1線・10km/hの物理上限ギリギリ（毎時6〜8本）を狙うカツカツ配分
+      // 特急いずみ(00/20/40分)と同時発車しないよう、東京発は+7分ずらす
       const tp0 = cyc % 2 === 0 ? 'sp-rap' : 'exp';
       const end0 = cyc === 0 ? 93 : 80; // 毎時1本だけ熱海、残り5本は小田原どまり
-      const term0 = cyc % 3 === 0 ? 0 : 7;
-      trains.push(buildTrain(`T${seq++}`, `${3100 + seq}M`, tp0, 'down', term0, end0, base));
+      const term0 = cyc % 2 === 0 ? 0 : 7;
+      const dep0 = term0 === 0 ? base + 7 : base;
+      trains.push(buildTrain(`T${seq++}`, `${3100 + seq}M`, tp0, 'down', term0, end0, dep0));
       trains.push(buildTrain(`T${seq++}`, `${3200 + seq}M`, tp0, 'up', end0, term0, base + 1));
 
       // 02: 普通（小田原どまり×4、新大船どまり×2）→ すべて谷鉄品川(7)発着
@@ -163,21 +165,24 @@ for (let h = 5; h <= 23; h++) {
       trains.push(buildTrain(`T${seq++}`, `${1300 + seq}M`, 'loc', 'down', 7, end6, base + 6));
       trains.push(buildTrain(`T${seq++}`, `${1400 + seq}M`, 'loc', 'up', end6, 7, base + 7));
 
-      // 08: 快速 or 新快速（小田原どまり）→ 毎時1本（cyc 0）のみ東京(0)、残りは品川(7)
+      // 08: 快速 or 新快速（小田原どまり）→ cyc 0, 3（毎時2本）を東京(0)、残りは品川(7)
+      // 東京発は14分・44分にして特急いずみ(00/20/40分)と間隔を均等化
       const tp8 = cyc % 3 === 0 ? 'sp-rap' : 'rap';
-      const term8 = cyc === 0 ? 0 : 7;
-      trains.push(buildTrain(`T${seq++}`, `${4300 + seq}M`, tp8, 'down', term8, 80, base + 8));
+      const term8 = cyc % 3 === 0 ? 0 : 7;
+      const dep8 = term8 === 0 ? base + 14 : base + 8;
+      trains.push(buildTrain(`T${seq++}`, `${4300 + seq}M`, tp8, 'down', term8, 80, dep8));
       trains.push(buildTrain(`T${seq++}`, `${4400 + seq}M`, tp8, 'up', 80, term8, base + 9));
     }
   } else if (isShoulder) {
-    // 3分間隔（毎時20本・小田原どまり中心）：新快速の一部のみ東京(0)、大半は品川(7)発着
+    // 3分間隔（毎時20本・小田原どまり中心）：新快速・急行の一部を東京(0)に送りカツカツ化
     for (let k = 0; k < 20; k++) {
       const dep = h * 60 + k * 3;
       const mod = k % 4;
       const tp = mod === 0 ? (k % 8 === 0 ? 'sp-rap' : 'exp') : mod === 2 ? 'rap' : 'loc';
       const endIdx = k % 10 === 0 ? 93 : mod === 3 ? 49 : 80;
-      const term = tp === 'sp-rap' ? 0 : 7;
-      trains.push(buildTrain(`T${seq++}`, `${5100 + seq}M`, tp, 'down', term, endIdx, dep));
+      const term = mod === 0 ? 0 : 7;
+      const depOff = term === 0 ? (dep % 60 === 0 ? 8 : 0) : 0;
+      trains.push(buildTrain(`T${seq++}`, `${5100 + seq}M`, tp, 'down', term, endIdx, dep + depOff));
       trains.push(buildTrain(`T${seq++}`, `${5200 + seq}M`, tp, 'up', endIdx, term, dep + 1));
     }
   } else {
@@ -187,7 +192,8 @@ for (let h = 5; h <= 23; h++) {
       const tp = k % 5 === 0 ? 'sp-rap' : k % 5 === 2 ? 'exp' : k % 5 === 4 ? 'rap' : 'loc';
       const endIdx = k % 3 === 0 ? 93 : k % 5 === 3 ? 49 : 80;
       const term = tp === 'sp-rap' ? 0 : 7;
-      trains.push(buildTrain(`T${seq++}`, `${6100 + seq}M`, tp, 'down', term, endIdx, dep));
+      const depOff = term === 0 ? (dep % 60 === 0 ? 10 : 0) : 0;
+      trains.push(buildTrain(`T${seq++}`, `${6100 + seq}M`, tp, 'down', term, endIdx, dep + depOff));
       trains.push(buildTrain(`T${seq++}`, `${6200 + seq}M`, tp, 'up', endIdx, term, dep + 2));
     }
   }
