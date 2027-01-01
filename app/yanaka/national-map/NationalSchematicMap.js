@@ -24,6 +24,7 @@ const NationalMapContent = memo(function NationalMapContent({
   routes,
   externalRoutes,
   faintLines,
+  rapidLines,
   routeBadges,
   stations,
   externalThroughLines,
@@ -201,6 +202,62 @@ const NationalMapContent = memo(function NationalMapContent({
         </g>
       ))}
 
+      {/* 快速線（並行する二重線）。停車駅だけ印を描き、通過する駅には印を描かない */}
+      {rapidLines.map((rl) => (
+        <g key={rl.id} opacity={active && active !== rl.routeId ? 0.1 : 1}>
+          {rl.stops.map((s) => (
+            <line key={`rl-${s.index}`} x1={s.x} y1={s.y} x2={s.ex} y2={s.ey} stroke="#ffffff" strokeWidth="46" strokeLinecap="round" />
+          ))}
+          <polyline
+            points={rl.path.map((p) => p.join(',')).join(' ')}
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth="46"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+          {rl.stops.map((s) => (
+            <line key={`rlc-${s.index}`} x1={s.x} y1={s.y} x2={s.ex} y2={s.ey} stroke={rl.color} strokeWidth="24" strokeLinecap="round" />
+          ))}
+          <polyline
+            points={rl.path.map((p) => p.join(',')).join(' ')}
+            fill="none"
+            stroke={rl.color}
+            strokeWidth="30"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+          <polyline
+            points={rl.path.map((p) => p.join(',')).join(' ')}
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth="7"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+          {rl.stops.map((s) => (
+            <circle key={`rlm-${s.index}`} cx={s.ex} cy={s.ey} r="17" fill="#ffffff" stroke="#243239" strokeWidth="6" />
+          ))}
+          {rl.tags.map((tg, ti) => (
+            <text key={ti}
+              x={tg.x}
+              y={tg.y}
+              transform={`rotate(${tg.angle} ${tg.x} ${tg.y})`}
+              textAnchor="middle"
+              dominantBaseline="central"
+              fontSize="26"
+              fontWeight="800"
+              fill={rl.color}
+              stroke="#ffffff"
+              strokeWidth="9"
+              paintOrder="stroke"
+            >
+              快速線
+            </text>
+          ))}
+          <title>{rl.name}</title>
+        </g>
+      ))}
       {/* 全駅マーカー・乗換カプセル・駅名ラベル */}
       {stations.map((s) => (
         <g
@@ -330,14 +387,14 @@ const NationalMapContent = memo(function NationalMapContent({
         </g>
       ))}
       <text x="180" y="25880" fontSize="72" fill="#626c70">
-        ○ 駅　◎ 乗換駅　◎(青枠) 他社線乗換（駅をクリックして詳細表示）　╌▶ 他社線直通　白破線入り＝路面電車　｜　空想鉄道No.522953 KML準拠・全国{routes.length}路線（延べ{totalStops.toLocaleString()}駅）
+        ○ 駅　◎ 乗換駅　◎(青枠) 他社線乗換（駅をクリックして詳細表示）　╌▶ 他社線直通　白破線入り＝路面電車　二重線＝快速線（停車駅のみ印）・単線＝緩行線（各駅停車）　｜　空想鉄道No.522953 KML準拠・全国{routes.length}路線（延べ{totalStops.toLocaleString()}駅）
       </text>
     </>
   );
 });
 
 export default function NationalSchematicMap({ diagram }) {
-  const { routes, externalRoutes = [], faintLines = [], routeBadges = [], stations, externalThroughLines = [], sheet, totalStops } = diagram;
+  const { routes, externalRoutes = [], faintLines = [], rapidLines = [], routeBadges = [], stations, externalThroughLines = [], sheet, totalStops } = diagram;
   const svgRef = useRef(null);
   const groupRef = useRef(null);
   const zoomRef = useRef(null);
@@ -615,6 +672,7 @@ export default function NationalSchematicMap({ diagram }) {
                 routes={routes}
                 externalRoutes={externalRoutes}
                 faintLines={faintLines}
+                rapidLines={rapidLines}
                 routeBadges={routeBadges}
                 stations={stations}
                 externalThroughLines={externalThroughLines}
