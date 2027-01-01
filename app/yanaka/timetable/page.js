@@ -135,8 +135,111 @@ export default function YanakaTimetablePage() {
         <section className="tt-list-section">
           <div className="line-head">
             <span className="line-band" style={{ background: yanaka.color }}></span>
-            <h2>路線別時刻表</h2>
-            <span className="en-sub en">LINE TIMETABLES</span>
+            <h2>駅別時刻表（ダイヤグラム連動）</h2>
+            <span className="en-sub en">STATION TIMETABLES</span>
+          </div>
+          <div style={{ marginBottom: 20, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 10 }}>
+            <Link
+              href="/yanaka/timetable/tokai"
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 4,
+                padding: "12px 14px",
+                borderRadius: 8,
+                background: "#fff5ef",
+                border: "1px solid #df6721",
+                color: "#b4460a",
+                fontWeight: 700,
+                fontSize: 14,
+                textDecoration: "none",
+              }}
+            >
+              <span>YH 東海ライン本線 駅別時刻表 →</span>
+              <span style={{ fontSize: 11.5, fontWeight: 600, opacity: 0.85 }}>東京〜静岡〜名古屋〜大阪梅田（278駅）</span>
+            </Link>
+            <Link
+              href="/yanaka/timetable/okumusashi"
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 4,
+                padding: "12px 14px",
+                borderRadius: 8,
+                background: "#effaf3",
+                border: "1px solid #1b7a40",
+                color: "#14532d",
+                fontWeight: 700,
+                fontSize: 14,
+                textDecoration: "none",
+              }}
+            >
+              <span>OM 奥武蔵線 駅別時刻表 →</span>
+              <span style={{ fontSize: 11.5, fontWeight: 600, opacity: 0.85 }}>横浜〜武蔵村山〜秩父・熊谷（95駅）</span>
+            </Link>
+            <Link
+              href="/yanaka/timetable/matsusato"
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 4,
+                padding: "12px 14px",
+                borderRadius: 8,
+                background: "#eef3fc",
+                border: "1px solid #2e4a8f",
+                color: "#1e3a8a",
+                fontWeight: 700,
+                fontSize: 14,
+                textDecoration: "none",
+              }}
+            >
+              <span>MS 松里線 駅別時刻表 →</span>
+              <span style={{ fontSize: 11.5, fontWeight: 600, opacity: 0.85 }}>上野〜取手〜水戸〜城里中央（88駅）</span>
+            </Link>
+            <Link
+              href="/yanaka/timetable/hinotama"
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 4,
+                padding: "12px 14px",
+                borderRadius: 8,
+                background: "#ecfeff",
+                border: "1px solid #0b8a8f",
+                color: "#0e7490",
+                fontWeight: 700,
+                fontSize: 14,
+                textDecoration: "none",
+              }}
+            >
+              <span>HT 檜多摩線 駅別時刻表 →</span>
+              <span style={{ fontSize: 11.5, fontWeight: 600, opacity: 0.85 }}>八王子〜五日市〜神宮寺（16駅）</span>
+            </Link>
+            <Link
+              href="/yanaka/timetable/tohoku"
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 4,
+                padding: "12px 14px",
+                borderRadius: 8,
+                background: "#eff6ff",
+                border: "1px solid #2468b4",
+                color: "#1e40af",
+                fontWeight: 700,
+                fontSize: 14,
+                textDecoration: "none",
+              }}
+            >
+              <span>TH 東北ライン（〜黒磯） 駅別時刻表 →</span>
+              <span style={{ fontSize: 11.5, fontWeight: 600, opacity: 0.85 }}>東京・上野〜大宮〜宇都宮〜黒磯</span>
+            </Link>
+          </div>
+
+          <div className="line-head">
+            <span className="line-band" style={{ background: yanaka.color }}></span>
+            <h2>路線別ダイヤグラム・従来時刻表</h2>
+            <span className="en-sub en">DIAGRAMS &amp; TIMETABLES</span>
           </div>
           <div style={{ marginBottom: 14, display: "flex", flexWrap: "wrap", gap: 10 }}>
             <Link
