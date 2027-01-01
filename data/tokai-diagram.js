@@ -130,8 +130,9 @@ for (let h = 6; h <= 20; h += 2) {
 // 臨時/最終下り：特急いずみ197号（甲）全線通し（21:20 谷鉄東京発 → 谷鉄大阪梅田行）
 trains.push(buildTrain(`T${seq++}`, '1197M', 'izumi-ko', 'down', 0, 277, 21 * 60 + 20, '特急いずみ197号（甲）'));
 
-// 2. 関東区間ラッシュ時 2分間隔ダイヤ（小田原どまり最多）＋ 日中・閑散ダイヤ
-// 10分サイクル（2分間隔×5本）：0=急行(小田原), 2=普通(小田原/新大船), 4=快速(小田原), 6=普通(小田原/熱海), 8=新快速(小田原)/急行(小田原)
+// 2. 関東区間ダイヤ（谷鉄東京の地下1面1線・頭端式・入線10km/h・54.6‰制約のため、
+//    特急いずみ＋一部新快速・急行のみ谷鉄東京(0)発着、その他大半は谷鉄品川(7)始発・終着）
+// 10分サイクル（2分間隔×5本）：0=新快/急行, 2=普通, 4=急行/快速, 6=普通, 8=新快/快速
 for (let h = 5; h <= 23; h++) {
   const isPeak = (h >= 7 && h <= 8) || (h >= 18 && h <= 19); // 最混雑2分間隔（毎時30本）
   const isShoulder = h === 6 || h === 9 || h === 17 || h === 20; // 準ラッシュ3分間隔（毎時20本）
@@ -140,49 +141,54 @@ for (let h = 5; h <= 23; h++) {
     for (let cyc = 0; cyc < 6; cyc++) {
       const base = h * 60 + cyc * 10;
       // 00: 新快速（奇数サイクル）または 急行（偶数サイクル）→ 小田原どまり最多
+      // 谷鉄東京(0)発着は毎時2本（cyc 0, 3）のみ、残りは谷鉄品川(7)発着
       const tp0 = cyc % 2 === 0 ? 'sp-rap' : 'exp';
       const end0 = cyc === 0 ? 93 : 80; // 毎時1本だけ熱海、残り5本は小田原どまり
-      trains.push(buildTrain(`T${seq++}`, `${3100 + seq}M`, tp0, 'down', 0, end0, base));
-      trains.push(buildTrain(`T${seq++}`, `${3200 + seq}M`, tp0, 'up', end0, 0, base + 1));
+      const term0 = cyc % 3 === 0 ? 0 : 7;
+      trains.push(buildTrain(`T${seq++}`, `${3100 + seq}M`, tp0, 'down', term0, end0, base));
+      trains.push(buildTrain(`T${seq++}`, `${3200 + seq}M`, tp0, 'up', end0, term0, base + 1));
 
-      // 02: 普通（小田原どまり×4、新大船どまり×2）
+      // 02: 普通（小田原どまり×4、新大船どまり×2）→ すべて谷鉄品川(7)発着
       const end2 = cyc % 3 === 1 ? 49 : 80;
-      trains.push(buildTrain(`T${seq++}`, `${1100 + seq}M`, 'loc', 'down', 0, end2, base + 2));
-      trains.push(buildTrain(`T${seq++}`, `${1200 + seq}M`, 'loc', 'up', end2, 0, base + 3));
+      trains.push(buildTrain(`T${seq++}`, `${1100 + seq}M`, 'loc', 'down', 7, end2, base + 2));
+      trains.push(buildTrain(`T${seq++}`, `${1200 + seq}M`, 'loc', 'up', end2, 7, base + 3));
 
-      // 04: 急行 or 快速（すべて小田原どまり）
+      // 04: 急行 or 快速（すべて小田原どまり）→ 谷鉄品川(7)発着
       const tp4 = cyc % 2 === 0 ? 'exp' : 'rap';
-      trains.push(buildTrain(`T${seq++}`, `${4100 + seq}M`, tp4, 'down', 0, 80, base + 4));
-      trains.push(buildTrain(`T${seq++}`, `${4200 + seq}M`, tp4, 'up', 80, 0, base + 5));
+      trains.push(buildTrain(`T${seq++}`, `${4100 + seq}M`, tp4, 'down', 7, 80, base + 4));
+      trains.push(buildTrain(`T${seq++}`, `${4200 + seq}M`, tp4, 'up', 80, 7, base + 5));
 
-      // 06: 普通（小田原どまり×4、熱海×1、新大船×1）
+      // 06: 普通（小田原どまり×4、熱海×1、新大船×1）→ 谷鉄品川(7)発着
       const end6 = cyc === 5 ? 93 : cyc === 2 ? 49 : 80;
-      trains.push(buildTrain(`T${seq++}`, `${1300 + seq}M`, 'loc', 'down', 0, end6, base + 6));
-      trains.push(buildTrain(`T${seq++}`, `${1400 + seq}M`, 'loc', 'up', end6, 0, base + 7));
+      trains.push(buildTrain(`T${seq++}`, `${1300 + seq}M`, 'loc', 'down', 7, end6, base + 6));
+      trains.push(buildTrain(`T${seq++}`, `${1400 + seq}M`, 'loc', 'up', end6, 7, base + 7));
 
-      // 08: 快速 or 新快速（小田原どまり）
+      // 08: 快速 or 新快速（小田原どまり）→ 毎時1本（cyc 0）のみ東京(0)、残りは品川(7)
       const tp8 = cyc % 3 === 0 ? 'sp-rap' : 'rap';
-      trains.push(buildTrain(`T${seq++}`, `${4300 + seq}M`, tp8, 'down', 0, 80, base + 8));
-      trains.push(buildTrain(`T${seq++}`, `${4400 + seq}M`, tp8, 'up', 80, 0, base + 9));
+      const term8 = cyc === 0 ? 0 : 7;
+      trains.push(buildTrain(`T${seq++}`, `${4300 + seq}M`, tp8, 'down', term8, 80, base + 8));
+      trains.push(buildTrain(`T${seq++}`, `${4400 + seq}M`, tp8, 'up', 80, term8, base + 9));
     }
   } else if (isShoulder) {
-    // 3分間隔（毎時20本・小田原どまり中心）
+    // 3分間隔（毎時20本・小田原どまり中心）：新快速の一部のみ東京(0)、大半は品川(7)発着
     for (let k = 0; k < 20; k++) {
       const dep = h * 60 + k * 3;
       const mod = k % 4;
       const tp = mod === 0 ? (k % 8 === 0 ? 'sp-rap' : 'exp') : mod === 2 ? 'rap' : 'loc';
       const endIdx = k % 10 === 0 ? 93 : mod === 3 ? 49 : 80;
-      trains.push(buildTrain(`T${seq++}`, `${5100 + seq}M`, tp, 'down', 0, endIdx, dep));
-      trains.push(buildTrain(`T${seq++}`, `${5200 + seq}M`, tp, 'up', endIdx, 0, dep + 1));
+      const term = tp === 'sp-rap' ? 0 : 7;
+      trains.push(buildTrain(`T${seq++}`, `${5100 + seq}M`, tp, 'down', term, endIdx, dep));
+      trains.push(buildTrain(`T${seq++}`, `${5200 + seq}M`, tp, 'up', endIdx, term, dep + 1));
     }
   } else {
-    // 日中・深夜（5〜6分間隔：毎時10〜12本、小田原・熱海・新大船）
+    // 日中・深夜（5〜6分間隔：毎時10本）：新快速のみ東京(0)、急行・快速・普通は品川(7)発着
     for (let k = 0; k < 10; k++) {
       const dep = h * 60 + k * 6;
       const tp = k % 5 === 0 ? 'sp-rap' : k % 5 === 2 ? 'exp' : k % 5 === 4 ? 'rap' : 'loc';
       const endIdx = k % 3 === 0 ? 93 : k % 5 === 3 ? 49 : 80;
-      trains.push(buildTrain(`T${seq++}`, `${6100 + seq}M`, tp, 'down', 0, endIdx, dep));
-      trains.push(buildTrain(`T${seq++}`, `${6200 + seq}M`, tp, 'up', endIdx, 0, dep + 2));
+      const term = tp === 'sp-rap' ? 0 : 7;
+      trains.push(buildTrain(`T${seq++}`, `${6100 + seq}M`, tp, 'down', term, endIdx, dep));
+      trains.push(buildTrain(`T${seq++}`, `${6200 + seq}M`, tp, 'up', endIdx, term, dep + 2));
     }
   }
 
