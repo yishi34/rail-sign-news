@@ -38,7 +38,7 @@ export const TIMETABLE_LINE_CONFIGS = [
     dirDown: '下り（取手・水戸・城里中央方面）',
     dirUp: '上り（松戸・谷鉄上野方面）',
     diagramHref: '/yanaka/diagram/matsusato',
-    description: '谷鉄上野〜城里中央（167.5km・88駅）。水戸方面への各駅停車の駅別発車時刻表です。',
+    description: '谷鉄上野〜城里中央（167.5km・88駅）。水戸・城里中央方面への急行・各駅停車の駅別発車時刻表です。',
   },
   {
     id: 'hinotama',
