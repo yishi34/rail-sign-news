@@ -118,8 +118,8 @@ export function buildLineTimetableData(lineId) {
     if (!train.pts || train.pts.length === 0) continue;
     const originIdx = train.pts[0][0];
     const destIdx = train.pts[train.pts.length - 1][0];
-    const originName = stations[originIdx]?.name || '';
-    const destName = stations[destIdx]?.name || '';
+    const originName = train.originOverride || stations[originIdx]?.name || '';
+    const destName = train.destOverride || stations[destIdx]?.name || '';
     const tIdx = trainMeta.length;
     trainMeta.push([
       train.no || '',

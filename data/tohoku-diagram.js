@@ -58,7 +58,7 @@ export function buildTohokuDiagram(nationalLines) {
 
   const PASSING_STATIONS = new Set([3, 8, 13, 18, 26, 31, 34, 39]);
 
-  function buildTrain(id, number, type, dir, startIdx, endIdx, depMin, nameOverride = '') {
+  function buildTrain(id, number, type, dir, startIdx, endIdx, depMin, nameOverride = '', opts = {}) {
     const step = dir === 'down' ? 1 : -1;
     const stopSet = type === 'loc' ? null : STOPS[type];
     const speed = SPEED_KMH[type];
@@ -93,6 +93,8 @@ export function buildTohokuDiagram(nationalLines) {
       name: nameOverride || TYPES[type].name,
       dir,
       pts: points,
+      ...(opts.destOverride ? { destOverride: opts.destOverride } : {}),
+      ...(opts.originOverride ? { originOverride: opts.originOverride } : {}),
     };
   }
 
@@ -103,12 +105,20 @@ export function buildTohokuDiagram(nationalLines) {
   trains.push(buildTrain(`TH-${seq++}`, '101M', 'loc', 'down', 0, 34, 4 * 60 + 40, '始発 各駅停車（谷鉄小金井行）'));
   trains.push(buildTrain(`TH-${seq++}`, '102M', 'loc', 'up', 34, 0, 4 * 60 + 48, '始発 各駅停車（谷鉄東京行）'));
 
-  // 1. 特急みちのく（6:00〜21:00 毎時1往復：東野線直通 谷鉄東京(0) ⇔ 谷鉄上野(3) ⇔ 谷鉄黒磯(47)）
+  // 1. 特急みちのく（6:00〜21:00 毎時1往復：東野線直通 谷鉄東京(0) ⇔ 谷鉄上野(3) ⇔ 谷鉄黒磯(47) 〜 盛岡方面直通）
   let ltdNo = 1;
   for (let h = 6; h <= 21; h++) {
     const dep = h * 60;
-    trains.push(buildTrain(`TH-${seq++}`, `${1000 + ltdNo}M`, 'limited', 'down', 0, 47, dep, `特急みちのく${ltdNo}号`));
-    trains.push(buildTrain(`TH-${seq++}`, `${2000 + ltdNo + 1}M`, 'limited', 'up', 47, 0, dep + 12, `特急みちのく${ltdNo + 1}号`));
+    trains.push(
+      buildTrain(`TH-${seq++}`, `${1000 + ltdNo}M`, 'limited', 'down', 0, 47, dep, `特急みちのく${ltdNo}号（盛岡行）`, {
+        destOverride: '盛岡',
+      })
+    );
+    trains.push(
+      buildTrain(`TH-${seq++}`, `${2000 + ltdNo + 1}M`, 'limited', 'up', 47, 0, dep + 12, `特急みちのく${ltdNo + 1}号（谷鉄東京行）`, {
+        originOverride: '盛岡',
+      })
+    );
     ltdNo += 2;
   }
 
