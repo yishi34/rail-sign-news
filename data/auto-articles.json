@@ -54,6 +54,33 @@
     }
   },
   {
+    "title": "鉄道「長期運休路線」いつ再開？（2027年1月）　そのまま廃止のケースも",
+    "category": "service",
+    "date": "2027-01-02",
+    "source": {
+      "name": "鉄道プレスネット",
+      "url": "https://news.railway-pressnet.com/archives/97045"
+    }
+  },
+  {
+    "title": "旧陸軍の「境界標」が線路端に かわいい電車が走る大手私鉄のミニ路線、戦争とともに歩んだその歴史",
+    "category": "news",
+    "date": "2027-01-02",
+    "source": {
+      "name": "乗りものニュース",
+      "url": "https://trafficnews.jp/post/739981"
+    }
+  },
+  {
+    "title": "ついに東海道新幹線が本気だす！ 「京都22時台発・新横浜行き」のぞみも 超過密運転でUターンラッシュに対応",
+    "category": "news",
+    "date": "2027-01-02",
+    "source": {
+      "name": "乗りものニュース",
+      "url": "https://trafficnews.jp/post/740122"
+    }
+  },
+  {
     "title": "2027年にデビューする鉄道「新型車両」まとめ　各地で多種多様な車両が登場へ",
     "category": "cars",
     "date": "2027-01-01",
@@ -459,6 +486,15 @@
     }
   },
   {
+    "title": "阪神エリアに新拠点、兵庫県西宮市に「BYD AUTO 西宮」2027年1月4日開業へ",
+    "category": "news",
+    "date": "2027-01-01",
+    "source": {
+      "name": "レスポンス",
+      "url": "http://response.jp/article/2027/01/01/420903.html"
+    }
+  },
+  {
     "title": "御殿場線「すべて4両編成」「増発」で輸送力強化　全ドア乗降のワンマン運転も",
     "category": "cars",
     "date": "2026-12-31",
@@ -627,6 +663,15 @@
     "source": {
       "name": "2nd-train",
       "url": "https://2nd-train.net/topics/article/80968/"
+    }
+  },
+  {
+    "title": "東海道線の130年を解説…日本最初の鉄道からJR発足まで",
+    "category": "news",
+    "date": "2026-12-31",
+    "source": {
+      "name": "レスポンス",
+      "url": "http://response.jp/article/2026/12/31/420898.html"
     }
   },
   {
@@ -1752,51 +1797,6 @@
     "source": {
       "name": "2nd-train",
       "url": "https://2nd-train.net/topics/article/80896/"
-    }
-  },
-  {
-    "title": "【江ノ電】700形703Fが藤沢～鎌倉駅間で試運転",
-    "category": "cars",
-    "date": "2026-12-26",
-    "source": {
-      "name": "2nd-train",
-      "url": "https://2nd-train.net/topics/article/80895/"
-    }
-  },
-  {
-    "title": "ことでん「新駅の開業日」に琴平線・長尾線ダイヤ改正　列車の増発なども",
-    "category": "service",
-    "date": "2026-12-26",
-    "source": {
-      "name": "鉄道プレスネット",
-      "url": "https://news.railway-pressnet.com/archives/96775"
-    }
-  },
-  {
-    "title": "愛知県最古の鉄道は「日中も盛況」 電車とディーゼル機関車が単線を行き交うJR支線 全線乗車で見えた実態",
-    "category": "cars",
-    "date": "2026-12-26",
-    "source": {
-      "name": "乗りものニュース",
-      "url": "https://trafficnews.jp/post/736044"
-    }
-  },
-  {
-    "title": "JR西日本「値上げ」運賃改定を申請　バリアフリー料金は廃止も「新たな加算運賃」",
-    "category": "news",
-    "date": "2026-12-26",
-    "source": {
-      "name": "鉄道プレスネット",
-      "url": "https://news.railway-pressnet.com/archives/96791"
-    }
-  },
-  {
-    "title": "山形鉄道 YR-880形ダリヤラッピング車両（YR-888）のラストランツアーと撮影会が行われる",
-    "category": "cars",
-    "date": "2026-12-26",
-    "source": {
-      "name": "railf.jp",
-      "url": "https://railf.jp/news/2026/12/26/233000.html"
     }
   }
 ]
